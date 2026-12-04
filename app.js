@@ -1546,6 +1546,60 @@ const physicsPoints = [
   group: 'Physics ATAR · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
 }));
 
+const chemistryPoints = [
+  [1, "Atomic structure", "Describe atoms and ions using protons, neutrons, electrons and atomic and mass numbers.", "atomic structure|mass number|subatomic particles"],
+  [1, "Atomic structure", "Explain isotopes and calculate relative atomic mass from isotope abundance.", "relative atomic mass|isotopic abundance|isotopes?"],
+  [1, "Atomic structure", "Use electron configurations and valence electrons to explain periodic position and reactivity.", "electron configuration|valence electrons|electron shells?"],
+  [1, "Periodicity", "Explain periodic trends in atomic radius, ionisation energy and electronegativity.", "periodic trends?|ionisation energy|electronegativity|atomic radius"],
+  [1, "Bonding and materials", "Explain ionic bonding and use ion charges to write and name ionic compounds.", "ionic bonding|ionic compounds?|polyatomic ions?"],
+  [1, "Bonding and materials", "Use Lewis structures to represent covalent bonds and distinguish molecular and network structures.", "lewis structures?|covalent bonding|covalent networks?"],
+  [1, "Bonding and materials", "Explain metallic bonding and relate it to conductivity and malleability.", "metallic bonding|malleability"],
+  [1, "Bonding and materials", "Relate bonding, structure and particle interactions to physical properties of materials.", "structure and properties|bonding and properties|conductivity"],
+  [1, "Chemical reactions", "Use balanced equations to represent reactions and conserve atoms.", "balanc.{0,15}equations|chemical equations?"],
+  [1, "Chemical reactions", "Recognise common reaction types and predict products in straightforward cases.", "types of reactions?|combustion|decomposition reactions?"],
+  [1, "Energy changes", "Distinguish exothermic and endothermic reactions and interpret energy profiles.", "exothermic|endothermic|energy profiles?"],
+  [1, "Chemical quantities", "Use amount of substance, molar mass and Avogadro’s constant to convert between mass and number of particles.", "molar mass|avogadro|mole calculations?"],
+  [1, "Chemical quantities", "Calculate reacting masses from balanced equations and identify limiting reactants.", "reacting masses?|stoichiometry|limiting reactants?"],
+  [1, "Chemical quantities", "Calculate empirical and molecular formulae from composition data.", "empirical formula|molecular formula|percentage composition"],
+  [2, "Molecular interactions", "Predict molecular shape and polarity from bonding and electron-pair arrangements.", "molecular shape|VSEPR|molecular polarity"],
+  [2, "Molecular interactions", "Identify dispersion forces, dipole interactions and hydrogen bonds and explain their effects on physical properties.", "intermolecular forces|dispersion forces|hydrogen bonding|dipole.dipole"],
+  [2, "Water and solutions", "Explain water’s distinctive properties and its interactions with dissolved substances.", "properties of water|water polarity|hydration"],
+  [2, "Water and solutions", "Use solubility rules and interpret solubility data to predict whether a precipitate forms.", "solubility rules|precipitation|solubility curves?"],
+  [2, "Water and solutions", "Write ionic equations and identify spectator ions in aqueous reactions.", "ionic equations?|spectator ions?"],
+  [2, "Water and solutions", "Calculate concentration, perform dilution calculations and relate solute amount to solution volume.", "concentration calculations?|dilution|molarity"],
+  [2, "Acids and bases", "Identify common acids and bases and compare properties, strength and concentration.", "acids? and bases?|strong and weak acids?|acid strength"],
+  [2, "Acids and bases", "Write equations for neutralisation and reactions of acids with metals and carbonates.", "neutrali[sz]ation|acid.{0,20}carbonates?|acid.{0,20}metals?"],
+  [2, "Solution stoichiometry", "Use balanced equations to calculate amounts, concentrations and volumes in aqueous reactions.", "solution stoichiometry|volumetric calculations?"],
+  [2, "Rates of reaction", "Use collision theory and activation energy to explain reaction rates.", "collision theory|activation energy"],
+  [2, "Rates of reaction", "Explain how temperature, concentration, surface area and catalysts affect rates and interpret rate data.", "rates? of reaction|reaction rates?|catalysts?"],
+  [3, "Chemical equilibrium", "Explain dynamic equilibrium in a closed system and interpret changes in forward and reverse reaction rates.", "dynamic equilibrium|reversible reactions?"],
+  [3, "Chemical equilibrium", "Construct equilibrium expressions and interpret equilibrium constants and their dependence on temperature.", "equilibrium constants?|equilibrium expressions?|Kc"],
+  [3, "Chemical equilibrium", "Apply Le Châtelier’s principle to changes in concentration, pressure and temperature and explain catalyst effects.", "le chatelier|equilibrium shifts?"],
+  [3, "Acid–base equilibria", "Identify Brønsted–Lowry acids, bases, conjugate pairs and amphiprotic species.", "bronsted|brønsted|conjugate pairs?|amphiprotic"],
+  [3, "Acid–base equilibria", "Relate acid or base strength to ionisation and interpret equilibrium constants for weak species.", "acid dissociation|weak acid equilibr|ionisation constant|Ka and Kb"],
+  [3, "Acid–base equilibria", "Calculate pH and relate hydronium and hydroxide concentrations using the ion product of water.", "pH calculations?|ion product of water|hydronium|pOH"],
+  [3, "Acid–base equilibria", "Explain buffer action and identify suitable acid–base components.", "buffer solutions?|buffer action"],
+  [3, "Acid–base analysis", "Select indicators, interpret titration curves and calculate unknown concentrations.", "titration curves?|indicators?|acid.base titration|volumetric analysis"],
+  [3, "Redox reactions", "Assign oxidation numbers, distinguish oxidation and reduction and balance half-equations.", "oxidation numbers?|half.equations?|redox balancing"],
+  [3, "Redox reactions", "Use standard reduction potentials to predict reactions and compare oxidants and reductants.", "reduction potentials?|electrochemical series|redox prediction"],
+  [3, "Electrochemistry", "Explain galvanic cells, electrode processes and the roles of the external circuit and salt bridge.", "galvanic cells?|voltaic cells?|salt bridge"],
+  [3, "Electrochemistry", "Predict products of electrolysis and compare electrolytic and galvanic cells.", "electrolysis|electrolytic cells?"],
+  [3, "Electrochemistry", "Apply redox concepts to corrosion and methods of protection.", "corrosion|sacrificial protection"],
+  [4, "Organic structure", "Identify functional groups and use systematic names and structural formulae for organic compounds.", "functional groups?|organic nomenclature|iupac naming"],
+  [4, "Organic structure", "Distinguish types of isomerism relevant to organic structures.", "structural isomers?|stereoisomers?|geometric isomers?"],
+  [4, "Organic properties", "Link functional groups and intermolecular forces to organic boiling points and solubility.", "organic solubility|organic boiling point|intermolecular forces"],
+  [4, "Organic reactions", "Predict products and conditions for key substitution and addition reactions.", "substitution reactions?|addition reactions?|alkene reactions?"],
+  [4, "Organic reactions", "Represent oxidation of alcohols and reactions of carboxylic acids and their derivatives.", "oxidation of alcohols|carboxylic acids?|alcohol oxidation"],
+  [4, "Organic reactions", "Represent ester formation and hydrolysis and identify products and reagents.", "esterification|ester hydrolysis"],
+  [4, "Polymers and biomolecules", "Relate monomers to polymer structures and distinguish addition and condensation polymerisation.", "polymerisation|polymerization|monomers?"],
+  [4, "Polymers and biomolecules", "Relate functional groups and condensation reactions to the formation and properties of peptides and related biomolecules.", "amino acids?|peptides?|proteins?"],
+  [4, "Chemical synthesis", "Plan a synthesis route, select reagents and compare pathways using yield and atom economy.", "chemical synthesis|reaction pathways?|atom economy|percentage yield"],
+  [4, "Chemical synthesis", "Evaluate process design choices, including reaction conditions, waste, energy use and safety.", "green chemistry|sustainable chemistry|chemical process design"]
+].map(([unit, strand, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'Science', subject: 'Chemistry', pathway: 'ATAR',
+  group: 'Chemistry ATAR · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -2866,7 +2920,7 @@ function drawCurriculum() {
   const seniorScience = curriculumArea === 'Science' && curriculumYear >= 11;
   const officialPoints = applications || maths || english || hass || seniorScience || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse Physics ATAR by unit, or open the other Science catalogue topics below. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse Physics and Chemistry ATAR by unit, or open the other Science catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2882,6 +2936,12 @@ function drawCurriculum() {
     : maths ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/mathematics/p-10-mat-curriculum'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
+  if (seniorScience) {
+    source.textContent = 'SCSA Physics syllabus';
+    const chemistrySource = element('a', 'SCSA Chemistry syllabus');
+    chemistrySource.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/chemistry';
+    guide.append(' · ', chemistrySource);
+  }
   if (applications) {
     source.textContent = 'SCSA Mathematics Applications syllabus';
     const methodsSource = element('a', 'SCSA Mathematics Methods syllabus');
@@ -2901,7 +2961,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? physicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
