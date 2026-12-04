@@ -1600,6 +1600,72 @@ const chemistryPoints = [
   group: 'Chemistry ATAR · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
 }));
 
+const biologyPoints = [
+  ["Biology", 1, "Ecosystems and biodiversity", "Biodiversity", "Distinguish genetic, species and ecosystem diversity and interpret measures of biodiversity.", "species richness|biodiversity|species evenness"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Classification", "Use taxonomic hierarchies, scientific names and keys to classify organisms.", "classification|dichotomous keys?|taxonomy"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Ecological relationships", "Explain how abiotic factors and interactions such as competition and predation affect populations.", "abiotic factors?|biotic factors?|competition|predation"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Ecosystem energy", "Use food webs and ecological pyramids to trace energy transfer and trophic relationships.", "food webs?|trophic levels?|ecological pyramids?"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Matter cycles", "Explain how matter moves through ecosystems in biogeochemical cycles.", "carbon cycle|nitrogen cycle|nutrient cycling"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Population change", "Explain how limiting factors and carrying capacity affect population growth.", "carrying capacity|population growth|limiting factors?"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Ecological change", "Explain succession, disturbance and changes in species composition.", "ecological succession|primary succession|secondary succession"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Conservation", "Evaluate threats to biodiversity and compare conservation strategies.", "habitat fragmentation|conservation strategies|invasive species|biodiversity threats?"],
+  ["Biology", 1, "Ecosystems and biodiversity", "Fieldwork", "Use quadrats, transects and population sampling to investigate species abundance and distribution.", "quadrats?|transects?|population sampling"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Cells", "Compare prokaryotic and eukaryotic cells and link organelles to functions.", "prokaryot|eukaryot|organelles?"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Membranes", "Use the fluid mosaic model to explain selective permeability.", "fluid mosaic|cell membranes?|selective permeability"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Transport", "Distinguish diffusion, osmosis, facilitated diffusion and active transport.", "osmosis|facilitated diffusion|active transport"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Surface area", "Explain how surface area to volume ratio affects exchange and cell size.", "surface area.{0,18}volume"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Enzymes", "Explain enzyme specificity and the effects of temperature and pH on reaction rates.", "enzymes?|enzyme activity|denaturation"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Cellular energy", "Compare photosynthesis and cellular respiration as processes that transfer energy.", "photosynthesis|cellular respiration|ATP"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Plant systems", "Relate plant exchange and transport to stomata, xylem, phloem and transpiration.", "xylem|phloem|transpiration|stomata"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Animal systems", "Explain how specialised surfaces and transport systems support exchange in multicellular animals.", "gas exchange|exchange surfaces?|circulatory systems?"],
+  ["Biology", 2, "From single cells to multicellular organisms", "Cell organisation", "Relate specialised cells, tissues and organs to the functions of multicellular organisms.", "cell specialisation|cell specialization|tissues and organs"],
+  ["Biology", 3, "Continuity of species", "DNA and protein synthesis", "Describe DNA structure and explain the relationship between genes, transcription, translation and proteins.", "dna structure|transcription|translation|protein synthesis"],
+  ["Biology", 3, "Continuity of species", "Cell division", "Compare mitosis and meiosis and explain how meiosis generates variation.", "mitosis|meiosis|crossing over"],
+  ["Biology", 3, "Continuity of species", "Inheritance", "Use genetic crosses and pedigrees to predict or interpret patterns of inheritance.", "punnett|pedigrees?|genetic crosses?"],
+  ["Biology", 3, "Continuity of species", "Variation", "Explain how mutation and recombination contribute to genetic variation.", "genetic variation|recombination|mutation"],
+  ["Biology", 3, "Continuity of species", "Evolution", "Explain changes in allele frequencies through natural selection, genetic drift and gene flow.", "natural selection|genetic drift|gene flow|allele frequenc"],
+  ["Biology", 3, "Continuity of species", "Speciation", "Explain reproductive isolation and compare evidence used to infer evolutionary relationships.", "speciation|reproductive isolation|evolutionary evidence|phylogen"],
+  ["Biology", 4, "Surviving in a changing environment", "Homeostasis", "Use negative feedback models to explain how organisms regulate internal conditions.", "homeostasis|negative feedback"],
+  ["Biology", 4, "Surviving in a changing environment", "Thermoregulation", "Compare behavioural and physiological responses to changes in temperature.", "thermoregulation|ectotherm|endotherm"],
+  ["Biology", 4, "Surviving in a changing environment", "Water balance", "Explain adaptations that help organisms maintain water and salt balance.", "osmoregulation|water balance|salt balance"],
+  ["Biology", 4, "Surviving in a changing environment", "Disease", "Distinguish infectious and non-infectious disease and interpret patterns of spread.", "infectious disease|non.infectious disease|disease transmission"],
+  ["Biology", 4, "Surviving in a changing environment", "Defence", "Compare physical barriers and innate and adaptive immune responses.", "innate immunity|adaptive immunity|immune response"],
+  ["Biology", 4, "Surviving in a changing environment", "Disease management", "Explain how vaccination and public health measures reduce disease impacts.", "vaccination|public health|disease prevention"],
+  ["Human Biology", 1, "The functioning human body", "Cells and tissues", "Relate cell organelles, specialisation and tissue organisation to functions of the body.", "organelles?|cell specialisation|human tissues?"],
+  ["Human Biology", 1, "The functioning human body", "Membrane transport", "Explain diffusion, osmosis and active transport in human cells.", "diffusion|osmosis|active transport"],
+  ["Human Biology", 1, "The functioning human body", "Enzymes and metabolism", "Explain enzyme function and factors affecting metabolism and cellular respiration.", "enzymes?|metabolism|cellular respiration"],
+  ["Human Biology", 1, "The functioning human body", "Digestion", "Trace digestion and absorption and explain the roles of digestive enzymes.", "digestive systems?|digestive enzymes?|absorption|villi"],
+  ["Human Biology", 1, "The functioning human body", "Gas exchange", "Relate ventilation, alveoli and diffusion to gas exchange.", "alveoli|ventilation|gas exchange"],
+  ["Human Biology", 1, "The functioning human body", "Circulation", "Explain heart structure, blood flow, blood vessels and the functions of blood components.", "cardiovascular|heart structure|blood vessels?|blood components?"],
+  ["Human Biology", 1, "The functioning human body", "Excretion", "Explain filtration, reabsorption and secretion in the nephron.", "nephron|kidneys?|urinary system"],
+  ["Human Biology", 1, "The functioning human body", "Movement", "Relate bone, joints and skeletal muscle to body support and movement.", "musculoskeletal|skeletal muscle|joints?"],
+  ["Human Biology", 2, "Reproduction and inheritance", "Cell division", "Compare mitosis and meiosis and explain chromosome behaviour in each.", "mitosis|meiosis|chromosomes?"],
+  ["Human Biology", 2, "Reproduction and inheritance", "Reproductive systems", "Relate male and female reproductive anatomy to gamete production and transport.", "reproductive systems?|gametogenesis|spermatogenesis|oogenesis"],
+  ["Human Biology", 2, "Reproduction and inheritance", "Hormonal regulation", "Explain hormonal regulation of the ovarian and uterine cycles.", "menstrual cycle|ovarian cycle|uterine cycle"],
+  ["Human Biology", 2, "Reproduction and inheritance", "Fertilisation and development", "Trace fertilisation, implantation and prenatal development, including the role of the placenta.", "fertili[sz]ation|implantation|placenta|prenatal development"],
+  ["Human Biology", 2, "Reproduction and inheritance", "Reproductive health", "Compare contraception and assisted reproductive approaches at a conceptual level.", "contraception|assisted reproduction|IVF"],
+  ["Human Biology", 2, "Reproduction and inheritance", "DNA and inheritance", "Relate DNA, genes and chromosomes to protein production and inherited traits.", "dna|transcription|translation"],
+  ["Human Biology", 2, "Reproduction and inheritance", "Inheritance patterns", "Use crosses and pedigrees to interpret dominant, recessive and sex-linked inheritance.", "punnett|pedigrees?|sex.linked|inheritance patterns?"],
+  ["Human Biology", 3, "Homeostasis and disease", "Nervous system", "Describe nervous system organisation and compare sensory, relay and motor pathways.", "nervous system|neurons?|reflex arcs?"],
+  ["Human Biology", 3, "Homeostasis and disease", "Nerve signalling", "Explain action potentials, synapses and neurotransmitter signalling.", "action potential|synapses?|neurotransmitters?"],
+  ["Human Biology", 3, "Homeostasis and disease", "Endocrine system", "Relate endocrine glands, hormones and target cells to responses.", "endocrine|hormones?|target cells?"],
+  ["Human Biology", 3, "Homeostasis and disease", "Feedback and temperature", "Explain negative feedback and responses to changes in body temperature.", "negative feedback|thermoregulation"],
+  ["Human Biology", 3, "Homeostasis and disease", "Glucose regulation", "Explain insulin and glucagon responses and their role in blood glucose regulation.", "blood glucose|insulin|glucagon|diabetes"],
+  ["Human Biology", 3, "Homeostasis and disease", "Water balance", "Explain the role of ADH and kidneys in regulating water balance.", "ADH|osmoregulation|water balance"],
+  ["Human Biology", 3, "Homeostasis and disease", "Protection against disease", "Distinguish barriers, inflammation and specific immune responses.", "innate immunity|inflammation|immune response"],
+  ["Human Biology", 3, "Homeostasis and disease", "Immunity", "Explain roles of lymphocytes, antibodies, immune memory and vaccination.", "lymphocytes?|antibodies|immune memory|vaccination"],
+  ["Human Biology", 4, "Human variation and evolution", "Genetic variation", "Explain sources of genetic variation and how inherited variation affects populations.", "genetic variation|mutation|recombination"],
+  ["Human Biology", 4, "Human variation and evolution", "Population change", "Use natural selection, genetic drift and gene flow to explain allele-frequency changes.", "natural selection|genetic drift|gene flow|allele frequenc"],
+  ["Human Biology", 4, "Human variation and evolution", "Speciation and evidence", "Explain isolation and speciation and evaluate fossil and molecular evidence.", "speciation|fossil record|molecular evidence"],
+  ["Human Biology", 4, "Human variation and evolution", "Primate relationships", "Compare primate characteristics and interpret evidence for evolutionary relationships.", "primate characteristics|phylogen|comparative anatomy"],
+  ["Human Biology", 4, "Human variation and evolution", "Hominin evolution", "Compare traits such as bipedalism, dentition and cranial capacity across hominins.", "hominins?|bipedalism|cranial capacity|dentition"],
+  ["Human Biology", 4, "Human variation and evolution", "Human dispersal", "Evaluate evidence for the origin and dispersal of modern humans and the role of cultural change.", "out of africa|human migration|cultural evolution"]
+].map(([subject, unit, title, category, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'Science', subject, pathway: 'ATAR',
+  group: subject + ' ATAR · Unit ' + unit, strand: title + ' · ' + category,
+  statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -2920,7 +2986,7 @@ function drawCurriculum() {
   const seniorScience = curriculumArea === 'Science' && curriculumYear >= 11;
   const officialPoints = applications || maths || english || hass || seniorScience || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse Physics and Chemistry ATAR by unit, or open the other Science catalogue topics below. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse Physics, Chemistry, Biology and Human Biology ATAR by unit, or open other Science catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2941,6 +3007,12 @@ function drawCurriculum() {
     const chemistrySource = element('a', 'SCSA Chemistry syllabus');
     chemistrySource.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/chemistry';
     guide.append(' · ', chemistrySource);
+    for (const subject of ['Biology', 'Human Biology']) {
+      const link = element('a', 'SCSA ' + subject + ' syllabus');
+      link.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/' +
+        subject.toLowerCase().replace(' ', '-');
+      guide.append(' · ', link);
+    }
   }
   if (applications) {
     source.textContent = 'SCSA Mathematics Applications syllabus';
@@ -2961,7 +3033,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
