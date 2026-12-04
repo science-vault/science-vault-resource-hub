@@ -704,9 +704,131 @@ const mathematicsPoints = [
   year, strand, statement, terms: new RegExp(terms, 'i'), group, area: 'Mathematics'
 }));
 
+// Mathematics Applications ATAR content descriptions, paraphrased from the SCSA syllabuses.
+const applicationsPoints = [
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.1 · Convert salaries and hourly rates into pay and include overtime or other earnings.","hourly rate|overtime|salary"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.2 · Work out payments from government benefits or pension schedules.","government allowance|pension"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.3 · Create a personal budget that accounts for fixed and discretionary spending.","personal budget|budgeting"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.4 · Compare value for money by calculating unit prices.","unit cost|unit pric"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.5 · Apply percentage changes in practical pricing and financial situations.","percentage change|discount|markup|gst"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.6 · Use exchange rates to convert purchases into Australian dollars.","currency conversion|exchange rate"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.7 · Find share dividend payments from a rate or a dividend per share.","dividend"],
+  [11,"Unit 1","1.1 · Consumer arithmetic","1.1.8 · Use spreadsheets to perform repeated consumer arithmetic calculations.","spreadsheet.{0,30}(budget|consumer|finance)"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.1 · Evaluate an algebraic expression after substituting numbers.","substitut.{0,25}express|evaluat.{0,25}express"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.2 · Evaluate the subject of a formula using known values for the other variables.","substitut.{0,25}formula|evaluat.{0,25}formula"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.3 · Build and interpret a table of values from a formula using technology.","table of values|spreadsheet.{0,22}formula"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.4 · Arrange information in a matrix and interpret rows and columns.","matrix representation|organis.{0,20}matri"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.5 · Recognise common matrix types and give their dimensions.","identity matrix|zero matrix|matrix order|matrix dimensions"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.6 · Add and subtract matrices, multiply by a scalar and find matrix products.","matrix operations|matrix multiplication|scalar multiplication"],
+  [11,"Unit 1","1.2 · Algebra and matrices","1.2.7 · Use matrix operations, products or powers to solve a practical problem.","matrix powers|matrix model|matrix applications"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.1 · Apply Pythagoras in practical plane and simple solid geometry problems.","pythagor"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.2 · Find perimeters and areas in practical problems involving circles, sectors or composite shapes.","circle area|arc length|sector|composite area"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.3 · Calculate volumes of common solids and composites.","volume of|volume.{0,18}(sphere|prism|cone|cylinder)"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.4 · Calculate surface areas of common solids and composites.","surface area"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.5 · Recognise when plane figures, including triangles, are similar.","similar figures|similar triangles"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.6 · Use the scale factor to calculate corresponding lengths of similar figures.","linear scale|scale factor"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.7 · Read lengths from scale diagrams, maps and plans and apply them to practical problems.","scale drawing|scale plan|map scale"],
+  [11,"Unit 1","1.3 · Shape and measurement","1.3.8 · Use scale factors to relate both areas and volumes of similar objects.","area scale|volume scale|similar solids"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.1 · Plan and carry out the stages of a statistical investigation.","statistical investigation"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.2 · Distinguish ordered categories from categories with no natural order.","ordinal|nominal"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.3 · Distinguish count data from continuous measurements.","discrete.{0,25}continuous|data types"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.4 · Select a suitable display and describe a distribution and its unusual values.","stem plot|dot plot|histogram|distribution shape"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.5 · Calculate and interpret mean and standard deviation using technology.","standard deviation"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.6 · Describe values by how many standard deviations they are from the mean.","standard scores?|z.scores?"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.7 · Find quantiles of a normal distribution using its mean and standard deviation.","normal quantile|inverse normal|normal percentile"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.8 · Apply the empirical rule to approximately normal data.","empirical rule|68.{0,12}95.{0,12}99"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.9 · Find probabilities for values from a specified normal distribution.","normal distribution|normal probability"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.10 · Build parallel box plots and identify potential outliers using IQR fences.","parallel box|box plots?|outlier fences?"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.11 · Compare numerical groups using appropriate location and spread measures and plots.","compar.{0,24}(distributions|box plots)|interquartile range"],
+  [11,"Unit 2","2.1 · Univariate data analysis and statistical investigation","2.1.12 · Use the investigation process to draw evidence-based comparisons between groups.","statistical investigation|compar.{0,22}(groups|distributions)"],
+  [11,"Unit 2","2.2 · Applications of trigonometry","2.2.1 · Find missing sides or angles in right triangles with trigonometric ratios.","right.triangle trigonometry|soh.?cah.?toa"],
+  [11,"Unit 2","2.2 · Applications of trigonometry","2.2.2 · Find a triangle’s area from two sides and the angle between them.","area.{0,24}triangle.{0,18}(sine|trig)|trigonometric area"],
+  [11,"Unit 2","2.2 · Applications of trigonometry","2.2.3 · Apply the sine rule for acute triangles and the cosine rule to non-right triangles.","sine rule|cosine rule"],
+  [11,"Unit 2","2.2 · Applications of trigonometry","2.2.4 · Use trigonometry in practical problems including bearings.","bearings|elevation and depression|trigonometric applications"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.1 · Recognise and solve linear equations, using technology for complex cases.","linear equations"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.2 · Form, solve and interpret a linear equation from a practical situation.","linear.{0,20}word problems?|linear equation.{0,24}model"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.3 · Draw straight-line graphs manually or with technology.","straight.line graph|graphing linear"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.4 · Find a line’s gradient and intercepts from its equation or graph.","gradient.{0,26}intercept|slope.{0,26}intercept"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.5 · Use a straight-line graph to model and analyse a practical linear relationship.","linear modelling|linear model"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.6 · Explain what the gradient and intercepts of a linear model mean in context.","interpret.{0,25}(gradient|slope|intercept)"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.7 · Solve pairs of linear equations graphically or algebraically.","simultaneous equations|systems of linear"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.8 · Use the intersection of two lines to resolve a practical problem such as break-even.","break.even|intersection of two lines"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.9 · Sketch piecewise linear graphs and step graphs.","piecewise|step graphs?"],
+  [11,"Unit 2","2.3 · Linear equations and their graphs","2.3.10 · Interpret the segments or steps of practical graphs.","piecewise|step graphs?"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.1 · Frame a statistical question and plan to investigate a relationship between two variables.","statistical investigation"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.2 · Construct a two-way frequency table and calculate marginal totals and percentages.","two.way tables?|marginal totals"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.3 · Choose row or column percentages to look for categorical association.","conditional proportions?|two.way tables?"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.4 · Describe a categorical association by comparing group percentages.","categorical association|two.way tables?"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.5 · Construct scatter plots to look for patterns between numerical variables.","scatter plots?"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.6 · Describe association by direction, form and strength.","scatter plots?|strength.{0,22}association"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.7 · Calculate and interpret Pearson’s correlation coefficient with technology.","correlation coefficient|pearson"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.8 · Identify which variable explains or predicts the response variable.","response variable|explanatory variable"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.9 · Use a scatter plot to decide what kind of relationship the data suggest.","scatter plots?"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.10 · Fit a least-squares line to model a linear relationship.","least.squares|linear regression"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.11 · Check whether a linear fit is suitable with a residual plot.","residual plots?"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.12 · Interpret the fitted slope and intercept in the original context.","regression.{0,25}(slope|intercept)|slope.{0,20}intercept"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.13 · Interpret the proportion of variation explained by a linear model.","coefficient of determination|r.squared"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.14 · Make predictions using the fitted equation.","regression predictions?|predict.{0,20}regression"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.15 · Distinguish predictions within the observed range from predictions beyond it.","interpolation|extrapolation"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.16 · Report the analysis and findings clearly and concisely.","bivariate analysis|statistical report"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.17 · Explain why an observed association alone cannot establish a causal relationship.","correlation.{0,20}causation|association.{0,20}causation"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.18 · Consider alternatives such as chance or a related third variable when discussing association.","confounding|lurking variables?|correlation.{0,20}causation"],
+  [12,"Unit 3","3.1 · Bivariate data analysis","3.1.19 · Complete a statistical investigation into the relationship between variables.","bivariate investigation|statistical investigation"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.1 · Generate arithmetic terms from a recurrence rule.","arithmetic sequence|arithmetic recurrence"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.2 · Represent arithmetic sequences in tables and graphs and identify their linear behaviour.","arithmetic sequence|linear sequence"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.3 · Find a rule giving any term of an arithmetic sequence.","arithmetic sequence|arithmetic nth term"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.4 · Use arithmetic sequences to model linear growth or decay.","arithmetic growth|arithmetic sequence|linear growth"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.5 · Generate geometric terms using a recurrence rule.","geometric sequence|geometric recurrence"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.6 · Display geometric terms in tables and graphs and identify their behaviour.","geometric sequence|geometric growth"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.7 · Find a formula for any term of a geometric sequence.","geometric sequence|geometric nth term"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.8 · Apply geometric sequences to practical growth or decay models.","geometric sequence|exponential growth|exponential decay"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.9 · Generate and examine terms from a general first-order linear recurrence.","first.order recurrence|linear recurrence"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.10 · Investigate the long-term behaviour of a sequence defined by recurrence.","long.term behaviour|recurrence relation"],
+  [12,"Unit 3","3.2 · Growth and decay in sequences","3.2.11 · Model and analyse practical situations using first-order recurrence relations.","recurrence model|recurrence relation"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.1 · Use graph terminology for vertices, edges, loops, degrees and connectedness.","graph theory|vertices.{0,20}edges"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.2 · Build a network model of a practical situation.","network model|network diagrams?"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.3 · Form adjacency matrices from graphs or digraphs and use them to analyse connections.","adjacency matri"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.4 · Identify planar graphs and their faces.","planar graphs?"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.5 · Solve planar-graph problems using Euler’s formula linking vertices, edges and faces.","euler.{0,15}formula|planar graphs?"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.6 · Distinguish walks, trails, paths and closed versions of these in networks.","walks.{0,25}trails|paths.{0,25}trails"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.7 · Find shortest paths in practical network problems.","shortest path|dijkstra"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.8 · Identify Eulerian and semi-Eulerian graphs and determine when trails exist.","eulerian|euler trails?"],
+  [12,"Unit 3","3.3 · Graphs and networks","3.3.9 · Identify Hamiltonian and semi-Hamiltonian graphs and use vertex visits in practical route problems.","hamiltonian"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.1 · Plot observations in time order.","time series plots?|time series graphs?"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.2 · Describe long-term trends, seasonality and other features of time series plots.","time series trend|time series|seasonality"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.3 · Smooth time series data with moving averages, including spreadsheet methods.","moving average"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.4 · Calculate seasonal indices by the average percentage method.","seasonal indices|seasonal index"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.5 · Remove seasonal effects to analyse a time series.","deseasonalis|seasonal adjustment"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.6 · Fit a least-squares line to the long-term trend in time series data.","time series regression|least.squares"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.7 · Use a trend line to predict values and adjust the predictions for seasonality.","seasonal forecast|seasonal adjustment|time series forecast"],
+  [12,"Unit 4","4.1 · Time series analysis","4.1.8 · Apply the statistical investigation process to a time series question.","time series investigation|time series analysis"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.1 · Model compound-interest loans or investments using recurrence and investigate changed parameters.","compound interest|compound recurrence"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.2 · Calculate and compare effective annual interest rates.","effective annual rate|effective interest"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.3 · Use financial technology to solve compound-interest problems.","compound interest|financial calculator"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.4 · Use recurrence to analyse reducing-balance loans.","reducing.balance|loan recurrence"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.5 · Use financial technology to solve reducing-balance loan problems.","reducing.balance|loan amortisation"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.6 · Model an annuity with recurrence and investigate how its terms affect the result.","annuit|annuity recurrence"],
+  [12,"Unit 4","4.2 · Loans, investments and annuities","4.2.7 · Solve annuity problems using a financial calculator or software.","annuit|present value|future value"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.1 · Recognise practical situations that can be represented by trees or spanning trees.","spanning tree|network trees"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.2 · Find a minimum spanning tree in a connected weighted graph.","minimum spanning tree|prim.{0,10}algorithm|kruskal"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.3 · Use a spanning tree to find the least-cost way to connect locations.","minimal connector|minimum spanning tree"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.4 · Draw project networks showing activity durations and dependencies.","project network|precedence network"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.5 · Scan forward and backward to find earliest and latest activity start times.","earliest start|latest start|backward scan"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.6 · Find the critical path using earliest and latest start times.","critical path"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.7 · Determine the shortest possible project completion time from the critical path.","critical path|project completion"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.8 · Calculate available float for non-critical activities.","float time|slack time"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.9 · Solve small maximum-flow problems using cuts and network capacity.","maximum flow|minimum cut"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.10 · Use a bipartite graph, matrix or table to represent an allocation problem.","bipartite graph|assignment problem"],
+  [12,"Unit 4","4.3 · Networks and decision mathematics","4.3.11 · Find an optimal allocation using inspection or an assignment algorithm.","hungarian algorithm|optimal assignment"]
+].map(([year, group, strand, statement, terms]) => ({
+  year, group, strand, statement, terms: new RegExp(terms, 'i'),
+  area: 'Mathematics', subject: 'Mathematics Applications'
+}));
+
 function matchesSelectedPoint(row, point) {
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
-  return Boolean(curriculumKey(row)) && row.subject === 'Mathematics' &&
+  return Boolean(curriculumKey(row)) && row.subject === (point.subject || 'Mathematics') &&
+    (!point.subject || !row.pathway || row.pathway === 'ATAR') &&
     [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText].some(value => point.terms.test(value || ''));
 }
 
@@ -730,13 +852,17 @@ function drawCurriculum() {
   }));
 
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
-  const officialPoints = curriculumYear <= 10 && (curriculumArea === 'Science' || maths);
+  const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
+  const officialPoints = applications || maths || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = applications ? 'Mathematics Applications ATAR · Select a syllabus dot point. Worksheets for other senior Maths courses are under Catalogue topics below. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
-  source.href = curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
+  source.href = applications ? (curriculumYear === 11
+    ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1232188/Mathematics-Applications-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
+    : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
+    : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : maths ? 'https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1229467/Mathematics_Scope-and-sequence_7-10__For-implementation-in-2026.PDF'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
@@ -746,7 +872,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? applicationsPoints : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -755,7 +881,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
@@ -777,7 +903,7 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths) {
+  if (maths || applications) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
