@@ -509,6 +509,11 @@ const mathematicsPoints = [
     "Extend addition and subtraction to negative integers and use one operation to check the other.",
     "(add|subtract).{0,35}(integers|negative numbers)|integer.{0,10}(addition|subtraction)"
   ],
+  [7,"Understanding number","Use diagrams and numerical examples to explain how multiplication and division work with positive fractions.","fraction models?|fraction bars?|fraction.{0,25}(multiplication|division)|(multiply|divide).{0,20}fractions"],
+  [7,"Understanding number","Use diagrams and numerical examples to explain multiplication and division with positive decimals.","decimal models?|decimal.{0,25}(multiplication|division)|(multiply|divide).{0,20}decimals"],
+  [7,"Understanding number","Use place value to round decimals to a given number of decimal places.","round.{0,24}decimals?|decimal places|decimal rounding"],
+  [7,"Understanding number","Explain why calculation methods work using number properties, partitioning, inverse operations and the order of operations.","order of operations|distributive law|commutative law|associative law|inverse operations|partitioning"],
+  [7,"Understanding number","Compare quantities using ratios and fractions, and connect equivalent ratios with equivalent fractions.","equivalent ratios?|ratio and fractions?|ratio simplification"],
   [
     8,
     "Understanding number",
@@ -533,6 +538,8 @@ const mathematicsPoints = [
     "Justify mental and written methods for the four operations on rational numbers using number properties and inverse operations.",
     "rational.{0,12}numbers|order of operations|distributive law|commutative law|associative law"
   ],
+  [8,"Understanding number","Use proportional reasoning to find missing values in equivalent ratios and fractions.","proportional reasoning|equivalent ratios?|missing.{0,20}(ratio|fraction)"],
+  [8,"Understanding number","Compare and use familiar rates, including rates shown on graphs of a changing quantity over time.","unit rates?|distance.time|speed.time|rates? and ratios?|rates? of change"],
   [
     9,
     "Understanding number",
@@ -1786,7 +1793,7 @@ function drawCurriculum() {
     ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1232188/Mathematics-Applications-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
-    : maths ? 'https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1229467/Mathematics_Scope-and-sequence_7-10__For-implementation-in-2026.PDF'
+    : maths ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/mathematics/p-10-mat-curriculum'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
   if (applications) {
