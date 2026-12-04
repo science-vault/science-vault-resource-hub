@@ -757,6 +757,98 @@ const generalEnglishPoints = [
   group: 'English General · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
 }));
 
+const additionalEnglishPoints = [
+  ["English Foundation", [1, 2, 3, 4], "Reading texts", "Explain how texts use structure, techniques and conventions to suit a particular form.", "text structures?|genre conventions"],
+  ["English Foundation", [1, 2, 3, 4], "Reading texts", "Explain how language choices suit purpose and audience and convey attitudes or values.", "audience and purpose|values and attitudes"],
+  ["English Foundation", [1, 2, 3, 4], "Reading texts", "Use literary and language terms to discuss how texts work and why interpretations differ.", "metalanguage|text interpretation"],
+  ["English Foundation", [1, 2, 3, 4], "Producing texts", "Apply spelling, pronunciation, punctuation and grammar conventions when producing texts.", "spelling|punctuation|grammar|pronunciation"],
+  ["English Foundation", [1, 2, 3, 4], "Producing texts", "Brainstorm and organise ideas, then select a form, vocabulary and conventions that fit the audience and purpose.", "mind ?maps?|writing planner|text conventions"],
+  ["English Foundation", [1, 2, 3, 4], "Producing texts", "Use texts to communicate or challenge values and reflect on how effectively your choices work across audiences and cultures.", "values and attitudes|writing reflection|cultural context"],
+  ["English Foundation", [1, 2, 3, 4], "Speaking and listening", "Structure oral texts for particular purposes and audiences, and adapt delivery and listening to the situation.", "oral presentation|active listening|public speaking"],
+  ["English Preliminary", [1, 2], "Conventions", "Use familiar vocabulary, signs, images, objects and body language to identify people, places, actions and feelings.", "visual vocabulary|body language|emotion cards|communication symbols"],
+  ["English Preliminary", [1, 2], "Conventions", "Sequence ideas and practise questions, greetings, choices, requests and farewells.", "sequencing|social communication|greetings|making choices"],
+  ["English Preliminary", [1, 2], "Contextual understanding", "Listen and respond in familiar settings, adapting language or communication aids to purpose and audience.", "communication aids|functional communication|audience"],
+  ["English Preliminary", [1, 2], "Processes and strategies", "Ask for what you need, take turns, locate familiar texts and express ideas in an accessible mode.", "turn taking|expressing needs|communication symbols"],
+  ["English Preliminary", [1, 2], "Processes and strategies", "Attend to relevant information, retell familiar events, ask questions and consider feedback on communication.", "retell|sequencing|communication feedback"],
+  ["English Preliminary", [3, 4], "Conventions", "Build everyday vocabulary and use expression, body language, tone and volume to communicate.", "functional vocabulary|body language|tone of voice"],
+  ["English Preliminary", [3, 4], "Conventions", "Sequence ideas, ask different kinds of questions, and understand requests, instructions and directions.", "sequencing|following instructions|asking questions"],
+  ["English Preliminary", [3, 4], "Contextual understanding", "Communicate in familiar and new situations, share practical information and adapt language to audience and purpose.", "personal information|social communication|functional literacy"],
+  ["English Preliminary", [3, 4], "Processes and strategies", "Locate texts and information, take turns and clarify meaning through speech, symbols, images or writing.", "finding information|turn taking|communication aids"],
+  ["English Preliminary", [3, 4], "Processes and strategies", "Retell and record ideas, interpret labels or stories using prediction and sight words, and ask for help when needed.", "sight words|prediction|retell|functional reading"],
+  ["English Preliminary", [3, 4], "Processes and strategies", "Reflect on communication, respond to feedback and edit with visual or word prompts.", "communication feedback|picture prompts|word lists"],
+  ["Literature ATAR", [1], "Reading literary texts", "Compare personal and studied readings, considering how experience, context, conventions and reading practices affect interpretation.", "literary interpretation|reading practices"],
+  ["Literature ATAR", [1], "Distinctive literary features", "Analyse characterisation, narrative voice, figurative language, structural choices and sound or visual devices.", "unreliable narrator|characterisation|figurative language|sound devices"],
+  ["Literature ATAR", [1], "Creating analytical texts", "Build an interpretation using evidence and literary terminology, and experiment with modes and forms.", "literary essay|close reading|textual evidence"],
+  ["Literature ATAR", [1], "Creating imaginative texts", "Draw on real and imagined experience and experiment with storytelling, style and literary form.", "creative writing|literary form"],
+  ["Literature ATAR", [2], "Authors, readers, texts and contexts", "Analyse how context, genre expectations, intertextuality and reading strategies shape interpretations.", "genre conventions|intertextuality|reading practices"],
+  ["Literature ATAR", [2], "Form, language and content", "Compare literary devices, appropriation, parody and the blending of genres across forms.", "parody|appropriation|genre blending|literary devices"],
+  ["Literature ATAR", [2], "Creating analytical texts", "Use critical terms and relevant evidence to compare texts and organise arguments in varied forms.", "comparative essay|textual evidence|literary analysis"],
+  ["Literature ATAR", [2], "Creating imaginative texts", "Transform a studied text across modes or genres and reflect on the effects of adaptation.", "text adaptation|text transformation|creative response"],
+  ["Literature ATAR", [3], "Culture and identity", "Evaluate how literature represents culture, place and identity, including Australian experiences, and supports or challenges ideologies.", "australian identity|cultural representation|ideology"],
+  ["Literature ATAR", [3], "Representations of culture and identity", "Compare representations across time and discourse, accounting for style, intertextuality and the reader’s social position.", "discourse|intertextuality|cultural representation"],
+  ["Literature ATAR", [3], "Creating analytical texts", "Develop and evaluate independent interpretations through close observation, critical terminology and textual evidence.", "close reading|literary interpretation|textual evidence"],
+  ["Literature ATAR", [3], "Creating imaginative texts", "Experiment with language, style, form and medium to shape content and representation.", "creative writing|literary form"],
+  ["Literature ATAR", [4], "Authors, audiences and contexts", "Evaluate how literary traditions, cultural change, historical perspectives and audiences shape readings.", "literary traditions|reception context|historical context"],
+  ["Literature ATAR", [4], "Interpretations of literary texts", "Compare critical readings and analyse how form, conventions and language communicate values and assumptions.", "critical readings|literary interpretations?|values and assumptions"],
+  ["Literature ATAR", [4], "Creating analytical texts", "Sustain and justify an informed interpretation and evaluate other readings using close textual analysis.", "close reading|critical analysis|literary essay"],
+  ["Literature ATAR", [4], "Creating imaginative texts", "Adapt medium, viewpoint, voice and literary conventions for a particular audience and effect.", "narrative voice|text adaptation|creative writing"],
+  ["EAL/D Foundation", [1], "Communication skills and strategies", "Use everyday expressions, forms of address, non-verbal cues and turn-taking, and practise clarification and pronunciation.", "greetings|turn taking|pronunciation|phonics"],
+  ["EAL/D Foundation", [1], "Comprehension skills and strategies", "Use images, home language, sound cues and reference tools to identify familiar words and retell simple texts.", "picture dictionary|retell|phonics|main ideas?"],
+  ["EAL/D Foundation", [1], "Language and text analysis", "Recognise the purposes and features of simple communication and everyday texts.", "text types?|functional literacy"],
+  ["EAL/D Foundation", [1], "Creating texts", "Use models and supports to produce short written, spoken or visual texts about familiar needs and experiences.", "modelled writing|personal recount|functional writing"],
+  ["EAL/D Foundation", [2], "Communication skills and strategies", "Use polite exchanges, request repetition or clarification and apply sound–symbol knowledge when decoding.", "polite requests|pronunciation|phonics"],
+  ["EAL/D Foundation", [2], "Comprehension skills and strategies", "Retell familiar stories, identify essential information and use organisers and reference tools.", "retell|graphic organi[sz]ers?|bilingual dictionary"],
+  ["EAL/D Foundation", [2], "Language and text analysis", "Identify purpose, audience and order of information, and expand everyday and subject vocabulary.", "text structures?|audience and purpose|subject vocabulary"],
+  ["EAL/D Foundation", [2], "Creating texts", "Create simple reports, recounts and spoken or multimedia texts on familiar topics.", "simple report|personal recount|multimodal writing"],
+  ["EAL/D Foundation", [3], "Communication skills and strategies", "Speak intelligibly, rephrase ideas, use common colloquial expressions and collaborate with others.", "pronunciation|colloquial expressions|collaboration"],
+  ["EAL/D Foundation", [3], "Comprehension skills and strategies", "Use context to infer word meaning, describe narrative details and retrieve information with organisers and dictionaries.", "context clues|plot details|retrieval chart"],
+  ["EAL/D Foundation", [3], "Language and text analysis", "Distinguish common genres and registers and recognise persuasive features and cultural differences in language use.", "register|text genres?|simple persuasion"],
+  ["EAL/D Foundation", [3], "Creating texts", "Create texts using familiar structures and language for different purposes, with planning and revision support.", "text structures?|writing process|modelled writing"],
+  ["EAL/D Foundation", [4], "Communication skills and strategies", "Begin, sustain and close conversations across modes, using stress, intonation, idiom and clarification strategies.", "conversation skills|intonation|idioms?"],
+  ["EAL/D Foundation", [4], "Comprehension skills and strategies", "Infer meaning, identify supporting details and cohesive references, and record information from varied sources.", "inference|supporting details|cohesion|note taking"],
+  ["EAL/D Foundation", [4], "Language and text analysis", "Explain how text features, tone, register and cultural values shape meaning and persuasion.", "tone and register|persuasive language|cultural values"],
+  ["EAL/D Foundation", [4], "Creating texts", "Produce and revise spoken, written and digital texts adapted to audience and purpose.", "multimodal writing|proofreading|audience and purpose"],
+  ["EAL/D General", [1], "Communication skills and strategies", "Share ideas, rephrase when needed, listen actively and use forms of address and familiar idioms appropriately.", "rephrasing|active listening|idioms?|pronunciation"],
+  ["EAL/D General", [1], "Comprehension skills and strategies", "Use context, translation, notes and sources to locate main ideas, plot details and cultural references.", "context clues|note taking|main ideas?|cultural references"],
+  ["EAL/D General", [1], "Language and textual analysis", "Identify purposes of texts, narrative perspectives and differences between spoken and written English.", "text purpose|narrative perspective|spoken and written language"],
+  ["EAL/D General", [1], "Creating texts", "Create texts for everyday and educational settings using suitable forms, vocabulary and revision strategies.", "functional writing|academic writing|writing process"],
+  ["EAL/D General", [2], "Communication skills and strategies", "Sustain spoken, written and digital exchanges using clarification, active listening and Standard Australian English conventions.", "clarification|active listening|communication conventions"],
+  ["EAL/D General", [2], "Comprehension skills and strategies", "Use structure to find information, infer main ideas and identify cohesion, figurative language and cultural references.", "inference|cohesion|figurative language"],
+  ["EAL/D General", [2], "Language and textual analysis", "Explain how structures, language choices and modes suit purpose and audience.", "text structures?|audience and purpose|register"],
+  ["EAL/D General", [2], "Creating texts", "Organise and revise spoken, written and multimodal texts for particular audiences and settings.", "multimodal writing|writing process|oral presentation"],
+  ["EAL/D General", [3], "Communication skills and strategies", "Adapt interaction, pronunciation, register and repair strategies to social and learning settings.", "register|pronunciation|clarification"],
+  ["EAL/D General", [3], "Comprehension skills and strategies", "Identify and interpret perspectives, evidence, implied meanings and cultural cues across texts.", "implied meaning|textual evidence|perspectives"],
+  ["EAL/D General", [3], "Language and textual analysis", "Analyse how structure, language and context shape representations and audience response.", "audience positioning|representation|text and context"],
+  ["EAL/D General", [3], "Creating texts", "Plan and produce texts that use an appropriate voice, structure and language for a defined audience.", "writer.s voice|writing process|audience and purpose"],
+  ["EAL/D General", [4], "Communication skills and strategies", "Participate in discussions and presentations, adjust register and use collaboration and feedback skills.", "discussion skills|oral presentation|register"],
+  ["EAL/D General", [4], "Comprehension skills and strategies", "Compare ideas and viewpoints, evaluate evidence and draw on sources to explain interpretations.", "comparative reading|evaluating evidence|source evaluation"],
+  ["EAL/D General", [4], "Language and textual analysis", "Examine how language choices, cultural assumptions and rhetorical strategies influence audiences.", "rhetorical devices|cultural assumptions|audience positioning"],
+  ["EAL/D General", [4], "Creating texts", "Develop, support and revise a viewpoint across written, spoken or multimodal forms.", "argument writing|multimodal composition|writing process"],
+  ["EAL/D ATAR", [1], "Communication skills and strategies", "Seek clarification, use intelligible pronunciation and non-verbal cues, and collaborate using active listening.", "pronunciation|clarification|active listening"],
+  ["EAL/D ATAR", [1], "Comprehension skills and strategies", "Predict and interpret content, distinguish main ideas and evidence, and use reference tools and source evaluation.", "main ideas?|source evaluation|comprehension strategies"],
+  ["EAL/D ATAR", [1], "Language and textual analysis", "Analyse register, purpose, cultural beliefs, imagery and representations of identity.", "register|imagery|cultural beliefs|identity"],
+  ["EAL/D ATAR", [1], "Creating texts", "Create and revise texts that apply suitable structures, language and evidence to social or academic purposes.", "academic writing|writing process|textual evidence"],
+  ["EAL/D ATAR", [2], "Communication skills and strategies", "Manage turn-taking and spoken presentation, using stress, register, tone and non-verbal cues to build rapport.", "turn taking|intonation|register|oral presentation"],
+  ["EAL/D ATAR", [2], "Comprehension skills and strategies", "Explain narratives and nonfiction arguments, interpret implicit cultural meanings and synthesise sources.", "narrative analysis|implied meaning|synthesis"],
+  ["EAL/D ATAR", [2], "Language and textual analysis", "Analyse assumptions, shifts in style and point of view, intertextual connections and visual representations of data.", "point of view|intertextuality|visual literacy"],
+  ["EAL/D ATAR", [2], "Creating texts", "Adapt voice, form and language when writing or presenting and support claims using well-selected information.", "argument writing|voice and tone|presentation skills"],
+  ["EAL/D ATAR", [3], "Communication skills and strategies", "Participate in prepared and impromptu exchanges, using prosody, non-verbal cues and appropriate register.", "impromptu speaking|intonation|register"],
+  ["EAL/D ATAR", [3], "Comprehension skills and strategies", "Compare texts across cultures and periods, evaluate facts and opinions and synthesise evidence around research questions.", "comparative reading|fact and opinion|research questions"],
+  ["EAL/D ATAR", [3], "Language and textual analysis", "Evaluate persuasion, humour, imagery, evidence and layout, considering how context and culture influence interpretation.", "persuasive techniques|visual layout|figurative language|cultural context"],
+  ["EAL/D ATAR", [3], "Creating texts", "Create texts for different audiences and purposes, drawing on research, perspectives and language choices.", "research writing|audience and purpose|writing process"],
+  ["EAL/D ATAR", [4], "Communication skills and strategies", "Manage collaborative exchanges and use prosody, register, non-verbal cues and persuasion for particular effects.", "discussion skills|intonation|understatement|exaggeration"],
+  ["EAL/D ATAR", [4], "Comprehension skills and strategies", "Compare purposes, values and bias, analyse rhetoric and connotations, and integrate and evaluate interpretations.", "bias|connotations|rhetorical devices|synthesis"],
+  ["EAL/D ATAR", [4], "Language and textual analysis", "Analyse context, positioning, stereotypes, cultural representations and appraisal in texts.", "audience positioning|stereotypes?|appraisal language|representation"],
+  ["EAL/D ATAR", [4], "Creating texts", "Develop and refine sustained positions for different readers or listeners using rhetorical, stylistic and structural choices.", "argument writing|rhetorical devices|writing process"]
+].flatMap(([course, units, strand, statement, terms]) => {
+  const pathway = course.split(' ').at(-1);
+  const subject = course.slice(0, -(pathway.length + 1));
+  return units.map(unit => ({
+    year: unit < 3 ? 11 : 12, area: 'English', subject, pathway,
+    group: course + ' · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
+  }));
+});
+
 const mathematicsPoints = [
   [
     7,
@@ -2032,7 +2124,8 @@ function matchesSelectedPoint(row, point) {
   if (point.area === 'English') {
     if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
         row.collection === 'extra' || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
-    if (point.subject && (row.subject !== point.subject || row.pathway !== point.pathway)) return false;
+    const subject = row.subject === 'English as an Additional Language or Dialect' || row.subject === 'EALD' ? 'EAL/D' : row.subject;
+    if (point.subject && (subject !== point.subject || row.pathway !== point.pathway)) return false;
     const metadata = [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText];
     return metadata.some(value => (point.code && String(value || '').toUpperCase().includes(point.code)) || point.terms.test(value || ''));
   }
@@ -2067,7 +2160,7 @@ function drawCurriculum() {
   const seniorEnglish = english && curriculumYear >= 11;
   const officialPoints = applications || maths || english || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse English ATAR and General by unit. Other senior English courses are available as catalogue topics where worksheets are listed. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2099,7 +2192,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints] : englishPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
