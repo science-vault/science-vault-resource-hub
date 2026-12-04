@@ -592,6 +592,92 @@ const englishPoints = [
   year: Number(code.match(/^WA(\d+)/)[1]), area: 'English', group, strand, code, statement: code + ' · ' + description, terms: new RegExp(terms, 'i')
 }));
 
+const seniorEnglishPoints = [
+  [1, "Language, context and meaning", "Explain how circumstances influence the production and intended use of a text.", "text and context|production context"],
+  [1, "Language, context and meaning", "Analyse language choices for different purposes and contexts using relevant terminology.", "language choices|metalanguage"],
+  [1, "Language, context and meaning", "Evaluate how the chosen mode, including digital formats, influences audience response.", "digital texts?|multimodal|audience response"],
+  [1, "Imaginative, interpretive and persuasive texts", "Explain how conventions, structure and language express ideas and viewpoints.", "text conventions|perspective"],
+  [1, "Imaginative, interpretive and persuasive texts", "Compare how different text types use structure, language and style.", "text types?|text styles?"],
+  [1, "Imaginative, interpretive and persuasive texts", "Analyse how word choice, idioms and rhetorical techniques serve a purpose in context.", "idioms?|rhetoric|word choice"],
+  [1, "Imaginative, interpretive and persuasive texts", "Evaluate the effects of descriptive language and imagery.", "imagery|descriptive language"],
+  [1, "Responses to texts", "Evaluate how differing views about a text’s purpose influence responses.", "author.s purpose|reader response"],
+  [1, "Responses to texts", "Analyse how personal, cultural and social circumstances shape responses.", "cultural context|reader response"],
+  [1, "Responses to texts", "Evaluate how imaginative, interpretive and persuasive techniques shape responses.", "persuasive techniques|literary techniques"],
+  [1, "Creating texts", "Adapt form, content, style and tone for audiences and purposes in actual or imagined situations.", "writing for audience|writing style|tone"],
+  [1, "Creating texts", "Use a range of technologies to create texts.", "digital publishing|digital authoring"],
+  [1, "Creating texts", "Combine written, spoken and visual elements where appropriate.", "multimodal composition|multimodal writing"],
+  [1, "Creating texts", "Build arguments supported by evidence.", "argument writing|evidence.based argument"],
+  [1, "Creating texts", "Use appropriate quotation and citation methods.", "quotations?|referencing"],
+  [1, "Creating texts", "Plan, draft, edit and proofread texts.", "drafting|proofreading|writing process"],
+  [1, "Creating texts", "Use spelling, punctuation, syntax and subject terminology accurately.", "proofreading|syntax|metalanguage"],
+  [1, "Reflecting on texts", "Use textual evidence to assess the purpose and context of a text.", "textual evidence|text and context"],
+  [1, "Reflecting on texts", "Question how people have responded to texts.", "reader response|audience response"],
+  [1, "Reflecting on texts", "Investigate the purposes and effects of imaginative, interpretive and persuasive writing.", "text purpose|persuasive writing|imaginative writing"],
+  [2, "Comparing texts", "Explain connections between a text’s purpose and context.", "purpose and context|text and context"],
+  [2, "Comparing texts", "Analyse style and structure across texts and modes.", "comparative analysis|text structures?"],
+  [2, "Comparing texts", "Evaluate how hybrid texts combine forms and conventions.", "hybrid texts?|genre blending"],
+  [2, "Representation", "Analyse how stylistic, structural and language choices shape perspectives and readings.", "representation|stylistic choices"],
+  [2, "Representation", "Evaluate how rhetorical devices work.", "rhetorical devices|rhetoric"],
+  [2, "Representation", "Analyse the effects of digital and multimodal features.", "digital texts?|multimodal analysis"],
+  [2, "Representation", "Analyse how textual choices build mood and convey attitude.", "mood and tone|attitude and mood"],
+  [2, "Responses to texts", "Analyse how structure and language shape your interpretation and others’ interpretations.", "text interpretation|reader response"],
+  [2, "Responses to texts", "Analyse how portrayals of ideas, attitudes and voices affect responses.", "representation|narrative voice"],
+  [2, "Responses to texts", "Examine how imaginative, interpretive and persuasive techniques work together.", "hybrid texts?|persuasive techniques"],
+  [2, "Responses to texts", "Explain how responses change across periods and cultures.", "reception context|cultural context"],
+  [2, "Creating texts", "Use imaginative, interpretive and persuasive elements for varied contexts, purposes and audiences.", "imaginative writing|persuasive writing|interpretive writing"],
+  [2, "Creating texts", "Experiment with structure, language and multimodal techniques.", "multimodal composition|experimental writing"],
+  [2, "Creating texts", "Develop a consistent voice, tone and style.", "writer.s voice|tone and style"],
+  [2, "Creating texts", "Select textual evidence that supports an argument.", "textual evidence|argument writing"],
+  [2, "Creating texts", "Plan, draft, revise and proofread.", "writing process|proofreading"],
+  [2, "Creating texts", "Apply accurate spelling, punctuation, syntax and analytical terminology.", "syntax|metalanguage|proofreading"],
+  [2, "Creating texts", "Use appropriate quotation and referencing conventions.", "quotations?|referencing"],
+  [2, "Reflecting on texts", "Analyse the values and attitudes communicated by texts.", "values and attitudes"],
+  [2, "Reflecting on texts", "Evaluate how effectively texts portray voices, ideas and attitudes.", "representation|narrative voice"],
+  [2, "Reflecting on texts", "Examine how and why texts position readers and viewers.", "audience positioning|reader positioning"],
+  [3, "Comparing texts", "Compare language, structure and style across texts from different or similar genres and contexts.", "comparative analysis|stylistic choices"],
+  [3, "Comparing texts", "Explain how texts follow or challenge the conventions of genres and modes.", "genre conventions|subvert.{0,20}genre"],
+  [3, "Comparing texts", "Evaluate treatments of similar themes and issues across different texts.", "comparative themes|comparative analysis"],
+  [3, "Genre features", "Compare techniques and conventions across genres and modes.", "genre conventions|compare genres"],
+  [3, "Genre features", "Consider how writers can adapt or manipulate genre conventions.", "genre conventions|genre adaptation"],
+  [3, "Genre features", "Examine how genres and their conventions change over time.", "genre evolution|genre conventions"],
+  [3, "Responses to genre", "Analyse how patterns in language generate meaning.", "language patterns|repetition and effect"],
+  [3, "Responses to genre", "Evaluate the effect of fulfilling or disrupting audience expectations for a genre.", "genre expectations|genre conventions"],
+  [3, "Responses to genre", "Analyse how responses to genres change across historical and cultural contexts.", "reception context|cultural context"],
+  [3, "Creating texts", "Adapt existing texts for new purposes, audiences and contexts.", "text transformation|text adaptation"],
+  [3, "Creating texts", "Use language features inventively to create new texts.", "creative writing|imaginative writing"],
+  [3, "Creating texts", "Experiment with genre-specific structures and language for intended effects.", "genre writing|genre conventions"],
+  [3, "Creating texts", "Sustain a line of analysis and argument.", "analytical essay|argument writing"],
+  [3, "Creating texts", "Quote and reference sources using appropriate conventions.", "quotations?|referencing"],
+  [3, "Creating texts", "Plan, draft, edit and proofread.", "writing process|proofreading"],
+  [3, "Creating texts", "Apply accurate spelling, punctuation, syntax and analytical terminology.", "syntax|metalanguage|proofreading"],
+  [3, "Reflecting on texts", "Evaluate how different texts represent similar ideas in different ways.", "comparative representation|comparative analysis"],
+  [3, "Reflecting on texts", "Compare the effects of language features across genres and texts.", "language features|comparative analysis"],
+  [3, "Reflecting on texts", "Consider how audiences help construct a text’s meaning.", "reader response|audience reception"],
+  [4, "Texts and contexts", "Conduct a close analysis of a text.", "close reading|close analysis"],
+  [4, "Texts and contexts", "Examine how a text relates to the contexts in which it is situated.", "text and context|cultural context"],
+  [4, "Texts and contexts", "Compare the circumstances in which texts are produced and received.", "reception context|production context"],
+  [4, "Perspectives, attitudes and values", "Analyse what a text communicates, its purpose and its language choices.", "text purpose|language choices"],
+  [4, "Perspectives, attitudes and values", "Analyse the effects of voice and narrative viewpoint.", "narrative voice|narrative point of view"],
+  [4, "Perspectives, attitudes and values", "Consider alternative interpretations and contextual evidence to develop an argument.", "alternative interpretations|critical interpretations"],
+  [4, "How texts convey perspectives", "Evaluate how genre, mode and text type communicate a perspective.", "genre conventions|multimodal analysis"],
+  [4, "How texts convey perspectives", "Evaluate how texts portray viewpoints and values.", "representation|values and attitudes"],
+  [4, "How texts convey perspectives", "Analyse language choices that encourage empathy or provoke controversy.", "emotive language|audience positioning"],
+  [4, "Creating texts", "Choose language and style that sustain a personal voice and perspective.", "writer.s voice|personal voice"],
+  [4, "Creating texts", "Use precise, nuanced language.", "nuanced language|precise vocabulary"],
+  [4, "Creating texts", "Combine ideas and views in a developed argument.", "synthesis|argument writing"],
+  [4, "Creating texts", "Support interpretations and judgements with textual evidence.", "textual evidence|analytical essay"],
+  [4, "Creating texts", "Apply suitable quotation and referencing conventions.", "quotations?|referencing"],
+  [4, "Creating texts", "Plan, draft, edit and proofread.", "writing process|proofreading"],
+  [4, "Creating texts", "Use accurate spelling, punctuation, syntax and metalanguage.", "syntax|metalanguage|proofreading"],
+  [4, "Reflecting on texts", "Evaluate the perspectives and attitudes underpinning texts.", "values and attitudes|critical literacy"],
+  [4, "Reflecting on texts", "Question assumptions and values in texts.", "assumptions and values|critical literacy"],
+  [4, "Reflecting on texts", "Identify what a text emphasises, includes, omits or marginalises.", "marginali[sz]ation|bias|omissions?"],
+  [4, "Reflecting on texts", "Discuss and evaluate differing interpretations.", "alternative interpretations|critical interpretations"]
+].map(([unit, strand, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'English', subject: 'English', pathway: 'ATAR',
+  group: 'English ATAR · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -1867,8 +1953,9 @@ function matchesSelectedPoint(row, point) {
   if (point.area === 'English') {
     if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
         row.collection === 'extra' || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
+    if (point.subject && (row.subject !== point.subject || row.pathway !== point.pathway)) return false;
     const metadata = [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText];
-    return metadata.some(value => String(value || '').toUpperCase().includes(point.code) || point.terms.test(value || ''));
+    return metadata.some(value => (point.code && String(value || '').toUpperCase().includes(point.code)) || point.terms.test(value || ''));
   }
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
   return Boolean(curriculumKey(row)) && row.subject === (point.subject || 'Mathematics') &&
@@ -1897,16 +1984,18 @@ function drawCurriculum() {
 
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
-  const english = curriculumArea === 'English' && englishPoints.some(point => point.year === curriculumYear);
+  const english = curriculumArea === 'English';
+  const seniorEnglish = english && curriculumYear >= 11;
   const officialPoints = applications || maths || english || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse English ATAR by unit. Other senior English courses are available as catalogue topics where worksheets are listed. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
   source.href = applications ? (curriculumYear === 11
     ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1232188/Mathematics-Applications-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
+    : seniorEnglish ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/english/english2'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : english ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/p-10-english-curriculum'
     : maths ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/mathematics/p-10-mat-curriculum'
@@ -1931,7 +2020,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? englishPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? seniorEnglishPoints : englishPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -1940,7 +2029,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || (english && strand === 'Language') || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (english && strand === 'Language') || (seniorEnglish && strand.endsWith(curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
