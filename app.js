@@ -100,7 +100,7 @@ function render() {
   const sort = $('sort').value;
   if (selected === 'worksheets') {
     if (curriculumView) {
-      pool = curriculumPoint ? pool.filter(row => matchesCurriculumPoint(row, curriculumPoint))
+      pool = curriculumPoint ? pool.filter(row => matchesSelectedPoint(row, curriculumPoint))
         : curriculumTopic ? pool.filter(row => curriculumKey(row) === curriculumTopic) : [];
     }
     const query = worksheetQuery(curriculumView ? '' : $('query').value);
@@ -468,9 +468,10 @@ function showCurriculumTopics(holder) {
         button.type = 'button';
         button.setAttribute('aria-pressed', String(curriculumTopic === key));
         button.onclick = () => {
-          holder.querySelector('.curriculum-dot[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+          $('curriculumStrands').querySelector('.curriculum-dot[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
           button.setAttribute('aria-pressed', 'true');
           curriculumTopic = key;
+          curriculumPoint = null;
           page = 1;
           render();
           $('status').scrollIntoView({ block: 'start' });
@@ -480,6 +481,90 @@ function showCurriculumTopics(holder) {
     }
     return details;
   }));
+}
+
+// Paraphrased from SCSA Mathematics scope and sequence, 2026, Understanding number.
+const mathematicsPoints = [
+  [
+    7,
+    "Understanding number",
+    "Represent equivalent fractions using diagrams and numbers, including when denominators are unrelated.",
+    "equivalent fractions?|fraction equivalen"
+  ],
+  [
+    7,
+    "Understanding number",
+    "Explain and convert between percentages, fractions and decimals.",
+    "fractions.{0,30}decimals.{0,30}percent|convert.{0,40}(fractions?|percentages?|decimals?)"
+  ],
+  [
+    7,
+    "Understanding number",
+    "Use number lines and comparison signs to order integers, fractions, terminating decimals and percentages.",
+    "order.{0,30}(numbers|fractions|integers|decimals)|compare.{0,30}(numbers|fractions|integers|decimals)|number line"
+  ],
+  [
+    7,
+    "Understanding number",
+    "Extend addition and subtraction to negative integers and use one operation to check the other.",
+    "(add|subtract).{0,35}(integers|negative numbers)|integer.{0,10}(addition|subtraction)"
+  ],
+  [
+    8,
+    "Understanding number",
+    "Distinguish rational and irrational numbers and represent terminating, recurring and rounded decimals with suitable notation.",
+    "rational.{0,20}numbers|irrational|recurring decimals?"
+  ],
+  [
+    8,
+    "Understanding number",
+    "Place rational and irrational numbers on a number line and compare them, including percentages and powers.",
+    "ordering real numbers|compare.{0,30}(rational|irrational|real numbers)|number line|order.{0,20}(fractions|decimals|percentages)"
+  ],
+  [
+    8,
+    "Understanding number",
+    "Use number patterns and inverse relationships to explain multiplication and division involving negative integers.",
+    "(multiplication|multiply|division|divide).{0,30}(negative|integers)|integer.{0,12}(multiplication|division)"
+  ],
+  [
+    8,
+    "Understanding number",
+    "Justify mental and written methods for the four operations on rational numbers using number properties and inverse operations.",
+    "rational.{0,12}numbers|order of operations|distributive law|commutative law|associative law"
+  ],
+  [
+    9,
+    "Understanding number",
+    "Express very small and very large numbers in exact or rounded scientific notation as the context requires.",
+    "scientific notation|standard form|standard index form"
+  ],
+  [
+    9,
+    "Understanding number",
+    "Classify and order real numbers, including values in scientific notation, and compare them using equality and inequality signs.",
+    "real number|rational.{0,16}irrational|compar.{0,30}scientific notation"
+  ],
+  [
+    9,
+    "Understanding number",
+    "Optional · Develop a method for converting between recurring decimals and fractions.",
+    "recurring decimals?|repeating decimals?"
+  ],
+  [
+    10,
+    "Understanding number",
+    "Translate real-number inequalities between words, algebraic notation and number-line diagrams.",
+    "inequalit"
+  ]
+].map(([year, strand, statement, terms]) => ({
+  year, strand, statement, terms: new RegExp(terms, 'i'), group: 'Number and algebra', area: 'Mathematics'
+}));
+
+function matchesSelectedPoint(row, point) {
+  if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
+  return Boolean(curriculumKey(row)) && row.subject === 'Mathematics' &&
+    [row.title, row.topic, row.curriculumTopic, ...(row.keywords || [])].some(value => point.terms.test(value || ''));
 }
 
 function drawCurriculum() {
@@ -501,13 +586,15 @@ function drawCurriculum() {
     return button;
   }));
 
-  const officialPoints = curriculumYear <= 10 && curriculumArea === 'Science';
+  const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
+  const officialPoints = curriculumYear <= 10 && (curriculumArea === 'Science' || maths);
   const guide = $('curriculumGuide');
-  guide.textContent = officialPoints
+  guide.textContent = maths ? 'SCSA dot-point coverage starts with Number and algebra → Understanding number. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
-    : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science. ';
+    : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
   source.href = curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
+    : maths ? 'https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1229467/Mathematics_Scope-and-sequence_7-10__For-implementation-in-2026.PDF'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
   if (!officialPoints) {
@@ -516,7 +603,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of curriculumPoints.filter(point => point.year === curriculumYear)) {
+  for (const point of (maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -525,7 +612,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
@@ -537,6 +624,7 @@ function drawCurriculum() {
           holder.querySelector('.curriculum-dot[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
           button.setAttribute('aria-pressed', 'true');
           curriculumPoint = point;
+          curriculumTopic = null;
           page = 1;
           render();
           $('status').scrollIntoView({ block: 'start' });
@@ -546,6 +634,14 @@ function drawCurriculum() {
     }
     return section;
   }));
+  if (maths) {
+    const more = element('details', '', 'curriculum-strand');
+    const topics = element('div');
+    more.open = Boolean(curriculumTopic);
+    more.append(element('summary', 'Mathematics catalogue topics'), topics);
+    holder.append(more);
+    showCurriculumTopics(topics);
+  }
 }
 
 function setWorksheetView(showMap) {
