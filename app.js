@@ -849,6 +849,39 @@ const additionalEnglishPoints = [
   }));
 });
 
+const hassPoints = [
+  [7, "Australian Constitution", "Explain why Australia has a Constitution and what it does.", "australian constitution|constitutional government"],
+  [7, "Australian Constitution", "Distinguish the powers of the legislature, executive and judiciary.", "separation of powers|branches of government"],
+  [7, "Australian Constitution", "Compare the roles of the House of Representatives and the Senate.", "bicameral|house of representatives|senate"],
+  [7, "Australian Constitution", "Explain how referendums can change the Constitution and examine past proposals.", "referendum|constitutional change"],
+  [7, "Australia’s legal system", "Explain how the rule of law, presumption of innocence, burden of proof and fair trials support justice.", "rule of law|presumption of innocence|burden of proof|fair trials?"],
+  [7, "Australia’s legal system", "Describe what judges, lawyers, courts and court officials do in a trial.", "court officials?|roles? of judges|courtroom roles?"],
+  [7, "Australia’s legal system", "Explain how jurors and witnesses help the courts administer justice.", "jury duty|jurors?|witnesses"],
+  [8, "Freedom and democracy", "Explain how legal freedoms of speech, association, assembly, religion and movement support democratic participation.", "freedom of (speech|association|assembly|religion|movement)|civil liberties"],
+  [8, "Freedom and democracy", "Explain how elections work and how governments are formed.", "electoral process|forming government|australian elections?"],
+  [8, "Freedom and democracy", "Investigate how people can vote, contact representatives, lobby or take direct action.", "civic participation|lobby groups?|direct action"],
+  [8, "Law and order", "Explain how parliaments enact statute law.", "statute law|how laws are made|passing a bill"],
+  [8, "Law and order", "Explain how court decisions develop common law.", "common law|judicial precedent"],
+  [8, "Law and order", "Distinguish criminal and civil law and describe the place of First Nations customary law.", "criminal law|civil law|customary law"],
+  [8, "Law and order", "Describe young people’s rights and responsibilities in encounters with law enforcement.", "youth justice|police powers|rights and responsibilities.{0,20}police"],
+  [9, "Shaping voter decisions", "Explain the roles of political parties and independent representatives in Australian government.", "political parties|independent representatives?"],
+  [9, "Shaping voter decisions", "Investigate what influences citizens’ choices during elections.", "voter decisions?|voting behaviour|election campaigns?"],
+  [9, "Shaping voter decisions", "Examine how social media and emerging technologies shape understanding of political issues.", "political social media|social media.{0,30}(politic|election)|digital campaigning"],
+  [9, "Shaping voter decisions", "Describe ways young people can contribute to civic life in Australia and act as global citizens.", "youth civic participation|global citizenship|civic engagement"],
+  [9, "Australian court system", "Explain how Australian courts operate and distinguish their jurisdictions.", "court hierarchy|court jurisdiction|australian court system"],
+  [9, "Australian court system", "Explain equality before the law, judicial independence and the right of appeal.", "judicial independence|right of appeal|equality before the law"],
+  [9, "Australian court system", "Investigate factors that can prevent principles of justice from being applied fairly.", "access to justice|barriers to justice|miscarriage of justice"],
+  [10, "Protecting democracy", "Compare Australia’s system of government and its values with another Asia–Pacific system.", "comparative government|asia.pacific.{0,25}government|systems of government"],
+  [10, "Protecting democracy", "Examine threats to democratic government in Australia and elsewhere.", "threats to democracy|democratic backsliding|political disinformation"],
+  [10, "Protecting democracy", "Explain how democratic safeguards, shared values and lawful dissent protect Australian society.", "democratic safeguards|right to dissent|protecting democracy"],
+  [10, "Protecting democracy", "Explain the role of the High Court in interpreting the Constitution.", "high court|constitutional interpretation"],
+  [10, "Australia as a global citizen", "Describe Australia’s responsibilities and roles internationally.", "australia.{0,20}global citizen|international responsibilities|foreign aid"],
+  [10, "Australia as a global citizen", "Explain how ratified agreements can shape Australian law and policy, including Australia’s response to UNDRIP.", "undrip|rights of indigenous peoples|international agreements|treaties"]
+].map(([year, strand, statement, terms]) => ({
+  year, area: 'Humanities and Social Sciences', group: 'Knowledge and understanding',
+  strand: 'Civics and Citizenship · ' + strand, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -2121,7 +2154,7 @@ const additionalMathsSources = [
 ];
 
 function matchesSelectedPoint(row, point) {
-  if (point.area === 'English') {
+  if (point.area === 'English' || point.area === 'Humanities and Social Sciences') {
     if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
         row.collection === 'extra' || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
     const subject = row.subject === 'English as an Additional Language or Dialect' || row.subject === 'EALD' ? 'EAL/D' : row.subject;
@@ -2156,11 +2189,12 @@ function drawCurriculum() {
 
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
+  const hass = curriculumArea === 'Humanities and Social Sciences' && curriculumYear <= 10;
   const english = curriculumArea === 'English';
   const seniorEnglish = english && curriculumYear >= 11;
-  const officialPoints = applications || maths || english || (curriculumYear <= 10 && curriculumArea === 'Science');
+  const officialPoints = applications || maths || english || hass || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : hass ? 'Browse the SCSA Civics and Citizenship dot points and select one to see matching worksheets. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2169,6 +2203,7 @@ function drawCurriculum() {
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : seniorEnglish ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/english/english2'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
+    : hass ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/humanities-and-social-sciences/p-10-hass-curriculum'
     : english ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/p-10-english-curriculum'
     : maths ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/mathematics/p-10-mat-curriculum'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
@@ -2192,7 +2227,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? hassPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -2201,7 +2236,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || hass || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
@@ -2223,7 +2258,7 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths || applications || english) {
+  if (maths || applications || english || hass) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
