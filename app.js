@@ -1017,7 +1017,7 @@ const methodsYear12Points = [
   area: 'Mathematics', subject: 'Mathematics Methods'
 }));
 
-// SCSA Specialist, Essential and Foundation content descriptions, plus Preliminary syllabus topics.
+// SCSA Specialist, Essential and Foundation content descriptions, plus Preliminary content descriptions and syllabus topics.
 const remainingSeniorMaths = [
   [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.1 · Distinguish implications, converses, inverses, contrapositives, negations and equivalence.","contrapositive|implication","Mathematics Specialist","ATAR"],
   [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.2 · Prove a statement by contradiction.","proof by contradiction","Mathematics Specialist","ATAR"],
@@ -1516,14 +1516,57 @@ const remainingSeniorMaths = [
   [12,"Mathematics Foundation · Unit 4","4.3 · Applying mathematical thinking","4.3.10 · Interpret everyday tables, charts and graphs.","charts|graphs","Mathematics Foundation","Foundation"],
   [12,"Mathematics Foundation · Unit 4","4.3 · Applying mathematical thinking","4.3.11 · Interpret and draw familiar maps and plans.","maps|plans","Mathematics Foundation","Foundation"],
   [12,"Mathematics Foundation · Unit 4","4.3 · Applying mathematical thinking","4.3.12 · Build simple three-dimensional objects from plans.","three-dimensional|plans","Mathematics Foundation","Foundation"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.1 · Whole-number recognition and counting","whole number|counting|place value|subitis","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.2 · Adding and subtracting whole numbers","addition|subtraction","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.3 · Recognising and using money","coins?|banknotes?|money","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.4 · Adding and subtracting money amounts","money|change|total cost","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.5 · Reading and using time","time|clock|calendar","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.6 · Measuring objects and quantities","measurement|length|capacity|mass","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.7 · Describing position and location","position|location|directions","Mathematics Preliminary","Preliminary"],
-  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.8 · Recognising and transforming shapes","shapes?|transformations?","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.1 · Compare small collections with everyday quantity words.","compar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.2 · Recognise quantities up to six without counting.","counting","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.3 · Say number sequences forwards and backwards to ten.","number sequence","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.4 · Count small collections by matching one number word to each object.","count","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.5 · Read and write numerals up to ten.","numerals","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.6 · Match a numeral to a collection containing that many objects.","numeral","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.7 · Use spoken and written numbers to compare the sizes of two sets.","compar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.8 · Use numbers as labels and use ordinal words to describe order.","ordinal","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.1 · Whole-number recognition and counting","1.1.9 · Share a small group fairly by distributing one item at a time.","time","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.2 · Adding and subtracting whole numbers","1.2.1 · Recognise how combining or separating groups changes their size.","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.2 · Adding and subtracting whole numbers","1.2.2 · Use everyday terms for adding and taking away.","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.2 · Adding and subtracting whole numbers","1.2.3 · Solve practical addition and subtraction problems within ten by counting or recognising small groups.","addition|subtraction|counting","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.2 · Adding and subtracting whole numbers","1.2.4 · Connect the plus sign to joining groups.","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.2 · Adding and subtracting whole numbers","1.2.5 · Connect the minus sign to taking items away.","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.2 · Adding and subtracting whole numbers","1.2.6 · Read or write a number sentence for a familiar addition or subtraction situation with support.","number sentence|addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.3 · Recognising and using money","1.3.1 · Recognise familiar Australian dollar coins and notes.","dollar|coins","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.3 · Recognising and using money","1.3.2 · Distinguish the value of dollars from cents.","dollars","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.3 · Recognising and using money","1.3.3 · Use everyday words associated with money and purchases.","money|purchases","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.3 · Recognising and using money","1.3.4 · Read and write simple whole-dollar amounts.","dollar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.3 · Recognising and using money","1.3.5 · Count one-dollar coins to totals up to ten dollars.","count|dollar|coins|dollars","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.4 · Adding and subtracting money amounts","1.4.1 · Recognise that joining money amounts increases the total and removing money decreases it.","money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.4 · Adding and subtracting money amounts","1.4.2 · Use language for adding and subtracting money.","money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.4 · Adding and subtracting money amounts","1.4.3 · Use counting or recognition of small sets to solve everyday money problems.","counting|money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.4 · Adding and subtracting money amounts","1.4.4 · Link the plus sign to combining amounts of money with support.","money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.4 · Adding and subtracting money amounts","1.4.5 · Link the minus sign to taking away an amount of money with support.","money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.4 · Adding and subtracting money amounts","1.4.6 · Read or write a number sentence for a simple money problem with support.","number sentence|money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.1 · Use everyday words to talk about time and sequence.","time","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.2 · Put familiar routine events in order.","time|clock|calendar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.3 · Follow a sequence of events shown in pictures.","time|clock|calendar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.4 · Recognise that clocks show the time of day.","clock|time","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.5 · Notice time passing and relate duration to everyday activities.","time","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.6 · Identify morning, afternoon and other parts of the day.","time|clock|calendar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.7 · Name and sequence the days of the week.","days of the week","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.5 · Reading and using time","1.5.8 · Name the seasons and connect them to familiar conditions.","seasons","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.6 · Measuring objects and quantities","1.6.1 · Use comparative words when describing measurements.","compar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.6 · Measuring objects and quantities","1.6.2 · Use words that distinguish length, mass and capacity.","length|mass|capacity","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.6 · Measuring objects and quantities","1.6.3 · Compare two objects directly by length, mass or capacity.","compar|length|mass|capacity","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.7 · Describing position and location","1.7.1 · Use position words to describe where people or things are.","position","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.7 · Describing position and location","1.7.2 · Use words for familiar directions and movement.","directions","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.7 · Describing position and location","1.7.3 · Give or follow simple spoken directions.","directions","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.7 · Describing position and location","1.7.4 · Draw a sketch map of a familiar place.","map","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.7 · Describing position and location","1.7.5 · Use a picture or simple map to locate an object or place.","map","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.1 · Use everyday spatial words to describe objects and positions.","spatial|position","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.2 · Recognise and name familiar flat and solid shapes.","solid|shapes","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.3 · Describe familiar shapes and objects using spatial language.","shapes|spatial","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.4 · Group objects by visible shape features.","shape","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.5 · Copy a picture made from familiar flat shapes.","shapes","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.6 · Match flat shapes and solids to pictures or diagrams.","shapes|solids","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.7 · Recognise a solid from a flat drawing.","solid","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.8 · Build solid or skeletal models by copying an example.","solid","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","1.8 · Recognising and transforming shapes","1.8.9 · Turn or reorient a flat shape or solid to fit a specified position.","shape|solid|position","Mathematics Preliminary","Preliminary"],
   [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.1 · Whole-number recognition and counting","whole number|counting|place value|subitis","Mathematics Preliminary","Preliminary"],
   [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.2 · Adding and subtracting whole numbers","addition|subtraction","Mathematics Preliminary","Preliminary"],
   [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.3 · Recognising and using money","coins?|banknotes?|money","Mathematics Preliminary","Preliminary"],
@@ -1605,7 +1648,7 @@ function drawCurriculum() {
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
   const officialPoints = applications || maths || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. Applications, Methods, Specialist, Essential and Foundation show numbered content descriptions. Preliminary shows syllabus topics. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. Applications, Methods, Specialist, Essential and Foundation show numbered content descriptions. Preliminary shows numbered descriptions in Unit 1 and syllabus topics in Units 2–4. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
