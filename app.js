@@ -564,7 +564,7 @@ const mathematicsPoints = [
 function matchesSelectedPoint(row, point) {
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
   return Boolean(curriculumKey(row)) && row.subject === 'Mathematics' &&
-    [row.title, row.topic, row.curriculumTopic, ...(row.keywords || [])].some(value => point.terms.test(value || ''));
+    [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText].some(value => point.terms.test(value || ''));
 }
 
 function drawCurriculum() {
