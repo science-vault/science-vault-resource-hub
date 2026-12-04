@@ -991,6 +991,58 @@ const hassPoints = [...hassKnowledgePoints, ...[7, 8, 9, 10].flatMap(year =>
   }))
 )];
 
+const seniorHassPoints = [
+  ["Economics", "ATAR", 1, "Microeconomics", "Scarcity and choice", "Use opportunity cost and production possibilities to explain economic choices.", "opportunity cost|production possibilit"],
+  ["Economics", "ATAR", 1, "Microeconomics", "Markets", "Model demand, supply, equilibrium and the effects of changes in market conditions.", "demand and supply|market equilibrium"],
+  ["Economics", "ATAR", 1, "Microeconomics", "Elasticity", "Explain and calculate how demand or supply responds to changes in price and related factors.", "elasticity"],
+  ["Economics", "ATAR", 1, "Microeconomics", "Market failure", "Analyse externalities, public goods and government responses to inefficient market outcomes.", "externalit|public goods|market failure"],
+  ["Economics", "ATAR", 2, "Macroeconomics", "Measuring the economy", "Interpret indicators of economic growth, unemployment and inflation.", "economic growth|unemployment|inflation|gross domestic product"],
+  ["Economics", "ATAR", 2, "Macroeconomics", "Economic activity", "Trace flows among sectors and explain the business cycle.", "circular flow|business cycle"],
+  ["Economics", "ATAR", 2, "Macroeconomics", "Macroeconomic objectives", "Explain the goals of Australian macroeconomic policy and tensions between them.", "macroeconomic objectives|price stability|full employment"],
+  ["Economics", "ATAR", 3, "Australia and the global economy", "International trade", "Apply comparative advantage and analyse the benefits and costs of trade and protection.", "comparative advantage|trade protection|tariffs?"],
+  ["Economics", "ATAR", 3, "Australia and the global economy", "Balance of payments", "Interpret the current and financial accounts and explain changes in Australia’s external position.", "balance of payments|current account|financial account"],
+  ["Economics", "ATAR", 3, "Australia and the global economy", "Exchange rates", "Analyse the determinants and effects of changes in the Australian dollar.", "exchange rates?|currency appreciation|currency depreciation"],
+  ["Economics", "ATAR", 4, "Macroeconomic theory and economic policy", "Macroeconomic models", "Use aggregate demand and aggregate supply to explain changes in output, prices and employment.", "aggregate demand|aggregate supply"],
+  ["Economics", "ATAR", 4, "Macroeconomic theory and economic policy", "Macroeconomic policy", "Compare the operation and effects of fiscal and monetary policy.", "fiscal policy|monetary policy|cash rate"],
+  ["Economics", "ATAR", 4, "Macroeconomic theory and economic policy", "Structural policy", "Analyse how structural policies affect productivity and economic performance.", "microeconomic reform|productivity|structural policy"],
+  ["Geography", "ATAR", 1, "Natural and ecological hazards", "Hazard processes", "Explain physical or ecological processes and the spatial distribution of selected hazards.", "natural hazards?|ecological hazards?|hazard distribution"],
+  ["Geography", "ATAR", 1, "Natural and ecological hazards", "Impacts and management", "Compare vulnerability, impacts and responses using hazard case studies.", "hazard management|disaster risk|vulnerability"],
+  ["Geography", "ATAR", 2, "Global networks and interconnections", "Networks and flows", "Analyse global networks and flows connecting places, people and businesses.", "global networks?|global interconnections?|global flows"],
+  ["Geography", "ATAR", 2, "Global networks and interconnections", "Impacts", "Evaluate how global interconnections affect places and how stakeholders respond.", "globalisation impacts?|globalization impacts?|supply chains?"],
+  ["Geography", "ATAR", 3, "Global environmental change", "Changing land cover", "Analyse causes and spatial patterns of land cover change.", "land cover change|deforestation|land use change"],
+  ["Geography", "ATAR", 3, "Global environmental change", "Impacts and responses", "Evaluate environmental and social consequences of land cover change and responses to it.", "land cover management|environmental change|land degradation"],
+  ["Geography", "ATAR", 4, "Planning sustainable places", "Urban challenges", "Investigate the distribution and causes of challenges facing urban settlements.", "urban challenges|urban growth|urban sprawl"],
+  ["Geography", "ATAR", 4, "Planning sustainable places", "Planning responses", "Evaluate planning strategies that improve the sustainability of selected places.", "sustainable cities|urban planning|sustainable places"],
+  ["Geography", "General", 1, "Geography of environments at risk", "Environments at risk", "Explain how physical and human processes affect selected environments at risk.", "environments at risk|environmental degradation"],
+  ["Geography", "General", 1, "Geography of environments at risk", "Management", "Investigate strategies for protecting or managing threatened environments.", "environmental management|ecosystem management"],
+  ["Geography", "General", 2, "Geography of people and places", "Population and settlement", "Investigate how people are distributed and how settlements develop and change.", "population distribution|settlement patterns?"],
+  ["Geography", "General", 2, "Geography of people and places", "Connections to place", "Investigate how human and environmental factors influence places and people’s choices.", "people and places|liveability|sense of place"],
+  ["Geography", "General", 3, "Natural and ecological hazards", "Hazard processes", "Describe the distribution, causes and development of selected hazards.", "natural hazards?|ecological hazards?"],
+  ["Geography", "General", 3, "Natural and ecological hazards", "Hazard impacts and responses", "Investigate hazard effects and compare responses that reduce risk.", "hazard impacts?|disaster management|hazard mitigation"],
+  ["Geography", "General", 4, "Global networks and interconnections", "Networks and flows", "Investigate how flows of goods, information or people connect places.", "global networks?|global interconnections?|global flows"],
+  ["Geography", "General", 4, "Global networks and interconnections", "Impacts on places", "Investigate the effects of global connections on communities and environments.", "globalisation|globalization|global supply chains?"],
+  ["Modern History", "ATAR", 1, "Understanding the modern world", "Historical context", "Explain the conditions, people and developments that drove change in the historical study selected for this unit.", "modern world|industrialisation|capitalism|revolution"],
+  ["Modern History", "ATAR", 1, "Understanding the modern world", "Evidence and interpretations", "Use evidence to evaluate historical causes, consequences, continuity and change.", "historical evidence|historical interpretations?|continuity and change"],
+  ["Modern History", "ATAR", 2, "Movements for change in the 20th century", "Origins and aims", "Explain why a selected twentieth-century movement emerged and what its participants sought to change.", "movements for change|civil rights movement|women.s movement"],
+  ["Modern History", "ATAR", 2, "Movements for change in the 20th century", "Methods and outcomes", "Analyse a movement’s strategies, opposition and effects using historical sources.", "protest movements?|social movements?|historical sources?"],
+  ["Modern History", "ATAR", 3, "Modern nations in the 20th century", "Nation and society", "Analyse developments, turning points and social change in the selected twentieth-century nation.", "modern nations|twentieth.century nation|political change"],
+  ["Modern History", "ATAR", 3, "Modern nations in the 20th century", "Power and interpretations", "Evaluate the role of leaders, groups and ideas using competing interpretations and evidence.", "historical interpretations?|modern history|primary sources?"],
+  ["Modern History", "ATAR", 4, "The modern world since 1945", "International developments", "Explain significant postwar developments and relationships in the selected historical study.", "postwar|cold war|decolonisation|decolonization"],
+  ["Modern History", "ATAR", 4, "The modern world since 1945", "Continuity and change", "Evaluate causes, consequences and interpretations of changes since 1945 using evidence.", "since 1945|postwar change|historical interpretations?"],
+  ["Politics and Law", "ATAR", 1, "Democracy and the rule of law", "Political systems", "Compare features of democratic and non-democratic political systems.", "political systems|democracy|non.democratic"],
+  ["Politics and Law", "ATAR", 1, "Democracy and the rule of law", "Legal systems", "Explain the rule of law, separation of powers and the operation of Australian institutions.", "rule of law|separation of powers|australian parliament"],
+  ["Politics and Law", "ATAR", 2, "Representation and justice", "Political representation", "Evaluate how electoral systems, parties and representatives shape representation.", "electoral systems?|political representation|voting systems?"],
+  ["Politics and Law", "ATAR", 2, "Representation and justice", "Justice", "Examine legal processes and assess how they support fairness and access to justice.", "procedural fairness|access to justice|justice system"],
+  ["Politics and Law", "ATAR", 3, "Political and legal power", "Political power", "Analyse constitutional and institutional sources of power, including federalism and parliamentary government.", "federalism|constitutional powers?|parliamentary government"],
+  ["Politics and Law", "ATAR", 3, "Political and legal power", "Legal power", "Analyse the role of the courts and how powers are exercised and checked.", "high court|judicial review|separation of powers"],
+  ["Politics and Law", "ATAR", 4, "Accountability and rights", "Accountability", "Evaluate how political and legal institutions and processes hold decision-makers to account.", "accountability|ministerial responsibility|parliamentary scrutiny"],
+  ["Politics and Law", "ATAR", 4, "Accountability and rights", "Rights", "Evaluate how rights are protected and compare approaches to rights protection.", "rights protection|human rights|bill of rights"]
+].map(([subject, pathway, unit, title, strand, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'Humanities and Social Sciences', subject, pathway,
+  group: subject + ' ' + pathway, strand: 'Unit ' + unit + ' · ' + title + ' · ' + strand,
+  statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -2298,12 +2350,13 @@ function drawCurriculum() {
 
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
-  const hass = curriculumArea === 'Humanities and Social Sciences' && curriculumYear <= 10;
+  const hass = curriculumArea === 'Humanities and Social Sciences';
+  const seniorHass = hass && curriculumYear >= 11;
   const english = curriculumArea === 'English';
   const seniorEnglish = english && curriculumYear >= 11;
   const officialPoints = applications || maths || english || hass || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units, or open the catalogue topics below. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2311,6 +2364,7 @@ function drawCurriculum() {
     ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1232188/Mathematics-Applications-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : seniorEnglish ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/english/english2'
+    : seniorHass ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/humanities-and-social-sciences'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : hass ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/humanities-and-social-sciences/p-10-hass-curriculum'
     : english ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/p-10-english-curriculum'
@@ -2336,7 +2390,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? hassPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -2345,7 +2399,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || hass || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (hass && !seniorHass) || (seniorHass && strand === seniorHassPoints[0].group) || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
