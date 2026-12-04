@@ -1497,6 +1497,55 @@ const seniorHassPoints = [
   statement, terms: new RegExp(terms, 'i')
 }));
 
+const physicsPoints = [
+  [1, "Linear motion", "Distinguish position, displacement, distance, speed, velocity and acceleration.", "kinematics|displacement|velocity and acceleration"],
+  [1, "Linear motion", "Interpret displacement–time, velocity–time and acceleration–time graphs.", "motion graphs?|velocity.time|displacement.time|acceleration.time"],
+  [1, "Linear motion", "Apply constant-acceleration equations, including free fall.", "suvat|constant acceleration|free fall"],
+  [1, "Forces", "Draw free-body diagrams, resolve forces and calculate the net force.", "free.body diagrams?|net force|resultant force"],
+  [1, "Forces", "Apply Newton’s laws to motion and distinguish interaction pairs.", "newton.s laws|newton.s (first|second|third)|force pairs?"],
+  [1, "Forces", "Analyse normal force, tension, friction and weight on horizontal surfaces and slopes.", "normal force|inclined plane|friction|tension"],
+  [1, "Momentum", "Apply impulse and momentum relationships to analyse changes in motion.", "impulse|change in momentum"],
+  [1, "Momentum", "Use conservation of momentum to analyse one-dimensional interactions and collisions.", "conservation of momentum|elastic collisions?|inelastic collisions?"],
+  [1, "Mechanical energy", "Relate work, energy transfer and power and calculate efficiency.", "work and energy|work done|mechanical power|efficiency"],
+  [1, "Mechanical energy", "Use kinetic and gravitational potential energy to analyse conservation and energy losses.", "kinetic energy|gravitational potential energy|conservation of energy"],
+  [1, "Thermal physics", "Use the particle model to distinguish temperature, internal energy and heat transfer.", "particle model|internal energy|temperature and heat"],
+  [1, "Thermal physics", "Explain conduction, convection and radiation in thermal systems.", "conduction|convection|thermal radiation"],
+  [1, "Thermal physics", "Calculate thermal energy changes using specific heat capacity and latent heat.", "specific heat|latent heat|calorimetry"],
+  [2, "Waves", "Distinguish transverse and longitudinal waves and relate frequency, period, wavelength and wave speed.", "transverse waves?|longitudinal waves?|wave equation|wavelength"],
+  [2, "Waves", "Analyse reflection, refraction, diffraction and superposition in wave systems.", "superposition|wave reflection|wave refraction|diffraction"],
+  [2, "Sound", "Use models of sound and standing waves to explain resonance and harmonics.", "standing waves?|harmonics?|resonance|sound waves?"],
+  [2, "Sound", "Relate pitch and loudness to wave properties and describe the behaviour of sound in different media.", "pitch and loudness|sound intensity|speed of sound"],
+  [2, "Nuclear physics", "Describe isotopes and nuclear stability and represent alpha, beta and gamma decay.", "radioactive decay|nuclear equations?|alpha decay|beta decay|gamma radiation"],
+  [2, "Nuclear physics", "Use half-life to predict changes in the activity or amount of a radioactive sample.", "half.life|radioactive activity"],
+  [2, "Nuclear physics", "Compare penetration and ionising ability of nuclear radiation and examine uses and risks.", "ionising radiation|radiation shielding|radiation risks?"],
+  [2, "Nuclear physics", "Explain nuclear fission and fusion and relate changes in mass to energy released.", "nuclear fission|nuclear fusion|mass defect|binding energy"],
+  [2, "Electric circuits", "Relate charge, current, potential difference and resistance in simple circuits.", "electric current|potential difference|ohm.s law"],
+  [2, "Electric circuits", "Use current, voltage and resistance rules to analyse series and parallel circuits.", "series circuits?|parallel circuits?|kirchhoff"],
+  [2, "Electric circuits", "Calculate power and electrical energy transfer and interpret current–voltage characteristics.", "electrical power|electrical energy|current.voltage|ohmic"],
+  [3, "Equilibrium", "Calculate torques and apply conditions for static equilibrium.", "torque|static equilibrium|moments?"],
+  [3, "Equilibrium", "Locate the centre of mass and explain its effect on stability.", "centre of mass|center of mass|stability"],
+  [3, "Gravity", "Use Newton’s law of gravitation to calculate forces and gravitational field strength.", "universal gravitation|gravitational field|newton.s law of gravitation"],
+  [3, "Gravity", "Relate circular motion to centripetal acceleration and force.", "centripetal acceleration|centripetal force|circular motion"],
+  [3, "Gravity", "Analyse orbital motion using gravitational and centripetal forces.", "orbital motion|satellites?|kepler"],
+  [3, "Motion in a gravitational field", "Separate horizontal and vertical components to analyse projectile motion.", "projectiles?|horizontal and vertical motion"],
+  [3, "Special relativity", "Explain the postulates of special relativity and compare inertial frames.", "inertial frames?|postulates of relativity|special relativity"],
+  [3, "Special relativity", "Calculate time dilation and length contraction and identify proper measurements.", "time dilation|length contraction|proper time|proper length"],
+  [3, "Special relativity", "Interpret relativistic energy and momentum and apply mass–energy equivalence.", "relativistic energy|relativistic momentum|mass.energy equivalence"],
+  [4, "Electric and magnetic fields", "Analyse forces on charges using electric fields and Coulomb’s law.", "coulomb.s law|electric field"],
+  [4, "Electric and magnetic fields", "Explain forces on moving charges and current-carrying conductors in magnetic fields.", "magnetic forces?|lorentz force|current.carrying conductor"],
+  [4, "Electromagnetic induction", "Calculate magnetic flux and use Faraday’s and Lenz’s laws to predict an induced emf.", "magnetic flux|faraday.s law|lenz.s law|induced emf"],
+  [4, "Applications of electromagnetism", "Explain operation of motors, generators and transformers using field models.", "electric motors?|generators?|transformers?"],
+  [4, "Light and quantum physics", "Use interference and diffraction as evidence for the wave model of light.", "double.slit|light diffraction|interference patterns?"],
+  [4, "Light and quantum physics", "Apply the photon model and explain the photoelectric effect, including threshold frequency and work function.", "photoelectric effect|work function|threshold frequency|photon energy"],
+  [4, "Light and quantum physics", "Explain matter waves and apply the de Broglie relationship.", "de broglie|matter waves?|electron diffraction"],
+  [4, "Atomic physics", "Relate quantised energy levels to line spectra and calculate photon energies for transitions.", "line spectr|energy levels?|atomic spectra"],
+  [4, "Particle physics", "Describe the Standard Model, fundamental particles and interactions.", "standard model|quarks?|leptons?|fundamental interactions?"],
+  [4, "Particle physics", "Apply conservation laws to particle reactions and explain particle–antiparticle interactions.", "particle reactions?|antimatter|annihilation|pair production"]
+].map(([unit, strand, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'Science', subject: 'Physics', pathway: 'ATAR',
+  group: 'Physics ATAR · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -2769,7 +2818,7 @@ const additionalMathsSources = [
 ];
 
 function matchesSelectedPoint(row, point) {
-  if (point.area === 'English' || point.area === 'Humanities and Social Sciences') {
+  if (point.area === 'English' || point.area === 'Humanities and Social Sciences' || (point.area === 'Science' && point.year >= 11)) {
     const sharedSeniorGeography = point.subject === 'Geography' && point.year >= 11 &&
       row.subject === 'Geography' && !row.pathway;
     if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
@@ -2814,9 +2863,10 @@ function drawCurriculum() {
   const seniorHass = hass && curriculumYear >= 11;
   const english = curriculumArea === 'English';
   const seniorEnglish = english && curriculumYear >= 11;
-  const officialPoints = applications || maths || english || hass || (curriculumYear <= 10 && curriculumArea === 'Science');
+  const seniorScience = curriculumArea === 'Science' && curriculumYear >= 11;
+  const officialPoints = applications || maths || english || hass || seniorScience || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse Physics ATAR by unit, or open the other Science catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2825,6 +2875,7 @@ function drawCurriculum() {
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : seniorEnglish ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/english/english2'
     : seniorHass ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/humanities-and-social-sciences'
+    : seniorScience ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/physics'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : hass ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/humanities-and-social-sciences/p-10-hass-curriculum'
     : english ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/p-10-english-curriculum'
@@ -2850,7 +2901,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? physicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -2859,7 +2910,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || (hass && !seniorHass) || (seniorHass && strand === seniorHassPoints[0].group) || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (seniorScience && strand.endsWith(curriculumYear === 11 ? "Unit 1" : "Unit 3")) || (hass && !seniorHass) || (seniorHass && strand === seniorHassPoints[0].group) || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
@@ -2881,7 +2932,7 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths || applications || english || hass) {
+  if (maths || applications || english || hass || seniorScience) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
