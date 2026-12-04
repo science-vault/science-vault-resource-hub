@@ -825,6 +825,106 @@ const applicationsPoints = [
   area: 'Mathematics', subject: 'Mathematics Applications'
 }));
 
+// Mathematics Methods ATAR Year 11, SCSA syllabus for teaching from 2026.
+const methodsYear11Points = [
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.1 · Recognise a combination as an unordered selection of distinct objects.","combinations"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.2 · Use combination notation and calculate the number of selections.","binomial coefficient|combinations|ncr"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.3 · Relate Pascal’s triangle to combination counts and binomial expansions.","pascal|binomial expansion"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.4 · Describe sample spaces and events using sets.","sample spaces?"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.5 · Use set notation for unions, intersections, complements and exclusive events.","set notation|union.{0,22}intersection|venn"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.6 · Represent practical events and relationships with sets and Venn diagrams.","venn diagrams?"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.7 · Interpret probability as a measure of likelihood.","probability scale|likelihood"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.8 · Recognise the bounds for probabilities and identify impossible and certain events.","impossible and certain|probability scale"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.9 · Use the addition rule and complement rule to calculate event probabilities.","addition rule|complement rule|probability.{0,20}union"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.10 · Estimate probabilities with observed relative frequencies.","relative frequenc|experimental probability"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.11 · Identify conditional events from their wording and explain their meaning.","conditional probability"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.12 · Use conditional notation and the product rule to find joint probabilities.","conditional probability|multiplication rule"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.13 · Determine what it means for one event to be independent of another.","independent events"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.14 · Apply the product rule for independent events and use it to test independence.","independent events|multiplication rule"],
+  ["Mathematics Methods ATAR · Unit 1","1.1 · Counting and probability","1.1.15 · Use observed frequencies to estimate conditional probabilities and investigate independence.","conditional.{0,20}frequenc|two.way tables"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.1 · Identify a line’s intercepts and gradient from its equation or graph.","linear graph|gradient.{0,25}intercept"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.2 · Find equations of straight lines, including parallel and perpendicular lines.","equation of a line|parallel.{0,20}perpendicular"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.3 · Recognise practical situations in which two variables have a quadratic relationship.","quadratic model|quadratic relationship"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.4 · Identify the shapes and features of parent and transformed parabolas.","parabol|quadratic graph"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.5 · Solve quadratics using methods including completing the square and the quadratic formula.","completing the square|quadratic formula"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.6 · Find the equation of a quadratic from given features or points.","equation.{0,20}quadratic|equation.{0,20}parabola"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.7 · Use the discriminant and find a quadratic’s zeros and turning point.","discriminant|quadratic.{0,25}turning point"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.8 · Recognise the main features of a quadratic in general form.","quadratic graph|general form.{0,16}quadratic"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.9 · Explain and recognise inverse proportional relationships.","inverse proportion|inverse variation"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.10 · Identify and find equations of reciprocal graphs and their transformations.","reciprocal graph|rectangular hyperbola"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.11 · Describe the shape and end behaviour of positive-integer, reciprocal and square-root power graphs.","power functions?|square.root graph|reciprocal graph"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.12 · Identify polynomial coefficients and degree.","polynomial degree|degree of.{0,15}polynomial|polynomial coefficient"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.13 · Expand products to form quadratic or cubic polynomials.","expand.{0,22}(binomial|polynomial)|polynomial expansion"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.14 · Identify cubic graph features and determine equations in factored or transformed form.","cubic graph|cubic functions"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.15 · Factorise cubics when roots are known or can be read from a graph.","factor.{0,18}cubic|roots.{0,18}cubic"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.16 · Solve cubic equations when roots are readily available or by using technology.","solve.{0,18}cubic|cubic equations"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.17 · Identify a circle’s centre and radius and work between its graph and equation.","equation of a circle|circle equation"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.18 · Recognise the shape and axis of symmetry of the sideways parabola y² = x.","sideways parabola|horizontal parabola"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.19 · Explain a function as a rule assigning each input a single output.","definition of a function|function mapping"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.20 · Read and write function notation and find domain and range.","domain and range|function notation"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.21 · Interpret the graph of a function as input-output pairs.","function graph|graph of a function"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.22 · Sketch horizontal and vertical translations of a function graph.","graph translations|function translations|graph transformations"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.23 · Sketch horizontal and vertical dilations of a function graph.","graph dilations|function dilations|graph transformations"],
+  ["Mathematics Methods ATAR · Unit 1","1.2 · Functions and graphs","1.2.24 · Distinguish functions from other relations with the vertical line test.","vertical line test|functions and relations"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.1 · Use sine, cosine and tangent as ratios of sides in right-angled triangles.","soh.?cah.?toa|right.triangle trigonometry"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.2 · Define sine, cosine and tangent with the unit circle in degrees and identify their periods.","unit circle|trigonometric periodicity"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.3 · Connect a line’s inclination to its gradient using tangent.","angle of inclination|gradient.{0,24}tangent"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.4 · Apply the sine rule, including the ambiguous case, the cosine rule and the trigonometric area formula.","sine rule|cosine rule|ambiguous case"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.5 · Define radian measure and convert between radians and degrees.","radian measure|degrees.{0,20}radians?"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.6 · Use radians to calculate arc lengths and areas of sectors or segments.","arc length|sector area|circular segments?"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.7 · Use the unit circle to define trigonometric functions and periods in radians.","unit circle|trigonometric periodicity"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.8 · Find exact trig values at multiples of π/6 and π/4.","exact trig|special angles|exact trigonometric"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.9 · Identify the graphs of sine, cosine and tangent over extended domains.","trigonometric graphs|sine graph|cosine graph|tangent graph"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.10 · Explain and sketch how a multiplier changes sine and cosine amplitudes.","amplitude|trigonometric transformations"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.11 · Explain and sketch how an input multiplier changes a trigonometric graph’s period.","period.{0,22}(sine|cosine|tangent)|trigonometric transformations"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.12 · Explain and sketch phase shifts in sine, cosine and tangent graphs.","phase shift|trigonometric transformations"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.13 · Relate sine and cosine graphs through quarter-period translations.","phase shift|sine.{0,18}cosine.{0,18}translation"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.14 · Prove and use angle addition and subtraction identities.","angle sum|angle difference|compound angle"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.15 · Model and solve problems involving periodic behaviour with trigonometric functions.","trigonometric model|periodic model|sinusoidal model"],
+  ["Mathematics Methods ATAR · Unit 1","1.3 · Trigonometric functions","1.3.16 · Solve trigonometric equations algebraically in simple cases or with technology.","trigonometric equations"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.1 · Apply index laws including fractional and negative powers.","index laws|negative indices|fractional indices"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.2 · Translate between roots and fractional powers.","fractional indices|radicals"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.3 · Use scientific notation and significant figures.","scientific notation|significant figures"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.4 · Establish and apply the algebraic rules for exponential functions.","exponential properties|index laws"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.5 · Identify the shape, intercept and asymptote of exponential graphs.","exponential graphs?|exponential asymptote"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.6 · Select and apply an exponential model in a practical context.","exponential growth|exponential decay|exponential model"],
+  ["Mathematics Methods ATAR · Unit 2","2.1 · Exponential functions","2.1.7 · Solve exponential equations by algebra where appropriate or using technology.","exponential equations"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.1 · Generate an arithmetic sequence from its recurrence and common difference.","arithmetic sequence|common difference"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.2 · Derive and use an explicit formula for a term of an arithmetic sequence.","arithmetic nth|arithmetic sequence"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.3 · Model discrete linear growth or decay with arithmetic sequences.","arithmetic sequence|linear growth"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.4 · Derive and use the finite arithmetic series sum.","arithmetic series|arithmetic sum"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.5 · Generate a geometric sequence recursively using its common ratio.","geometric sequence|common ratio"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.6 · Derive and use an explicit term formula for a geometric sequence.","geometric nth|geometric sequence"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.7 · Examine the limiting behaviour of terms in a geometric sequence.","geometric limit|limiting behaviour|convergence"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.8 · Derive and use the finite sum formula for a geometric series.","geometric series|geometric sum"],
+  ["Mathematics Methods ATAR · Unit 2","2.2 · Arithmetic and geometric sequences and series","2.2.9 · Model practical growth or decay with geometric sequences.","geometric growth|geometric decay|geometric sequence"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.1 · Interpret a difference quotient as the gradient of a secant.","difference quotient|secant"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.2 · Use delta notation to represent increments in the variables.","delta notation|increments|change in x"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.3 · Express a ratio of increments with Leibniz notation.","leibniz|difference quotient"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.4 · Connect average change and secant gradient to different forms of the difference quotient.","average rate of change|secant"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.5 · Investigate what happens to a difference quotient when the interval approaches zero.","difference quotient|first principles"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.6 · Define the derivative at a point using the limit of a difference quotient.","first principles|definition of derivative"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.7 · Write derivatives in Leibniz and function notation.","leibniz|derivative notation"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.8 · Interpret a derivative as an instantaneous rate of change.","instantaneous rate of change"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.9 · Interpret a derivative as the gradient of a tangent.","tangent gradient|gradient of a tangent"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.10 · Estimate derivatives of simple powers numerically.","numerical differentiation|approximate.{0,20}derivative"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.11 · Investigate cases where the rate of change varies with the input.","variable rate of change|rate of change"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.12 · Derive and use the power rule for positive integer powers.","power rule|differentiat.{0,20}powers"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.13 · Recognise the derivative as a new function.","derivative function|gradient function"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.14 · Use linearity to differentiate sums and constant multiples.","linearity of differentiation|differentiat.{0,20}polynomial"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.15 · Differentiate polynomial functions.","differentiat.{0,20}polynomial|polynomial derivatives"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.16 · Calculate instantaneous rates of change from derivative values.","instantaneous rate of change"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.17 · Find the gradient and equation of a tangent line.","equation of a tangent|tangent equation"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.18 · Read velocity as tangent gradient on a position-time graph.","position.time|displacement.time"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.19 · Differentiate displacement with respect to time to obtain velocity.","displacement.{0,25}velocity|kinematics calculus"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.20 · Sketch simple polynomial curves using stationary points and local extrema.","stationary points|curve sketching|local extrema"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.21 · Use polynomial derivatives and endpoints to optimise on a bounded interval.","optimisation|optimization|maximum and minimum"],
+  ["Mathematics Methods ATAR · Unit 2","2.3 · Introduction to differential calculus","2.3.22 · Find antiderivatives of polynomials.","antiderivative|indefinite integr|anti.derivative"]
+].map(([group, strand, statement, terms]) => ({
+  year: 11, group, strand, statement, terms: new RegExp(terms, 'i'),
+  area: 'Mathematics', subject: 'Mathematics Methods'
+}));
+
 function matchesSelectedPoint(row, point) {
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
   return Boolean(curriculumKey(row)) && row.subject === (point.subject || 'Mathematics') &&
@@ -855,7 +955,7 @@ function drawCurriculum() {
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
   const officialPoints = applications || maths || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Mathematics Applications ATAR · Select a syllabus dot point. Worksheets for other senior Maths courses are under Catalogue topics below. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = applications ? 'Select a mapped senior Maths course and syllabus dot point. Other courses are under Catalogue topics below. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -866,13 +966,19 @@ function drawCurriculum() {
     : maths ? 'https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1229467/Mathematics_Scope-and-sequence_7-10__For-implementation-in-2026.PDF'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
+  if (applications && curriculumYear === 11) {
+    source.textContent = 'SCSA Mathematics Applications syllabus';
+    const methodsSource = element('a', 'SCSA Mathematics Methods syllabus');
+    methodsSource.href = 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0006/1232178/Mathematics-Methods-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF';
+    guide.append(' · ', methodsSource);
+  }
   if (!officialPoints) {
     showCurriculumTopics($('curriculumStrands'));
     return;
   }
 
   const strands = new Map();
-  for (const point of (applications ? applicationsPoints : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points] : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
