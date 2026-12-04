@@ -568,7 +568,42 @@ const mathematicsPoints = [
   [8,"Calculating with number","Choose efficient strategies for multiplying and dividing integers.","(multipl|divid).{0,25}(integers|negative numbers)|integer.{0,14}(multiplication|division)"],
   [8,"Calculating with number","Use all four operations with rational numbers, including powers, and check answers through estimation or context.","operations.{0,24}rational numbers|order of operations|rational number operations"],
   [9,"Calculating with number","Calculate with real numbers using all four operations and give exact or approximate results as appropriate.","operations.{0,24}real numbers|exact.{0,25}approximat|exact value.{0,30}(surd|pi)|calculat.{0,20}surds"],
-  [10,"Calculating with number","Measure how approximations affect results by calculating absolute error and percentage error.","absolute (and percentage )?error|percentage error|percent error"]
+  [10,"Calculating with number","Measure how approximations affect results by calculating absolute error and percentage error.","absolute (and percentage )?error|percentage error|percent error"],
+  [7,"Algebraic techniques","Expand, evaluate and compare powers, including powers of ten.","index notation|exponents?|powers of (ten|10)"],
+  [7,"Algebraic techniques","Write natural numbers as products of prime factors, using powers for repeated factors.","prime factor"],
+  [7,"Algebraic techniques","Connect squares and cubes to their roots by considering repeated factors.","square and cube roots|square root|cube root|square and cube numbers"],
+  [7,"Algebraic techniques","Use letters for unknown quantities, write simple expressions and evaluate them by substitution.","algebraic expressions|substitut.{0,30}(expressions|values|algebra)"],
+  [7,"Algebraic techniques","Apply commutative and associative laws when working with variables.","commutative|associative"],
+  [8,"Algebraic techniques","Develop and use the laws of indices for numerical bases with positive whole-number powers and zero.","index laws|laws of indices|zero (power|exponent|index)"],
+  [8,"Algebraic techniques","Create and simplify expressions involving the four operations by applying number laws and order of operations.","simplif.{0,25}algebraic expressions|like terms|algebraic techniques"],
+  [8,"Algebraic techniques","Expand and factorise expressions with a common numerical factor using the distributive law.","distributive law|expand.{0,24}factor|common (numerical )?factor"],
+  [9,"Algebraic techniques","Simplify expressions with variable bases using positive-integer and zero index laws.","index laws|laws of indices|zero (power|exponent|index)"],
+  [9,"Algebraic techniques","Apply negative powers to base ten and connect those powers to fractions and decimals.","negative (powers|indices|exponents)|powers of (ten|10)"],
+  [9,"Algebraic techniques","Expand and factorise expressions with a common algebraic factor, collecting like terms where needed.","common (algebraic )?factor|expand.{0,24}factor|factorising expressions"],
+  [9,"Algebraic techniques","Expand pairs of binomials and simplify by collecting like terms.","binomial product|expand.{0,28}(binomial|double brackets)|double brackets"],
+  [9,"Algebraic techniques","Optional · Simplify algebraic fractions whose denominators are whole numbers using the four operations.","algebraic fractions"],
+  [10,"Algebraic techniques","Apply the index laws to variable bases with negative as well as positive integer powers.","negative (powers|indices|exponents)|index laws|laws of indices"],
+  [10,"Algebraic techniques","Substitute values into practical linear, quadratic and simple exponential formulas with digital tools.","substitut.{0,30}(formula|equation)|evaluat.{0,25}formula"],
+  [10,"Algebraic techniques","Optional · Simplify products and quotients involving integer and fractional powers.","fractional (powers|indices|exponents)|rational exponents"],
+  [10,"Algebraic techniques","Optional · Relate fractional powers to surds and carry out arithmetic with surds.","surds?|fractional (indices|exponents)"],
+  [10,"Algebraic techniques","Optional · Interpret base-ten logarithmic scales in practical graphs.","logarithmic scale|log scale"],
+  [10,"Algebraic techniques","Use binomial expansion to explain how to factorise monic quadratics.","monic quadratic|factoris.{0,28}quadratic"],
+  [10,"Algebraic techniques","Optional · Factorise monic and non-monic quadratics using methods such as completing the square, difference of squares and grouping.","factoris.{0,28}quadratic|completing the square|difference of squares|factor.{0,16}grouping"],
+  [10,"Algebraic techniques","Optional · Simplify algebraic fractions with expressions in the numerator or denominator, using factorisation where useful.","algebraic fractions|rational expressions"],
+  [7,"Linear and non-linear equations and inequalities","Solve linear equations with one or two operations and check the result by substitution.","two.step equations|one.step equations|solv.{0,20}linear equations"],
+  [8,"Linear and non-linear equations and inequalities","Solve linear equations with up to three operations, including negative coefficients or like terms, and check by substitution.","three.step equations|solv.{0,20}linear equations|negative coefficients"],
+  [8,"Linear and non-linear equations and inequalities","Explain why a squared variable equal to a positive constant gives two real solutions.","solv.{0,22}quadratic|square root method"],
+  [9,"Linear and non-linear equations and inequalities","Solve and check linear equations that contain brackets or a variable on both sides.","equations.{0,30}(brackets|both sides)|solv.{0,20}linear equations"],
+  [9,"Linear and non-linear equations and inequalities","Explain why a simple quadratic equation involving a squared term can have up to two real solutions.","solv.{0,22}quadratic|square root method"],
+  [9,"Linear and non-linear equations and inequalities","Optional · Solve and check linear equations containing algebraic fractions with numerical denominators.","equations.{0,28}fractions|linear equations.{0,20}denominators"],
+  [9,"Linear and non-linear equations and inequalities","Optional · Solve factorised quadratics using the null factor theorem and check solutions.","null factor theorem|zero product|solv.{0,20}quadratic"],
+  [10,"Linear and non-linear equations and inequalities","Solve one-variable linear inequalities, plot solutions on a number line and check them by substitution.","solv.{0,22}inequalit|inequalit.{0,28}number line"],
+  [10,"Linear and non-linear equations and inequalities","Solve pairs of linear equations graphically and check the intersection by substitution.","simultaneous equations|systems of linear equations"],
+  [10,"Linear and non-linear equations and inequalities","Optional · Solve simultaneous linear equations algebraically and check the result.","simultaneous equations|systems of linear equations"],
+  [10,"Linear and non-linear equations and inequalities","Optional · Identify the part of the Cartesian plane described by linear inequalities.","graph.{0,25}linear inequalities|shade.{0,25}(region|inequalit)"],
+  [10,"Linear and non-linear equations and inequalities","Optional · Solve monic and non-monic quadratics graphically and algebraically, and verify the solutions.","quadratic formula|solv.{0,24}quadratic"],
+  [10,"Linear and non-linear equations and inequalities","Optional · Solve exponential equations whose bases are related.","exponential equations|same base"],
+  [10,"Linear and non-linear equations and inequalities","Optional · Solve simple power-form or factorised cubic equations.","cubic equations|solv.{0,22}cubic"]
 ].map(([year, strand, statement, terms]) => ({
   year, strand, statement, terms: new RegExp(terms, 'i'), group: 'Number and algebra', area: 'Mathematics'
 }));
@@ -601,7 +636,7 @@ function drawCurriculum() {
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
   const officialPoints = curriculumYear <= 10 && (curriculumArea === 'Science' || maths);
   const guide = $('curriculumGuide');
-  guide.textContent = maths ? 'SCSA dot-point coverage includes Number and algebra → Understanding number and Calculating with number. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = maths ? 'Select a mapped SCSA dot point under Number and algebra. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
