@@ -925,6 +925,98 @@ const methodsYear11Points = [
   area: 'Mathematics', subject: 'Mathematics Methods'
 }));
 
+// Mathematics Methods ATAR Year 12, SCSA syllabus for teaching from 2027.
+const methodsYear12Points = [
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.1 · Estimate the limiting difference quotient for an exponential function at zero.","difference quotient|exponential limit"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.2 · Identify e as the base for which that limit is one.","natural exponential|exponential limit"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.3 · Derive and apply the derivative of eˣ.","differentiat.{0,25}exponential|exponential derivatives"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.4 · Use natural exponential functions to model practical growth or decay.","exponential growth|exponential decay"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.5 · Derive the derivatives of sine and cosine in radians.","trigonometric derivatives|differentiat.{0,20}(sine|cosine|trigonometric)"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.6 · Solve practical problems with trigonometric functions and their derivatives.","trigonometric model|trigonometric derivatives"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.7 · Differentiate using the product and quotient rules.","product rule|quotient rule"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.8 · Identify composite functions and use the chain rule to differentiate them.","chain rule|composite function"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.9 · Combine differentiation rules for expressions involving powers, exponentials or trigonometric functions.","product rule|quotient rule|chain rule"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.10 · Approximate the change in output using the derivative and a small input increment.","increments formula|linear approximation|differentials"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.11 · Interpret the second derivative as the rate of change of the first derivative.","second derivative"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.12 · Obtain acceleration by differentiating position twice with respect to time.","acceleration.{0,25}derivative|kinematics calculus"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.13 · Relate concavity and inflection points to the second derivative.","concavity|inflection points?"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.14 · Use the second derivative test to classify local extrema.","second derivative test|classif.{0,20}stationary"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.15 · Sketch a function using derivatives to locate stationary and inflection points.","curve sketching|stationary points|inflection points?"],
+  ["Mathematics Methods ATAR · Unit 3","3.1 · Further differentiation and applications","3.1.16 · Use first and second derivatives to solve optimisation problems.","optimisation|optimization"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.1 · Explain why antidifferentiation reverses differentiation.","antiderivative|anti.differentiat"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.2 · Use indefinite integral notation and include the constant of integration.","indefinite integr|constant of integration"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.3 · Integrate powers using the power rule where the exponent is not −1.","integration power rule|integrat.{0,25}powers|indefinite integr"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.4 · Derive and apply the integral of eˣ.","integrat.{0,25}exponential|exponential integrals?"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.5 · Integrate sine and cosine functions.","integrat.{0,24}(sine|cosine|trig)|trigonometric integrals?"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.6 · Use linearity to integrate sums and constant multiples.","linearity of integr|indefinite integr"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.7 · Integrate functions whose input is a linear expression in x.","reverse chain rule|linear substitution"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.8 · Recognise a family of curves that share a derivative and differ by a constant.","constant of integration|family of curves"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.9 · Find the original function from its derivative and an initial value.","initial condition|constant of integration"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.10 · Approximate area by adding areas of narrow rectangles.","riemann|rectangle approximation"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.11 · Define a definite integral as the limit of approximating sums.","riemann|definite integral"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.12 · Interpret a definite integral as area when the function is non-negative.","area under.{0,12}curve|definite integral"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.13 · Interpret a definite integral as signed area when values may be negative.","signed area|definite integral"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.14 · Apply linearity and additivity when combining definite integrals.","integral properties|linearity of integr|definite integral"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.15 · Investigate signed area accumulated up to a variable upper limit.","accumulation function|signed area function"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.16 · Use the fundamental theorem to differentiate an area accumulation function.","fundamental theorem|accumulation function"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.17 · Evaluate a definite integral by subtracting antiderivative values at the bounds.","fundamental theorem|definite integral"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.18 · Integrate a rate function to calculate total change.","integrat.{0,20}rate|total change|marginal rate"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.19 · Calculate the area under a curve.","area under.{0,12}curve"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.20 · Find the area enclosed between graphs of functions.","area between.{0,12}curves|area bounded"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.21 · Integrate velocity to obtain displacement in straight-line motion.","velocity.{0,24}displacement|displacement.{0,20}integr"],
+  ["Mathematics Methods ATAR · Unit 3","3.2 · Integrals","3.2.22 · Find position from acceleration and the initial position and velocity.","kinematics calculus|acceleration.{0,24}integr"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.1 · Define a discrete random variable and represent its probability distribution.","discrete random|discrete probability"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.2 · Use relative frequencies to estimate event probabilities from data.","relative frequenc|empirical probability"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.3 · Use a discrete uniform distribution when outcomes are equally likely.","discrete uniform|uniform discrete"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.4 · Recognise examples of discrete distributions with unequal probabilities.","non.uniform discrete|discrete random"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.5 · Interpret expected value as the long-run average and calculate it.","expected value|expectation"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.6 · Calculate and interpret variance and standard deviation for discrete distributions.","variance|discrete random"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.7 · Describe how shifting or scaling a discrete variable affects its mean and standard deviation.","linear transformation.{0,24}(random|mean)|scal.{0,20}variance"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.8 · Use a discrete probability model to solve practical problems.","discrete random|discrete probability"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.9 · Represent a two-outcome situation with a Bernoulli variable.","bernoulli"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.10 · Identify conditions that suit a Bernoulli model.","bernoulli"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.11 · Determine the expected value and variance of a Bernoulli variable.","bernoulli.{0,24}(mean|variance)"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.12 · Apply Bernoulli distributions to practical problems.","bernoulli"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.13 · Explain how a binomial variable counts successes in repeated independent Bernoulli trials.","bernoulli trials|binomial distribution"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.14 · Identify situations that satisfy binomial assumptions.","binomial assumptions|binomial distribution"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.15 · Calculate binomial probabilities and determine their mean and variance.","binomial probability|binomial distribution"],
+  ["Mathematics Methods ATAR · Unit 3","3.3 · Discrete random variables","3.3.16 · Solve practical problems using binomial distributions.","binomial distribution|binomial applications"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.1 · Write a logarithm as the exponent required to produce a number.","definition of logarithm|logarithmic form"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.2 · Apply the laws for logarithms of products, quotients and powers.","log laws|laws of logarithms"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.3 · Use the inverse relationship between exponentials and logarithms.","inverse exponential|exponential.{0,24}logarithm"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.4 · Read and use scales based on logarithms.","logarithmic scale|log scale"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.5 · Use logarithms to solve exponential equations.","exponential equations"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.6 · Identify the asymptote, intercept and shape of a logarithmic graph.","logarithmic graph|graph.{0,24}logarithm"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.7 · Solve simple logarithmic equations algebraically and graphically.","logarithmic equations|solve.{0,22}logarithm"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.8 · Choose and apply logarithmic models to practical situations.","logarithmic model|logarithmic scale"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.9 · Define the natural logarithm as logarithm to base e.","natural logarithm|natural log"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.10 · Use the inverse relationship between eˣ and ln x.","natural logarithm|inverse exponential"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.11 · Derive and apply the derivative of ln x.","differentiat.{0,22}logarithm|logarithmic derivative"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.12 · Derive and use the integral of the reciprocal function.","integrat.{0,22}reciprocal|logarithmic integral|integrat.{0,18}1/x"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.13 · Differentiate composite natural logarithmic expressions.","logarithmic derivative|logarithm.{0,22}chain rule"],
+  ["Mathematics Methods ATAR · Unit 4","4.1 · The logarithmic function","4.1.14 · Use logarithmic derivatives in practical contexts.","logarithmic derivative|logarithmic model"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.1 · Estimate probabilities from relative frequencies and histograms.","relative frequenc|histogram"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.2 · Describe a continuous random variable through density and cumulative distribution functions.","probability density|cumulative distribution|continuous random"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.3 · Calculate and interpret mean, variance and standard deviation for a continuous variable.","continuous random|probability density|continuous variance"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.4 · Describe how scaling or shifting changes the mean and standard deviation.","linear transformation.{0,24}(random|mean)|scal.{0,20}variance"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.5 · Recognise practical data that can be modelled by a normal distribution.","normal distribution|normal model"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.6 · Identify the features of the normal density including symmetry and the roles of mean and spread.","normal distribution|normal density"],
+  ["Mathematics Methods ATAR · Unit 4","4.2 · Continuous random variables and the normal distribution","4.2.7 · Calculate normal distribution probabilities and quantiles, using technology as appropriate.","normal probability|normal distribution|normal quantile"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.1 · Explain what makes a sample random.","random sampling|random sample"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.2 · Explain sources of sampling bias and how to reduce them.","sampling bias|random sampling"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.3 · Use simulations and graphs to examine variability between random samples.","sampling variability|sampling distribution"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.4 · Treat a sample proportion as a variable that changes from sample to sample.","sample proportion|sampling distribution"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.5 · Examine when the distribution of sample proportions is approximately normal.","sampling distribution|normal approximation"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.6 · Simulate sampling over different proportions and sample sizes to investigate variation.","sample proportion|sampling simulation"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.7 · Explain how an interval estimate can describe an unknown population parameter.","interval estimate|confidence interval"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.8 · Construct and interpret approximate confidence intervals for a population proportion.","confidence interval.{0,24}proportion|confidence interval|population proportion"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.9 · Calculate and interpret the approximate margin of error.","margin of error"],
+  ["Mathematics Methods ATAR · Unit 4","4.3 · Interval estimates for proportions","4.3.10 · Simulate multiple confidence intervals to examine their variability and coverage.","confidence interval simulation|coverage probability|confidence interval"]
+].map(([group, strand, statement, terms]) => ({
+  year: 12, group, strand, statement, terms: new RegExp(terms, 'i'),
+  area: 'Mathematics', subject: 'Mathematics Methods'
+}));
+
 function matchesSelectedPoint(row, point) {
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
   return Boolean(curriculumKey(row)) && row.subject === (point.subject || 'Mathematics') &&
@@ -966,10 +1058,12 @@ function drawCurriculum() {
     : maths ? 'https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1229467/Mathematics_Scope-and-sequence_7-10__For-implementation-in-2026.PDF'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
-  if (applications && curriculumYear === 11) {
+  if (applications) {
     source.textContent = 'SCSA Mathematics Applications syllabus';
     const methodsSource = element('a', 'SCSA Mathematics Methods syllabus');
-    methodsSource.href = 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0006/1232178/Mathematics-Methods-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF';
+    methodsSource.href = curriculumYear === 11
+      ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0006/1232178/Mathematics-Methods-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
+      : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0016/1262131/Mathematics-Methods-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF';
     guide.append(' · ', methodsSource);
   }
   if (!officialPoints) {
@@ -978,7 +1072,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points] : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points] : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
