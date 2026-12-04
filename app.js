@@ -1017,10 +1017,240 @@ const methodsYear12Points = [
   area: 'Mathematics', subject: 'Mathematics Methods'
 }));
 
+// SCSA Specialist content descriptions and Essential, Foundation and Preliminary syllabus topics.
+const remainingSeniorMaths = [
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.1 · Distinguish implications, converses, inverses, contrapositives, negations and equivalence.","contrapositive|implication","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.2 · Prove a statement by contradiction.","proof by contradiction","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.3 · Read and write symbolic implications and equivalences.","implication|logical equivalence","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.4 · Use universal and existential quantifiers.","quantifiers?|for all.{0,16}exists","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.5 · Use examples and counterexamples to test statements.","counterexamples?","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.6 · Prove and apply the right angle subtended by a diameter.","semicircle|circle theorem","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.7 · Relate the angle at the centre of a circle to an angle subtended by the same arc on its circumference.","angle at the centre|circle theorem","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.8 · Relate angles subtended by the same arc at the circumference.","same segment|same arc|circle theorem","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.9 · Use the supplementary opposite angles of cyclic quadrilaterals.","cyclic quadrilateral","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.10 · Connect equal chords to equal angles at the centre and prove the converse.","equal chords|circle theorem","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.11 · Apply the angle relationship between a tangent and the alternate segment.","alternate segment|tangent chord","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.12 · Solve intersecting chord problems using products of segment lengths.","intersecting chords|power of a point","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.13 · Relate the length of a tangent from an external point to the lengths along a secant.","tangent.secant|power of a point","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.14 · Construct suitable converses of circle results.","converse.{0,20}circle|circle theorem","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.1 · Geometry","1.1.15 · Use circle theorems to prove results and find missing lengths and angles.","circle theorem|circle geometry","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.1 · Solve permutation problems.","permutations?","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.2 · Apply the sum and product principles of counting.","counting principle|multiplication principle","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.3 · Use factorial and permutation notation.","factorial|permutation notation","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.4 · Count arrangements with restrictions or repeated objects.","restricted permutation|repeated objects|permutations?","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.5 · Count elements in unions of two or three sets.","inclusion.exclusion|union of sets","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.6 · Apply the pigeonhole principle to problems and proofs.","pigeon.?hole","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.7 · Solve unordered selection problems using combinations.","combinations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.8 · Use combination notation and compute coefficients.","binomial coefficient|combinations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.2 · Combinatorics","1.2.9 · Derive and apply identities from Pascal’s triangle.","pascal","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.1 · Recognise displacement and velocity as vector quantities.","vector quantities|displacement vector","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.2 · Represent vectors using direction and magnitude.","vector magnitude|magnitude and direction","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.3 · Scale vectors by multiplying by a scalar.","scalar multiple|scalar multiplication","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.4 · Use head-to-tail or parallelogram constructions to add or subtract vectors.","parallelogram rule|triangle rule|vector addition","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.5 · Write vectors as ordered pairs and columns.","column vector|ordered pairs","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.6 · Define axis unit vectors i and j.","unit vector","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.7 · Express plane vectors in component form.","component form|vector components","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.8 · Add and subtract plane vectors by components.","vector addition|vector subtraction","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.9 · Scale vector components by multiplying by a scalar.","scalar multiplication","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.10 · Define and apply the dot product.","dot product|scalar product","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.11 · Find dot products from components.","dot product|scalar product","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.12 · Determine whether vectors are parallel or perpendicular.","parallel vectors|perpendicular vectors|dot product","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.13 · Find projections of vectors.","projection of vectors|vector projection","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.14 · Apply vectors to problems involving forces, displacement or velocity.","resultant force|velocity vectors?|displacement vector","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.15 · Prove the relationship between perpendicular diagonals and the rhombus.","rhombus.{0,24}diagonal|vector proof","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.16 · Prove that joining successive side midpoints of a quadrilateral gives a parallelogram.","varignon|vector proof","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 1","1.3 · Vectors in the plane","1.3.17 · Prove the parallelogram identity for squared side and diagonal lengths.","parallelogram law|vector proof","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.1 · Find all solutions of transformed sine, cosine or tangent equations.","trigonometric equations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.2 · Graph translated, stretched or reflected sine, cosine and tangent functions.","trigonometric transformations|trigonometric graphs","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.3 · Prove and use angle addition, subtraction and double-angle identities.","angle sum|double.angle|compound angle","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.4 · Define and graph reciprocal trigonometric functions and simple transformations.","secant|cosecant|cotangent","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.5 · Prove and apply trigonometric Pythagorean identities.","pythagorean identit","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.6 · Transform trigonometric products into sums or differences and justify the identities.","product.to.sum|sum.to.product","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.7 · Rewrite a sum of sine and cosine as a single phase-shifted function and use it to sketch graphs.","auxiliary angle|harmonic addition","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.8 · Prove and apply further trigonometric identities such as triple-angle results.","triple.angle|trigonometric identities","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.1 · Trigonometry","2.1.9 · Model periodic motion with trigonometric functions and interpret model parameters.","periodic model|sinusoidal model|simple harmonic","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.1 · Use matrix notation and interpret entries and dimensions.","matrix notation|matrix order","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.2 · Perform matrix arithmetic and use its properties.","matrix operations|matrix multiplication","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.3 · Find determinants and inverses of two-by-two matrices and use them to solve matrix equations.","matrix inverse|matrix determinant","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.4 · Write translations as column vectors.","translation vector|column vector","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.5 · Represent common linear transformations using matrices.","transformation matrices|linear transformations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.6 · Apply linear transformations to points and shapes.","matrix transformation|linear transformations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.7 · Compose linear transformations with matrix products.","composition of transformations|matrix products","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.8 · Find inverse transformations using matrix inverses.","inverse transformation|matrix inverse","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.9 · Relate determinants to the effects of a transformation on area and orientation.","determinant.{0,20}area|area scale factor","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.10 · Use matrix multiplication to establish geometric results.","matrix transformation|geometric proof","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.2 · Matrices","2.2.11 · Represent two-variable simultaneous equations as a matrix system and solve it.","matrix equations|simultaneous equations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.1 · Prove elementary statements about numbers.","number proof|proofs?.{0,18}integers","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.2 · Convert between rational fractions and terminating or eventually recurring decimals.","recurring decimal|rational numbers","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.3 · Prove that selected numbers are irrational using contradiction.","irrationality|proof by contradiction","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.4 · Explain the base case and inductive step of an induction proof.","mathematical induction|inductive step","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.5 · Use induction to prove formulas for sums.","induction.{0,20}sum|mathematical induction","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.6 · Prove divisibility results by induction.","induction.{0,20}divisib|mathematical induction","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.7 · Define the imaginary unit from the equation x² = −1.","imaginary unit|imaginary numbers","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.8 · Express complex numbers in Cartesian form.","cartesian form|rectangular form","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.9 · Find and apply complex conjugates.","complex conjugate","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.10 · Add, subtract, multiply and divide complex numbers.","complex arithmetic|complex number operations","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.11 · Plot complex numbers from their real and imaginary parts.","argand|complex plane","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.12 · Interpret complex addition as vector addition.","complex addition|argand","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.13 · Relate conjugation to reflection in the complex plane.","complex conjugate|argand","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.14 · Describe how the discriminant determines the type of roots of a real quadratic.","discriminant","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.15 · Find conjugate complex solutions of real quadratics.","complex roots|conjugate roots","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Specialist ATAR · Unit 2","2.3 · Real and complex numbers","2.3.16 · Factor real quadratics over the complex numbers.","complex factors|complex roots","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.1 · Identify a complex number’s real and imaginary parts.","real and imaginary|complex numbers","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.2 · Use the Cartesian form of a complex number.","cartesian form|rectangular form","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.3 · Perform complex arithmetic in Cartesian form.","complex arithmetic|complex addition","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.4 · Find the modulus and argument of a nonzero complex number.","modulus and argument|argument of","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.5 · Convert between polar and Cartesian forms.","polar form|cartesian form","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.6 · Multiply, divide and raise complex numbers to powers in polar form.","polar form|complex powers","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.7 · Prove and apply de Moivre’s theorem.","de moivre","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.8 · Add complex numbers geometrically using vectors.","complex addition|argand","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.9 · Represent complex multiplication as a rotation and dilation.","complex transformation|rotation and dilation","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.10 · Describe loci in the complex plane using equations or inequalities.","complex loci|locus.{0,20}complex","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.11 · Find and represent the roots of unity.","roots of unity","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.12 · Find all nth roots of a complex number and interpret their positions.","complex nth roots|complex roots","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.13 · Prove and use the factor and remainder theorems for polynomials.","factor theorem|remainder theorem","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.14 · Use conjugate roots when a polynomial has real coefficients.","conjugate roots","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.1 · Complex numbers","3.1.15 · Solve polynomial equations with simple complex solutions.","polynomial equations|complex roots","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.1 · Determine the domain on which a composition is defined.","composition domain|composite functions","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.2 · Form the composition of two functions.","composite functions|function composition","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.3 · Use the one-to-one condition to test a function.","one.to.one|horizontal line test","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.4 · Find the inverse of a one-to-one function.","inverse functions?","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.5 · Reflect a function’s graph across y = x to graph its inverse.","inverse graph|reflection.{0,20}inverse","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.6 · Interpret and graph the absolute-value function.","absolute.value graph|modulus function","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.7 · Relate graphs involving absolute value or reciprocals to the original function.","graph transformations|reciprocal graph|modulus graph","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.2 · Functions and sketching graphs","3.2.8 · Sketch rational functions using their intercepts, shape and asymptotes.","rational functions?|rational graph","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.1 · Represent vectors in space using i, j and k and work with their components.","three.dimensional vectors|3d vectors","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.2 · Construct vector proofs in plane and solid geometry.","vector proof","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.3 · Plot points and use coordinates and distances in three dimensions.","three.dimensional coordinates|3d coordinates","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.4 · Use parameters to express and interpret vector equations of curves.","parametric curves|vector equations?","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.5 · Find vector equations of lines and segments from position information.","vector equation.{0,20}line|parametric line","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.6 · Compare particle paths and determine whether particles meet at the same time.","collision.{0,20}vectors|particle motion","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.7 · Use a cross product to find a plane’s normal vector.","cross product|normal vector","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.8 · Write vector and Cartesian equations of planes.","equation of a plane|cartesian plane equation","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.9 · Represent and solve systems of equations in several variables.","systems of linear equations|gaussian elimination","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.10 · Distinguish unique solutions, inconsistent systems and systems with infinitely many solutions.","linear system.{0,20}solutions|infinitely many solutions","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.11 · Represent a moving particle through a time-dependent position vector.","position vector|vector motion","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.12 · Eliminate a parameter to express a plane trajectory in Cartesian form.","eliminate.{0,20}parameter|cartesian trajectory","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.13 · Differentiate and integrate a vector-valued function of time.","vector calculus|vector function","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.14 · Find equations for straight-line motion under constant or changing acceleration.","variable acceleration|rectilinear motion","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 3","3.3 · Vectors in three dimensions","3.3.15 · Apply vector calculus to planar projectile or circular motion.","projectile motion|circular motion|vector calculus","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.1 · Use trigonometric identities to rewrite and evaluate integrals.","trigonometric integr|trig integr","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.2 · Integrate composite expressions by substitution.","integration by substitution|u.substitution","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.3 · Derive and apply the natural-log antiderivative of 1/x.","logarithmic integral|integrat.{0,20}1/x|integrat.{0,20}reciprocal","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.4 · Decompose a rational expression into partial fractions before integrating.","partial fractions","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.5 · Find the area between curves by integrating with respect to either coordinate.","area between.{0,12}curves","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.6 · Find volumes generated by rotating a region around either coordinate axis.","solids of revolution|volumes of revolution","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.1 · Integration and applications of integration","4.1.7 · Estimate integrals numerically using technology.","numerical integration|trapezoidal rule","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.1 · Find curve gradients using implicit differentiation.","implicit differentiation","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.2 · Use the chain rule to relate changing quantities.","related rates","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.3 · Apply a derivative to approximate a small increment.","increments formula|linear approximation","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.4 · Solve basic first-order differential equations by separating variables where suitable.","separable differential|separation of variables","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.5 · Construct and interpret slope fields of differential equations.","slope fields?|direction fields?","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.6 · Formulate differential equations, including logistic growth models.","logistic|differential equation model","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.2 · Rates of change and differential equations","4.2.7 · Solve straight-line motion problems with varying acceleration, including simple harmonic motion.","simple harmonic|variable acceleration","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.1 · Explain why a sample mean varies between random samples.","sample mean|sampling distribution","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.2 · Use simulations to investigate the sampling distribution of the mean at different sample sizes.","sampling simulation|sampling distribution","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.3 · Use simulated samples to explore how sample means behave as the sample size increases.","central limit theorem|sampling distribution","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.4 · Explain how a sample can give an interval estimate of a population parameter.","interval estimate|confidence interval","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.5 · Construct and interpret an approximate confidence interval for a population mean.","confidence interval.{0,22}mean|confidence interval","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.6 · Investigate confidence interval coverage through simulation.","confidence interval simulation|coverage probability","Mathematics Specialist","ATAR"],
+  [12,"Mathematics Specialist ATAR · Unit 4","4.3 · Statistical inference","4.3.7 · Estimate population centre and spread from sample statistics to approximate intervals containing chosen proportions.","sample standard deviation|normal intervals|population mean","Mathematics Specialist","ATAR"],
+  [11,"Mathematics Essential · Unit 1","SCSA syllabus topics · General","1.1 · Basic calculations, percentages and rates","percent|rates?|basic calculations","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 1","SCSA syllabus topics · General","1.2 · Using formulas for practical purposes","formula|substitut","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 1","SCSA syllabus topics · General","1.3 · Measurement","measurement|length|area|capacity","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 1","SCSA syllabus topics · General","1.4 · Graphs","graphs?|charts?","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 2","SCSA syllabus topics · General","2.1 · Representing and comparing data","comparing data|box plots?|histogram|data displays?","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 2","SCSA syllabus topics · General","2.2 · Percentages","percent","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 2","SCSA syllabus topics · General","2.3 · Rates and ratios","rates?|ratios?","Mathematics Essential","General"],
+  [11,"Mathematics Essential · Unit 2","SCSA syllabus topics · General","2.4 · Time and motion","time and motion|speed|elapsed time","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 3","SCSA syllabus topics · General","3.1 · Measurement","measurement|perimeter|area|volume","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 3","SCSA syllabus topics · General","3.2 · Scales, plans and models","scale|plans?|models?","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 3","SCSA syllabus topics · General","3.3 · Graphs in practical situations","graphs?|piecewise|step graph","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 3","SCSA syllabus topics · General","3.4 · Data collection","data collection|survey|sampling","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 4","SCSA syllabus topics · General","4.1 · Probability and relative frequencies","probability|relative frequenc","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 4","SCSA syllabus topics · General","4.2 · Earth geometry and time zones","time zones|earth geometry|latitude|longitude","Mathematics Essential","General"],
+  [12,"Mathematics Essential · Unit 4","SCSA syllabus topics · General","4.3 · Loans and compound interest","loans?|compound interest","Mathematics Essential","General"],
+  [11,"Mathematics Foundation · Unit 1","SCSA syllabus topics · Foundation","1.1 · Whole numbers and money","whole numbers|money","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 1","SCSA syllabus topics · Foundation","1.2 · Adding and subtracting whole numbers and money","addition|subtraction|money","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 1","SCSA syllabus topics · Foundation","1.3 · Length, mass and capacity","length|mass|capacity","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 1","SCSA syllabus topics · Foundation","1.4 · Time","time|clock|calendar","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 1","SCSA syllabus topics · Foundation","1.5 · Data, graphs and tables","data|graph|table","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 2","SCSA syllabus topics · Foundation","2.1 · Understanding fractions and decimals","fractions?|decimals?","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 2","SCSA syllabus topics · Foundation","2.2 · Multiplying and dividing whole numbers and money","multiplication|division|money","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 2","SCSA syllabus topics · Foundation","2.3 · Relationships between metric units","metric|unit conversion","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 2","SCSA syllabus topics · Foundation","2.4 · Perimeter, area and volume","perimeter|area|volume","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Foundation · Unit 2","SCSA syllabus topics · Foundation","2.5 · Probability of everyday events","probability|chance","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 3","SCSA syllabus topics · Foundation","3.1 · Calculating with whole numbers and money","whole numbers|money","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 3","SCSA syllabus topics · Foundation","3.2 · Connecting percentages, fractions and decimals","percent|fractions?|decimals?","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 3","SCSA syllabus topics · Foundation","3.3 · Calculating with fractions and decimals","fractions?|decimals?","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 3","SCSA syllabus topics · Foundation","3.4 · Location, time and temperature","location|time|temperature","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 3","SCSA syllabus topics · Foundation","3.5 · Space and design","shape|design|scale|spatial","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 4","SCSA syllabus topics · Foundation","4.1 · Rates and ratios","rates?|ratios?","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 4","SCSA syllabus topics · Foundation","4.2 · Statistics and probability","statistics|probability|data","Mathematics Foundation","Foundation"],
+  [12,"Mathematics Foundation · Unit 4","SCSA syllabus topics · Foundation","4.3 · Applying mathematical thinking","problem solving|mathematical model","Mathematics Foundation","Foundation"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.1 · Whole-number recognition and counting","whole number|counting|place value|subitis","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.2 · Adding and subtracting whole numbers","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.3 · Recognising and using money","coins?|banknotes?|money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.4 · Adding and subtracting money amounts","money|change|total cost","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.5 · Reading and using time","time|clock|calendar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.6 · Measuring objects and quantities","measurement|length|capacity|mass","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.7 · Describing position and location","position|location|directions","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 1","SCSA syllabus topics · Preliminary","1.8 · Recognising and transforming shapes","shapes?|transformations?","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.1 · Whole-number recognition and counting","whole number|counting|place value|subitis","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.2 · Adding and subtracting whole numbers","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.3 · Recognising and using money","coins?|banknotes?|money","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.4 · Adding and subtracting money amounts","money|change|total cost","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.5 · Multiplying and dividing whole numbers","multiplication|division|equal groups","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.6 · Multiplying and dividing money amounts","money|unit price|sharing costs","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.7 · Reading and using time","time|clock|calendar","Mathematics Preliminary","Preliminary"],
+  [11,"Mathematics Preliminary · Unit 2","SCSA syllabus topics · Preliminary","2.8 · Measuring objects and quantities","measurement|length|capacity|mass","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.1 · Whole-number recognition and counting","whole number|counting|place value|subitis","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.2 · Adding and subtracting whole numbers","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.3 · Recognising and using money","coins?|banknotes?|money","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.4 · Adding and subtracting money amounts","money|change|total cost","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.5 · Multiplying and dividing whole numbers","multiplication|division|equal groups","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.6 · Multiplying and dividing money amounts","money|unit price|sharing costs","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.7 · Reading and using time","time|clock|calendar","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.8 · Measuring objects and quantities","measurement|length|capacity|mass","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 3","SCSA syllabus topics · Preliminary","3.9 · Working with chance and data","chance|probability|data","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.1 · Whole-number recognition and counting","whole number|counting|place value|subitis","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.2 · Adding and subtracting whole numbers","addition|subtraction","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.3 · Recognising and using money","coins?|banknotes?|money","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.4 · Adding and subtracting money amounts","money|change|total cost","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.5 · Multiplying and dividing whole numbers","multiplication|division|equal groups","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.6 · Multiplying and dividing money amounts","money|unit price|sharing costs","Mathematics Preliminary","Preliminary"],
+  [12,"Mathematics Preliminary · Unit 4","SCSA syllabus topics · Preliminary","4.7 · Working with chance and data","chance|probability|data","Mathematics Preliminary","Preliminary"]
+].map(([year, group, strand, statement, terms, subject, pathway]) => ({
+  year, group, strand, statement, terms: new RegExp(terms, 'i'), area: 'Mathematics', subject, pathway
+}));
+
+const additionalMathsSources = [
+  [
+    "Mathematics Specialist",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0004/1230673/Mathematics-Specialist-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0005/1262129/Mathematics-Specialist-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF"
+  ],
+  [
+    "Mathematics Essential",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1264471/Mathematics-Essential-General-Year-11-Syllabus-for-teaching-from-2027.PDF",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0020/1262135/Mathematics-Essential-General-Year-12-Syllabus-for-teaching-from-2027.PDF"
+  ],
+  [
+    "Mathematics Foundation",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0004/1088950/Mathematics-Foundation-Year-11-Syllabus-for-teaching-from-January-2024_pdf.PDF",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0006/1088952/Mathematics-Foundation-Year-12-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  ],
+  [
+    "Mathematics Preliminary",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1088998/Mathematics-Preliminary-Year-11-and-Year-12-Syllabus-for-teaching-from-January-2024_pdf.PDF",
+    "https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1088998/Mathematics-Preliminary-Year-11-and-Year-12-Syllabus-for-teaching-from-January-2024_pdf.PDF"
+  ]
+];
+
 function matchesSelectedPoint(row, point) {
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
   return Boolean(curriculumKey(row)) && row.subject === (point.subject || 'Mathematics') &&
-    (!point.subject || !row.pathway || row.pathway === 'ATAR') &&
+    (!point.subject || !row.pathway || row.pathway === (point.pathway || 'ATAR')) &&
     [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText].some(value => point.terms.test(value || ''));
 }
 
@@ -1047,7 +1277,7 @@ function drawCurriculum() {
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
   const officialPoints = applications || maths || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Select a mapped senior Maths course and syllabus dot point. Other courses are under Catalogue topics below. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. Applications, Methods and Specialist show numbered content descriptions. Essential, Foundation and Preliminary show syllabus topics. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -1065,6 +1295,11 @@ function drawCurriculum() {
       ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0006/1232178/Mathematics-Methods-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
       : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0016/1262131/Mathematics-Methods-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF';
     guide.append(' · ', methodsSource);
+    for (const [course, year11, year12] of additionalMathsSources) {
+      const syllabus = element('a', 'SCSA ' + course + ' syllabus');
+      syllabus.href = curriculumYear === 11 ? year11 : year12;
+      guide.append(' · ', syllabus);
+    }
   }
   if (!officialPoints) {
     showCurriculumTopics($('curriculumStrands'));
@@ -1072,7 +1307,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points] : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
