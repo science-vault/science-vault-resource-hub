@@ -1,7 +1,8 @@
 import { assessmentDirectory } from './assessment-directory.mjs?v=1';
 import { directoryView } from './powerpoint-directory.mjs?v=resource-tree-4';
-import { applyWorksheetPlacements, getSourceUrl, normalizeCatalogue, worksheetPlacementsUrl } from './live-catalogue.mjs?v=worksheet-search-1';
+import { applyWorksheetPlacements, getSourceUrl, normalizeCatalogue, worksheetPlacementsUrl } from './live-catalogue.mjs?v=curriculum-map-1';
 import { organiseWorksheets, worksheetQuery, worksheetScore } from './worksheet-catalogue.mjs?v=1';
+import { curriculumPoints, matchesCurriculumPoint } from './curriculum-map.mjs?v=1';
 'use strict';
 
 const collections = {
@@ -24,6 +25,9 @@ let loadNotice = '';
 let page = 1;
 let powerpointView = 'grid';
 let assessmentView = 'grid';
+let curriculumView = false;
+let curriculumYear = 7;
+let curriculumPoint = null;
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -82,7 +86,7 @@ function matching(pool, field) {
 
 function render() {
   let pool = rows.slice();
-  filters.forEach(field => {
+  if (!curriculumView) filters.forEach(field => {
     const menu = $(field);
     const old = menu.value;
     const options = [...new Set(pool.flatMap(row => values(row, field)))].sort(collator.compare);
@@ -93,7 +97,8 @@ function render() {
   });
   const sort = $('sort').value;
   if (selected === 'worksheets') {
-    const query = worksheetQuery($('query').value);
+    if (curriculumView) pool = curriculumPoint ? pool.filter(row => matchesCurriculumPoint(row, curriculumPoint)) : [];
+    const query = worksheetQuery(curriculumView ? '' : $('query').value);
     pool = pool.map(row => ({ row, score: query.active ? worksheetScore(row, query) : 0 }))
       .filter(result => result.score >= 0)
       .sort((a, b) => (sort === 'curriculum' ? b.score - a.score : 0)
@@ -111,7 +116,10 @@ function render() {
   const shown = pool.slice(start, start + pageSize);
   $('status').textContent = (pool.length
     ? number.format(start + 1) + '–' + number.format(start + shown.length) + ' of ' + number.format(pool.length) + ' resources'
-    : pending ? 'Loading catalogue…' : 'No resources match these filters.')
+    : curriculumView && !curriculumPoint ? 'Select a syllabus dot point.'
+    : pending ? 'Loading catalogue…'
+    : curriculumView ? 'No worksheets are currently mapped to this dot point.'
+    : 'No resources match these filters.')
     + (pending && pool.length ? ' · Loading more…' : '')
     + (loadNotice ? ' · ' + loadNotice : '');
   if (selected === 'assessments' && assessmentView === 'directory') {
@@ -411,7 +419,75 @@ async function loadCatalogue() {
   }
 }
 
+function drawCurriculum() {
+  const years = $('curriculumYears');
+  years.replaceChildren(...[7, 8, 9, 10].map(year => {
+    const button = element('button', 'Year ' + year);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(year === curriculumYear));
+    button.onclick = () => {
+      if (curriculumYear === year) return;
+      curriculumYear = year;
+      curriculumPoint = null;
+      page = 1;
+      drawCurriculum();
+      years.querySelector('[aria-pressed="true"]').focus();
+      render();
+    };
+    return button;
+  }));
+
+  const strands = new Map();
+  for (const point of curriculumPoints.filter(point => point.year === curriculumYear)) {
+    if (!strands.has(point.group)) strands.set(point.group, new Map());
+    const subStrands = strands.get(point.group);
+    if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
+    subStrands.get(point.strand).push(point);
+  }
+  const holder = $('curriculumStrands');
+  holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
+    const section = element('details', '', 'curriculum-strand');
+    section.open = strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.append(element('summary', strand));
+    for (const [subStrand, points] of subStrands) {
+      section.append(element('h4', subStrand));
+      for (const point of points) {
+        const button = element('button', point.statement, 'curriculum-dot');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(point === curriculumPoint));
+        button.onclick = () => {
+          holder.querySelector('.curriculum-dot[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-pressed', 'true');
+          curriculumPoint = point;
+          page = 1;
+          render();
+          $('status').scrollIntoView({ block: 'start' });
+        };
+        section.append(button);
+      }
+    }
+    return section;
+  }));
+}
+
+function setWorksheetView(showMap) {
+  curriculumView = showMap;
+  page = 1;
+  $('worksheetListView').setAttribute('aria-pressed', String(!showMap));
+  $('worksheetMapView').setAttribute('aria-pressed', String(showMap));
+  $('worksheetCurriculum').hidden = !showMap;
+  document.querySelector('.filters').hidden = showMap;
+  $('query').closest('.search-box').hidden = showMap;
+  if (showMap) drawCurriculum();
+  render();
+}
+
 if (selected) {
+if (selected === 'worksheets') {
+  $('worksheetListView').onclick = () => setWorksheetView(false);
+  $('worksheetMapView').onclick = () => setWorksheetView(true);
+  if (new URLSearchParams(location.search).get('view') === 'curriculum') setWorksheetView(true);
+}
 if (selected === 'assessments') {
   $('viewMode').addEventListener('change', event => { assessmentView = event.target.value; render(); });
 }
@@ -428,7 +504,7 @@ for (const id of ['query', ...filters, 'sort', ...($('pageSize') ? ['pageSize'] 
 });
 document.addEventListener('keydown', event => {
   if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented ||
-      event.target.closest('input, select, textarea, [contenteditable]') || $('detail').open) return;
+      curriculumView || event.target.closest('input, select, textarea, [contenteditable]') || $('detail').open) return;
   event.preventDefault();
   $('query').focus();
 });

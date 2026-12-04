@@ -125,6 +125,7 @@ export function normalizeCatalogue(kind, data) {
         ? individualYears(row.years?.length ? row.years : [row.year].filter(Boolean)) : kind === 'worksheets' ? ['unspecified'] : [], subject: row.subject,
       area: row.area || row.subjectGroup, strand: row.strand || undefined,
       topic: row.categoryTopic || row.supportingTopic || row.topic || undefined, pathway: row.pathway || undefined,
+      curriculumTopic: kind === 'worksheets' ? row.supportingTopic || row.topic : undefined,
       unit: row.unit || undefined, publisher: row.publisher || row.school || row.author || undefined,
       school: row.school || undefined, examType: row.examType || undefined,
       publisherCategory: row.publisherCategory, collection: row.collection, resourceTypes: row.resourceTypes,

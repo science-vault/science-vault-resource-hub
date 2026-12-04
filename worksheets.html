@@ -6,7 +6,18 @@
 <meta name="theme-color" content="#081725">
 <title>Worksheets · Science Vault Resource Hub</title>
 <link rel="stylesheet" href="style.css?v=collection-filters-2">
-<script type="module" src="app.js?v=worksheet-search-1"></script>
+<script type="module" src="app.js?v=curriculum-map-1"></script>
+<style>
+.worksheet-view{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.worksheet-view button[aria-pressed="true"],.curriculum-dot[aria-pressed="true"]{background:#12675e;color:#fff;border-color:#12675e}
+#worksheetCurriculum{margin:1rem 0}
+#worksheetCurriculum h3{margin:.5rem 0}
+.curriculum-strand{margin:1rem 0;border:1px solid #cbdad8;border-radius:12px;padding:.85rem}
+.curriculum-strand summary{cursor:pointer;font-size:1.15rem;font-weight:700}
+.curriculum-strand h4{margin:1rem 0 .35rem}
+.curriculum-dot{display:block;text-align:left;white-space:normal;line-height:1.45;width:100%;margin:.4rem 0}
+#worksheetCurriculum[hidden],[data-collection="worksheets"] .filters[hidden],[data-collection="worksheets"] .search-box[hidden]{display:none}
+</style>
 </head>
 <body data-collection="worksheets">
 <a class="skip" href="#query">Skip to search</a>
@@ -31,7 +42,16 @@
 <nav id="collections" aria-label="Resource collections"></nav>
 <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
 <div class="catalogue-head"><h2 id="catalogue-title">Worksheets catalogue</h2><div class="catalogue-options"><label class="sort">Sort by <select id="sort"><option value="curriculum">Curriculum order</option><option value="newest">Recently added</option></select></label><label class="sort">Resources per page <select id="pageSize"><option>20</option><option selected>40</option><option>60</option><option>100</option></select></label></div></div>
-<p><a class="top-link" href="https://science-vault.github.io/worksheet-vault/#curriculumMapView">Curriculum map · Years 7–10 Science</a></p>
+<div class="worksheet-view" role="group" aria-label="Browse worksheets">
+  <button type="button" id="worksheetListView" aria-pressed="true">Worksheet filters</button>
+  <button type="button" id="worksheetMapView" aria-pressed="false" aria-controls="worksheetCurriculum">Curriculum map</button>
+</div>
+<section id="worksheetCurriculum" aria-labelledby="worksheetCurriculumTitle" hidden>
+  <h3 id="worksheetCurriculumTitle">SCSA Science · Years 7–10</h3>
+  <p>Choose a year and select a syllabus dot point to see matching worksheets. <a href="https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1228558/Science-Scope-and-sequence-of-the-mandated-curriculum-content-P-10__For-implementation-in-2026.PDF">2026 SCSA scope and sequence</a></p>
+  <div id="curriculumYears" class="worksheet-view" role="group" aria-label="Year level"></div>
+  <div id="curriculumStrands"></div>
+</section>
 <div class="filters">
 <label>Publisher<select id="publisher" data-all="All publishers"><option value="">All publishers</option></select></label>
 <label>Source category<select id="publisherCategory" data-all="All source categories"><option value="">All source categories</option></select></label>
