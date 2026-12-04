@@ -1059,21 +1059,21 @@ const seniorHassPoints = [
   ["Economics", "ATAR", 4, "Macroeconomic theory and economic policy", "Labour productivity", "Measure labour productivity and explain how human capital, physical capital and other factors affect it.", "labour productivity|human capital|capital deepening"],
   ["Economics", "ATAR", 4, "Macroeconomic theory and economic policy", "Labour productivity", "Assess productivity policies and model their impact on long-run growth using AD–AS and the aggregate production function.", "productivity policy|potential output|aggregate production function"],
   ["Economics", "ATAR", 4, "Macroeconomic theory and economic policy", "Economic skills", "Apply quantitative techniques and interpret models and indicators to recommend policies for Australian economic objectives.", "economic policy analysis|macroeconomic modelling|economic indicators"],
-  ["Geography", "ATAR", 1, "Natural and ecological hazards", "Hazard processes", "Explain physical or ecological processes and the spatial distribution of selected hazards.", "natural hazards?|ecological hazards?|hazard distribution"],
+  ["Geography", "ATAR", 1, "Natural and ecological hazards", "Hazard processes", "Explain physical or ecological processes and the spatial distribution of selected hazards.", "natural hazards?|ecological hazards?|hazard distribution|drought and bushfires"],
   ["Geography", "ATAR", 1, "Natural and ecological hazards", "Impacts and management", "Compare vulnerability, impacts and responses using hazard case studies.", "hazard management|disaster risk|vulnerability"],
-  ["Geography", "ATAR", 2, "Global networks and interconnections", "Networks and flows", "Analyse global networks and flows connecting places, people and businesses.", "global networks?|global interconnections?|global flows"],
+  ["Geography", "ATAR", 2, "Global networks and interconnections", "Networks and flows", "Analyse global networks and flows connecting places, people and businesses.", "global networks?|global interconnections?|global flows|regional and global links|global tourism|global wine industry"],
   ["Geography", "ATAR", 2, "Global networks and interconnections", "Impacts", "Evaluate how global interconnections affect places and how stakeholders respond.", "globalisation impacts?|globalization impacts?|supply chains?"],
   ["Geography", "ATAR", 3, "Global environmental change", "Changing land cover", "Analyse causes and spatial patterns of land cover change.", "land cover change|deforestation|land use change"],
   ["Geography", "ATAR", 3, "Global environmental change", "Impacts and responses", "Evaluate environmental and social consequences of land cover change and responses to it.", "land cover management|environmental change|land degradation"],
-  ["Geography", "ATAR", 4, "Planning sustainable places", "Urban challenges", "Investigate the distribution and causes of challenges facing urban settlements.", "urban challenges|urban growth|urban sprawl"],
+  ["Geography", "ATAR", 4, "Planning sustainable places", "Urban challenges", "Investigate the distribution and causes of challenges facing urban settlements.", "urban challenges|urban growth|urban sprawl|urbani[sz]ation"],
   ["Geography", "ATAR", 4, "Planning sustainable places", "Planning responses", "Evaluate planning strategies that improve the sustainability of selected places.", "sustainable cities|urban planning|sustainable places"],
-  ["Geography", "General", 1, "Geography of environments at risk", "Environments at risk", "Explain how physical and human processes affect selected environments at risk.", "environments at risk|environmental degradation"],
+  ["Geography", "General", 1, "Geography of environments at risk", "Environments at risk", "Explain how physical and human processes affect selected environments at risk.", "environments at risk|environmental degradation|desertification|deforestation|soils and salinity"],
   ["Geography", "General", 1, "Geography of environments at risk", "Management", "Investigate strategies for protecting or managing threatened environments.", "environmental management|ecosystem management"],
-  ["Geography", "General", 2, "Geography of people and places", "Population and settlement", "Investigate how people are distributed and how settlements develop and change.", "population distribution|settlement patterns?"],
+  ["Geography", "General", 2, "Geography of people and places", "Population and settlement", "Investigate how people are distributed and how settlements develop and change.", "population distribution|settlement patterns?|demographic characteristics|population change"],
   ["Geography", "General", 2, "Geography of people and places", "Connections to place", "Investigate how human and environmental factors influence places and people’s choices.", "people and places|liveability|sense of place"],
-  ["Geography", "General", 3, "Natural and ecological hazards", "Hazard processes", "Describe the distribution, causes and development of selected hazards.", "natural hazards?|ecological hazards?"],
+  ["Geography", "General", 3, "Natural and ecological hazards", "Hazard processes", "Describe the distribution, causes and development of selected hazards.", "natural hazards?|ecological hazards?|drought and bushfires"],
   ["Geography", "General", 3, "Natural and ecological hazards", "Hazard impacts and responses", "Investigate hazard effects and compare responses that reduce risk.", "hazard impacts?|disaster management|hazard mitigation"],
-  ["Geography", "General", 4, "Global networks and interconnections", "Networks and flows", "Investigate how flows of goods, information or people connect places.", "global networks?|global interconnections?|global flows"],
+  ["Geography", "General", 4, "Global networks and interconnections", "Networks and flows", "Investigate how flows of goods, information or people connect places.", "global networks?|global interconnections?|global flows|regional and global links|global tourism|global wine industry"],
   ["Geography", "General", 4, "Global networks and interconnections", "Impacts on places", "Investigate the effects of global connections on communities and environments.", "globalisation|globalization|global supply chains?"],
   ["Modern History", "ATAR", 1, "Understanding the modern world", "Historical context", "Explain the conditions, people and developments that drove change in the historical study selected for this unit.", "modern world|industrialisation|capitalism|revolution"],
   ["Modern History", "ATAR", 1, "Understanding the modern world", "Evidence and interpretations", "Use evidence to evaluate historical causes, consequences, continuity and change.", "historical evidence|historical interpretations?|continuity and change"],
@@ -2770,10 +2770,16 @@ const additionalMathsSources = [
 
 function matchesSelectedPoint(row, point) {
   if (point.area === 'English' || point.area === 'Humanities and Social Sciences') {
+    const sharedSeniorGeography = point.subject === 'Geography' && point.year >= 11 &&
+      row.subject === 'Geography' && !row.pathway;
     if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
-        row.collection === 'extra' || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
+        (row.collection === 'extra' && !sharedSeniorGeography) || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
     const subject = row.subject === 'English as an Additional Language or Dialect' || row.subject === 'EALD' ? 'EAL/D' : row.subject;
-    if (point.subject && (subject !== point.subject || row.pathway !== point.pathway)) return false;
+    if (point.subject && subject !== point.subject) return false;
+    if (point.pathway && row.pathway !== point.pathway) {
+      // Senior Geography resources without a pathway tag can support either course.
+      return sharedSeniorGeography && point.terms.test(row.title || '');
+    }
     const metadata = [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText];
     return metadata.some(value => (point.code && String(value || '').toUpperCase().includes(point.code)) || point.terms.test(value || ''));
   }
