@@ -483,7 +483,7 @@ function showCurriculumTopics(holder) {
   }));
 }
 
-// Paraphrased from SCSA Mathematics scope and sequence, 2026, Understanding number.
+// Paraphrased from SCSA Mathematics scope and sequence, 2026, Understanding number and Calculating with number.
 const mathematicsPoints = [
   [
     7,
@@ -556,7 +556,19 @@ const mathematicsPoints = [
     "Understanding number",
     "Translate real-number inequalities between words, algebraic notation and number-line diagrams.",
     "inequalit"
-  ]
+  ],
+  [7,"Calculating with number","Convert between fractions, decimals and percentages using efficient methods.","fractions.{0,30}decimals.{0,30}percent|convert.{0,35}(fractions?|percentages?|decimals?)"],
+  [7,"Calculating with number","Find a percentage of a quantity and express one amount as a percentage of another.","percent(age)? of (a |an )?(quantity|amount|number)|as a percentage of|calculat.{0,20}percentages"],
+  [7,"Calculating with number","Choose efficient strategies for adding and subtracting positive and negative integers.","add.{0,18}subtract.{0,22}(integers|negative numbers)|integer.{0,12}(addition|subtraction)"],
+  [7,"Calculating with number","Add and subtract positive fractions with common or different denominators.","(add|subtract).{0,25}fractions|fraction.{0,14}(addition|subtraction)"],
+  [7,"Calculating with number","Multiply and divide positive fractions using efficient strategies.","(multipl|divid).{0,26}fractions|fraction.{0,14}(multiplication|division)"],
+  [7,"Calculating with number","Multiply and divide positive decimals using efficient strategies.","(multipl|divid).{0,25}decimals|decimal.{0,14}(multiplication|division)"],
+  [7,"Calculating with number","Check whether an answer is reasonable by using rounding, estimation and the context of the problem.","rounding and estimation|estimating calculations|reasonableness|round.{0,22}estimat"],
+  [8,"Calculating with number","Work out percentage increases and decreases using equivalent fractions or decimals when helpful.","percentage (increase|decrease|change)|increase and decrease.{0,20}percent|percent(age)? multiplier"],
+  [8,"Calculating with number","Choose efficient strategies for multiplying and dividing integers.","(multipl|divid).{0,25}(integers|negative numbers)|integer.{0,14}(multiplication|division)"],
+  [8,"Calculating with number","Use all four operations with rational numbers, including powers, and check answers through estimation or context.","operations.{0,24}rational numbers|order of operations|rational number operations"],
+  [9,"Calculating with number","Calculate with real numbers using all four operations and give exact or approximate results as appropriate.","operations.{0,24}real numbers|exact.{0,25}approximat|exact value.{0,30}(surd|pi)|calculat.{0,20}surds"],
+  [10,"Calculating with number","Measure how approximations affect results by calculating absolute error and percentage error.","absolute (and percentage )?error|percentage error|percent error"]
 ].map(([year, strand, statement, terms]) => ({
   year, strand, statement, terms: new RegExp(terms, 'i'), group: 'Number and algebra', area: 'Mathematics'
 }));
@@ -589,7 +601,7 @@ function drawCurriculum() {
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
   const officialPoints = curriculumYear <= 10 && (curriculumArea === 'Science' || maths);
   const guide = $('curriculumGuide');
-  guide.textContent = maths ? 'SCSA dot-point coverage starts with Number and algebra → Understanding number. Other topics are available in the catalogue below the strand. ' : officialPoints
+  guide.textContent = maths ? 'SCSA dot-point coverage includes Number and algebra → Understanding number and Calculating with number. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
   const source = element('a', 'Official SCSA curriculum');
