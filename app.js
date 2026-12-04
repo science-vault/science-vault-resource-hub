@@ -559,7 +559,7 @@ const mathematicsPoints = [
   ],
   [7,"Calculating with number","Convert between fractions, decimals and percentages using efficient methods.","fractions.{0,30}decimals.{0,30}percent|convert.{0,35}(fractions?|percentages?|decimals?)"],
   [7,"Calculating with number","Find a percentage of a quantity and express one amount as a percentage of another.","percent(age)? of (a |an )?(quantity|amount|number)|as a percentage of|calculat.{0,20}percentages"],
-  [7,"Calculating with number","Choose efficient strategies for adding and subtracting positive and negative integers.","add.{0,18}subtract.{0,22}(integers|negative numbers)|integer.{0,12}(addition|subtraction)"],
+  [7,"Calculating with number","Choose efficient strategies for adding and subtracting positive and negative integers.","(add|subtract).{0,35}(integers|negative numbers)|integer.{0,12}(addition|subtraction)"],
   [7,"Calculating with number","Add and subtract positive fractions with common or different denominators.","(add|subtract).{0,25}fractions|fraction.{0,14}(addition|subtraction)"],
   [7,"Calculating with number","Multiply and divide positive fractions using efficient strategies.","(multipl|divid).{0,26}fractions|fraction.{0,14}(multiplication|division)"],
   [7,"Calculating with number","Multiply and divide positive decimals using efficient strategies.","(multipl|divid).{0,25}decimals|decimal.{0,14}(multiplication|division)"],
