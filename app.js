@@ -484,6 +484,37 @@ function showCurriculumTopics(holder) {
 }
 
 // Paraphrased from SCSA Mathematics scope and sequence, 2026, Understanding number and Calculating with number.
+const englishPoints = [
+  ['Language', 'Language for interacting with others', 'WA7ELAI1', 'Explain how language choices express and shape personal and group identities.', 'language and identity|social identity|language choices.{0,30}identity|sociolect'],
+  ['Language', 'Language for interacting with others', 'WA7ELAI2', 'Recognise evaluative language and support judgements about written, visual and multimodal texts with evidence.', 'evaluative language|text evidence|textual evidence|book reviews?|film reviews?'],
+  ['Language', 'Text structure, organisation and features', 'WA7ELAT1', 'Describe how authors vary text structures and language to suit different purposes.', 'text structures?|text types?|text purpose|purpose and audience'],
+  ['Language', 'Text structure, organisation and features', 'WA7ELAT2', 'Explain how overviews, opening and concluding paragraphs, and other signposts make texts cohesive.', 'cohesion|topic sentences?|text connectives|paragraph structure|signposting'],
+  ['Language', 'Language for expressing and developing ideas', 'WA7ELALA1', 'Use complex and compound-complex sentences to develop and explain ideas.', 'complex sentences?|sentence types?|subordinate clauses?'],
+  ['Language', 'Language for expressing and developing ideas', 'WA7ELALA2', 'Keep verb tense consistent across clauses to make sentences clear.', 'verb tense|tense consistency|verb groups?|consistent tense'],
+  ['Language', 'Language for expressing and developing ideas', 'WA7ELALA3', 'Analyse how framing, angles and vectors shape a viewpoint in visual and multimodal texts.', 'visual techniques?|visual literacy|camera angles?|framing|vectors'],
+  ['Language', 'Language for expressing and developing ideas', 'WA7ELALA4', 'Explore specialist vocabulary, including words with everyday and technical meanings.', 'technical vocabulary|specialist vocabulary|subject.specific vocabulary|technical language'],
+  ['Language', 'Language for expressing and developing ideas', 'WA7ELALA5', 'Use punctuation, including brackets and colons, to make meaning clear.', 'punctuation|parentheses|brackets|colons'],
+  ['Language', 'Word knowledge', 'WA7ELAW1', 'Use spelling patterns, word roots and affixes to learn and spell unfamiliar words.', 'spelling|word origins?|word roots?|prefixes?|suffixes?|morphology'],
+  ['Literature', 'Literature and contexts', 'WA7ELICO1', 'Explore how cultural, social and historical contexts shape works by First Nations, other Australian and world authors.', 'literary context|cultural context|first nations literature|aboriginal literature|australian literature'],
+  ['Literature', 'Engaging with and responding to literature', 'WA7ELIEN1', 'Justify a response to characters, settings or events and compare it with other readers’ views.', 'personal response|reader response|character response|literature discussion'],
+  ['Literature', 'Engaging with and responding to literature', 'WA7ELIEN2', 'Explain how dialogue, literary devices, visuals and sound build character and influence audience reactions.', 'characterisation|characterization|dialogue|sound effects|audio features'],
+  ['Literature', 'Engaging with and responding to literature', 'WA7ELIEN3', 'Use literary terminology to discuss the artistic and social value of texts.', 'literary metalanguage|literary terminology|aesthetic value|social value'],
+  ['Literature', 'Examining literature', 'WA7ELIEX1', 'Explain how characters, setting and events work together to create meaning in a narrative.', 'narrative elements|plot and setting|story elements|narrative structure'],
+  ['Literature', 'Examining literature', 'WA7ELIEX2', 'Explain how literary devices add layers of meaning, including in poetry.', 'poetic devices|figurative language|poetry analysis|literary devices|imagery'],
+  ['Literature', 'Creating literature', 'WA7ELICR1', 'Write and revise imaginative texts that experiment with techniques from literature.', 'creative writing|imaginative writing|narrative writing|writing fiction'],
+  ['Literacy', 'Texts in context', 'WA7ELYT1', 'Explain how digital technology changes how people read, create and respond to texts, including media.', 'digital texts?|digital media|social media|media literacy|vlogs?'],
+  ['Literacy', 'Interacting with others', 'WA7ELYI1', 'Use discussion and presentation skills to share ideas and evaluate spoken texts.', 'discussion skills|active listening|oral communication|spoken texts?|oral presentation'],
+  ['Literacy', 'Analysing, interpreting and evaluating', 'WA7ELYA1', 'Analyse how language choices shape meaning for a particular purpose and audience.', 'purpose and audience|audience and purpose|language (features|choices)'],
+  ['Literacy', 'Analysing, interpreting and evaluating', 'WA7ELYA2', 'Explain how writers organise ideas using structures such as classification, cause and effect, metaphor or chronology.', 'text structures?|cause and effect|chronolog|extended metaphor|classification text'],
+  ['Literacy', 'Analysing, interpreting and evaluating', 'WA7ELYA3', 'Apply comprehension strategies to analyse and summarise what you hear, read or view.', 'reading comprehension|listening comprehension|inferenc|summaris|summariz|predicting'],
+  ['Literacy', 'Creating texts', 'WA7ELYC1', 'Plan, draft, edit and publish written or multimodal texts using features that suit the intended purpose.', 'writing process|writing planner|persuasive writing|informative writing|reflective writing|multimodal writing'],
+  ['Literacy', 'Creating texts', 'WA7ELYC2', 'Plan, practise and deliver presentations, adapting voice, language and visuals to audience and purpose.', 'presentation skills|public speaking|speech writing|oral presentation|multimodal presentation'],
+  ['Literacy', 'Creating texts', 'WA7ELYC3', 'Develop clear, fluent handwriting that can be sustained for extended writing.', 'handwriting|penmanship'],
+  ['Literacy', 'Creating texts', 'WA7ELYC4', 'Choose digital tools and features that suit the texts being created and their intended audiences.', 'digital publishing|digital authoring|digital storytelling|word processing']
+].map(([group, strand, code, description, terms]) => ({
+  year: 7, area: 'English', group, strand, code, statement: code + ' · ' + description, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -1756,6 +1787,12 @@ const additionalMathsSources = [
 ];
 
 function matchesSelectedPoint(row, point) {
+  if (point.area === 'English') {
+    if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
+        row.collection === 'extra' || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
+    const metadata = [row.title, row.topic, row.curriculumTopic, ...(row.keywords || []), row.searchText];
+    return metadata.some(value => String(value || '').toUpperCase().includes(point.code) || point.terms.test(value || ''));
+  }
   if (point.area !== 'Mathematics') return matchesCurriculumPoint(row, point);
   return Boolean(curriculumKey(row)) && row.subject === (point.subject || 'Mathematics') &&
     (!point.subject || !row.pathway || row.pathway === (point.pathway || 'ATAR')) &&
@@ -1783,16 +1820,18 @@ function drawCurriculum() {
 
   const maths = curriculumYear <= 10 && curriculumArea === 'Mathematics';
   const applications = curriculumYear >= 11 && curriculumArea === 'Mathematics';
-  const officialPoints = applications || maths || (curriculumYear <= 10 && curriculumArea === 'Science');
+  const english = curriculumArea === 'English' && englishPoints.some(point => point.year === curriculumYear);
+  const officialPoints = applications || maths || english || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
   guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
-    : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science and part of Mathematics. ';
+    : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Year 7 English. ';
   const source = element('a', 'Official SCSA curriculum');
   source.href = applications ? (curriculumYear === 11
     ? 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0007/1232188/Mathematics-Applications-ATAR-Year-11-Syllabus-for-teaching-from-2026.PDF'
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
+    : english ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/p-10-english-curriculum'
     : maths ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/mathematics/p-10-mat-curriculum'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
@@ -1815,7 +1854,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? englishPoints : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -1824,7 +1863,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (english && strand === 'Language') || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
@@ -1846,11 +1885,11 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths || applications) {
+  if (maths || applications || english) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
-    more.append(element('summary', 'Mathematics catalogue topics'), topics);
+    more.append(element('summary', curriculumArea + ' catalogue topics'), topics);
     holder.append(more);
     showCurriculumTopics(topics);
   }
