@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081725">
 <title>Worksheets · Science Vault Resource Hub</title>
 <link rel="stylesheet" href="style.css?v=collection-filters-2">
-<script type="module" src="app.js?v=curriculum-map-1"></script>
+<script type="module" src="app.js?v=curriculum-map-2"></script>
 <style>
 .worksheet-view{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
 .worksheet-view button[aria-pressed="true"],.curriculum-dot[aria-pressed="true"]{background:#12675e;color:#fff;border-color:#12675e}
@@ -47,8 +47,12 @@
   <button type="button" id="worksheetMapView" aria-pressed="false" aria-controls="worksheetCurriculum">Curriculum map</button>
 </div>
 <section id="worksheetCurriculum" aria-labelledby="worksheetCurriculumTitle" hidden>
-  <h3 id="worksheetCurriculumTitle">SCSA Science · Years 7–10</h3>
-  <p>Choose a year and select a syllabus dot point to see matching worksheets. <a href="https://k10outline.scsa.wa.edu.au/__data/assets/pdf_file/0004/1228558/Science-Scope-and-sequence-of-the-mandated-curriculum-content-P-10__For-implementation-in-2026.PDF">2026 SCSA scope and sequence</a></p>
+  <h3 id="worksheetCurriculumTitle">WA curriculum · Years 7–12</h3>
+  <p id="curriculumGuide"></p>
+  <div class="worksheet-view">
+    <label for="curriculumArea">Learning area</label>
+    <select id="curriculumArea"></select>
+  </div>
   <div id="curriculumYears" class="worksheet-view" role="group" aria-label="Year level"></div>
   <div id="curriculumStrands"></div>
 </section>

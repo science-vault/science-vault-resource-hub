@@ -27,6 +27,8 @@ let powerpointView = 'grid';
 let assessmentView = 'grid';
 let curriculumView = false;
 let curriculumYear = 7;
+let curriculumArea = "Science";
+let curriculumTopic = null;
 let curriculumPoint = null;
 
 function element(tag, value, className) {
@@ -97,7 +99,10 @@ function render() {
   });
   const sort = $('sort').value;
   if (selected === 'worksheets') {
-    if (curriculumView) pool = curriculumPoint ? pool.filter(row => matchesCurriculumPoint(row, curriculumPoint)) : [];
+    if (curriculumView) {
+      pool = curriculumPoint ? pool.filter(row => matchesCurriculumPoint(row, curriculumPoint))
+        : curriculumTopic ? pool.filter(row => curriculumKey(row) === curriculumTopic) : [];
+    }
     const query = worksheetQuery(curriculumView ? '' : $('query').value);
     pool = pool.map(row => ({ row, score: query.active ? worksheetScore(row, query) : 0 }))
       .filter(result => result.score >= 0)
@@ -116,9 +121,9 @@ function render() {
   const shown = pool.slice(start, start + pageSize);
   $('status').textContent = (pool.length
     ? number.format(start + 1) + '–' + number.format(start + shown.length) + ' of ' + number.format(pool.length) + ' resources'
-    : curriculumView && !curriculumPoint ? 'Select a syllabus dot point.'
+    : curriculumView && !curriculumPoint && !curriculumTopic ? 'Select a syllabus dot point or topic.'
     : pending ? 'Loading catalogue…'
-    : curriculumView ? 'No worksheets are currently mapped to this dot point.'
+    : curriculumView ? 'No worksheets are currently mapped to this selection.'
     : 'No resources match these filters.')
     + (pending && pool.length ? ' · Loading more…' : '')
     + (loadNotice ? ' · ' + loadNotice : '');
@@ -415,13 +420,71 @@ async function loadCatalogue() {
     console.warn(error);
   } finally {
     pending = false;
+    if (curriculumView) drawCurriculum();
     render();
   }
 }
 
+const curriculumAreas = ['English', 'Health and Physical Education', 'Humanities and Social Sciences', 'Languages',
+  'Mathematics', 'Science', 'Technologies', 'The Arts'];
+
+function curriculumKey(row) {
+  if (!(row.years || []).includes(String(curriculumYear)) || row.area !== curriculumArea ||
+      row.collection === 'extra' || !row.file ||
+      row.resourceTypes?.every(type => /^answer[ -]?key$/i.test(type))) return null;
+  const topic = row.curriculumTopic || row.topic;
+  if (!topic || /^(general|uncategorised|extra worksheets)$/i.test(topic)) return null;
+  return JSON.stringify([row.subject || row.area, row.pathway || '', row.unit || '', row.strand || '', topic]);
+}
+
+function showCurriculumTopics(holder) {
+  const available = new Map();
+  for (const row of rows) {
+    const key = curriculumKey(row);
+    if (key) available.set(key, (available.get(key) || 0) + 1);
+  }
+  if (!available.size) {
+    holder.replaceChildren(element('p', pending ? 'Loading worksheet topics…' : 'No catalogue topics are available for this year and learning area.'));
+    return;
+  }
+  const groups = new Map();
+  for (const [key, count] of [...available.entries()].sort(([a], [b]) => collator.compare(a, b))) {
+    const [subject, pathway, unit, strand, topic] = JSON.parse(key);
+    const name = [subject, pathway].filter(Boolean).join(' · ');
+    if (!groups.has(name)) groups.set(name, new Map());
+    const sections = groups.get(name);
+    const label = [unit && (/^\d+$/.test(unit) ? 'Unit ' + unit : unit), strand].filter(Boolean).join(' · ');
+    if (!sections.has(label)) sections.set(label, []);
+    sections.get(label).push({ key, topic, count });
+  }
+  holder.replaceChildren(...Array.from(groups, ([name, sections]) => {
+    const details = element('details', '', 'curriculum-strand');
+    details.open = groups.size === 1 || [...sections.values()].some(items => items.some(item => item.key === curriculumTopic));
+    details.append(element('summary', name));
+    for (const [section, items] of sections) {
+      if (section) details.append(element('h4', section));
+      for (const { key, topic, count } of items) {
+        const button = element('button', topic + ' (' + number.format(count) + ')', 'curriculum-dot');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(curriculumTopic === key));
+        button.onclick = () => {
+          holder.querySelector('.curriculum-dot[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+          button.setAttribute('aria-pressed', 'true');
+          curriculumTopic = key;
+          page = 1;
+          render();
+          $('status').scrollIntoView({ block: 'start' });
+        };
+        details.append(button);
+      }
+    }
+    return details;
+  }));
+}
+
 function drawCurriculum() {
   const years = $('curriculumYears');
-  years.replaceChildren(...[7, 8, 9, 10].map(year => {
+  years.replaceChildren(...[7, 8, 9, 10, 11, 12].map(year => {
     const button = element('button', 'Year ' + year);
     button.type = 'button';
     button.setAttribute('aria-pressed', String(year === curriculumYear));
@@ -429,6 +492,7 @@ function drawCurriculum() {
       if (curriculumYear === year) return;
       curriculumYear = year;
       curriculumPoint = null;
+      curriculumTopic = null;
       page = 1;
       drawCurriculum();
       years.querySelector('[aria-pressed="true"]').focus();
@@ -436,6 +500,20 @@ function drawCurriculum() {
     };
     return button;
   }));
+
+  const officialPoints = curriculumYear <= 10 && curriculumArea === 'Science';
+  const guide = $('curriculumGuide');
+  guide.textContent = officialPoints
+    ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
+    : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science. ';
+  const source = element('a', 'Official SCSA curriculum');
+  source.href = curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
+    : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
+  guide.append(source);
+  if (!officialPoints) {
+    showCurriculumTopics($('curriculumStrands'));
+    return;
+  }
 
   const strands = new Map();
   for (const point of curriculumPoints.filter(point => point.year === curriculumYear)) {
@@ -484,6 +562,17 @@ function setWorksheetView(showMap) {
 
 if (selected) {
 if (selected === 'worksheets') {
+  const areas = $('curriculumArea');
+  areas.replaceChildren(...curriculumAreas.map(area => new Option(area, area)));
+  areas.value = curriculumArea;
+  areas.onchange = () => {
+    curriculumArea = areas.value;
+    curriculumPoint = null;
+    curriculumTopic = null;
+    page = 1;
+    drawCurriculum();
+    render();
+  };
   $('worksheetListView').onclick = () => setWorksheetView(false);
   $('worksheetMapView').onclick = () => setWorksheetView(true);
   if (new URLSearchParams(location.search).get('view') === 'curriculum') setWorksheetView(true);
