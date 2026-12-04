@@ -678,6 +678,85 @@ const seniorEnglishPoints = [
   group: 'English ATAR · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
 }));
 
+const generalEnglishPoints = [
+  [1, "Comprehension strategies", "Predict meaning from structural, written, visual or audio cues.", "predicting|comprehension strategies"],
+  [1, "Comprehension strategies", "Connect texts with personal experience and with other texts.", "text.to.self|text.to.text|making connections"],
+  [1, "Comprehension strategies", "Ask and answer questions to clarify and deepen understanding.", "questioning|reading comprehension"],
+  [1, "Language and textual analysis", "Explain how purpose, audience and context shape a text.", "audience and purpose|text and context"],
+  [1, "Language and textual analysis", "Analyse how structural and language choices convey information and influence responses.", "text structures?|audience response"],
+  [1, "Language and textual analysis", "Recognise narrative devices such as characterisation and point of view.", "characterisation|narrative point of view"],
+  [1, "Using information", "Find relevant information through skimming and scanning.", "skimming|scanning"],
+  [1, "Using information", "Explain how texts organise and convey information.", "information texts?|text structures?"],
+  [1, "Using information", "Collect and process information using tools such as graphic organisers.", "graphic organi[sz]ers?|note taking"],
+  [1, "Creating texts", "Choose suitable words and sentence patterns and apply accurate spelling, punctuation and grammar.", "spelling|punctuation|sentence structures?"],
+  [1, "Creating texts", "Practise literacy skills for future study, training and employment.", "workplace literacy|functional literacy"],
+  [1, "Creating texts", "Adapt content, language and mode to different audiences and everyday or workplace purposes.", "workplace writing|audience and purpose"],
+  [1, "Creating texts", "Use structures and features that communicate ideas in written, spoken and multimodal forms.", "multimodal composition|text structures?"],
+  [1, "Creating texts", "Plan and proofread texts and acknowledge sources.", "proofreading|referencing"],
+  [1, "Communicating and interacting with others", "Communicate information and ideas clearly.", "communication skills|oral communication"],
+  [1, "Communicating and interacting with others", "Adjust listening behaviours to suit purpose and situation.", "active listening|listening skills"],
+  [1, "Communicating and interacting with others", "Work cooperatively with others.", "teamwork|collaboration"],
+  [2, "Comprehension strategies", "Consolidate comprehension strategies across texts.", "reading comprehension|comprehension strategies"],
+  [2, "Comprehension strategies", "Distinguish facts, opinions, evidence and bias.", "fact and opinion|bias|evaluating evidence"],
+  [2, "Comprehension strategies", "Infer meaning from content, structure and language choices.", "inference|reading between the lines"],
+  [2, "Comprehension strategies", "Summarise the information and ideas in a text.", "summaris|summariz"],
+  [2, "Comprehension strategies", "Compare your response to a text with other people’s responses.", "reader response|personal response"],
+  [2, "Language and textual analysis", "Explain how texts present central ideas, values and supporting details.", "main idea|supporting details|values"],
+  [2, "Language and textual analysis", "Analyse how text types and structures affect audiences.", "text structures?|audience response"],
+  [2, "Language and textual analysis", "Explain how written, audio or visual features influence responses.", "visual techniques|audience positioning|sound techniques"],
+  [2, "Using information", "Find relevant information from varied sources and acknowledge them.", "research skills|referencing"],
+  [2, "Using information", "Assess each source’s usefulness and relevance for the task.", "source evaluation|relevance"],
+  [2, "Using information", "Apply several strategies to find information.", "research strategies|search strategies"],
+  [2, "Creating texts", "Use suitable vocabulary and sentence patterns with accurate spelling, punctuation and grammar.", "spelling|grammar|sentence structures?"],
+  [2, "Creating texts", "Use persuasive techniques across modes to engage an audience.", "persuasive techniques|multimodal persuasion"],
+  [2, "Creating texts", "Organise ideas using introductions, conclusions, paragraphs, topic sentences and transitions.", "paragraph structure|topic sentences|connectives"],
+  [2, "Creating texts", "Plan, draft and present information or arguments for a particular audience and purpose.", "argument writing|writing process"],
+  [2, "Communicating and interacting with others", "Speak clearly and confidently for different audiences and purposes.", "public speaking|oral presentation"],
+  [2, "Communicating and interacting with others", "Consider other people’s approaches to learning and thinking.", "collaboration|discussion skills"],
+  [2, "Communicating and interacting with others", "Evaluate the effectiveness of your contribution to a group task.", "peer reflection|group work"],
+  [2, "Communicating and interacting with others", "Interact confidently with other people.", "interaction skills|communication skills"],
+  [3, "Comprehension strategies", "Choose reading strategies that fit the task, including reviewing, skimming, scanning and activating prior knowledge.", "skimming|scanning|prior knowledge"],
+  [3, "Comprehension strategies", "Distinguish between viewpoints on a text’s main ideas.", "different perspectives|main ideas?"],
+  [3, "Comprehension strategies", "Identify fact, opinion, evidence and bias.", "fact and opinion|bias|evaluating evidence"],
+  [3, "Comprehension strategies", "Explain how texts communicate attitudes and values.", "values and attitudes|attitudes and values"],
+  [3, "Comprehension strategies", "Explain changes in tone and viewpoint and how language choices affect audiences.", "tone shift|perspective|audience response"],
+  [3, "Language and textual analysis", "Relate context, purpose and audience across different texts.", "audience and purpose|text and context"],
+  [3, "Language and textual analysis", "Analyse how structures and features such as data, fonts and colour shape meaning.", "visual literacy|text structures?|advertising techniques"],
+  [3, "Language and textual analysis", "Recognise narrative choices such as characterisation and point of view.", "characterisation|narrative point of view"],
+  [3, "Using information", "Gather different viewpoints through interviews, surveys or research.", "interviews?|surveys?|research skills"],
+  [3, "Using information", "Group and combine ideas and evidence on an issue.", "synthesis|categorising information"],
+  [3, "Using information", "Acknowledge sources and avoid plagiarism and collusion.", "plagiarism|academic integrity|referencing"],
+  [3, "Creating texts", "Choose suitable vocabulary, spelling and sentence structures.", "spelling|vocabulary|sentence structures?"],
+  [3, "Creating texts", "Use personal voice and different viewpoints to influence audiences.", "personal voice|point of view"],
+  [3, "Creating texts", "Choose structures and written, visual or audio features suited to context and purpose.", "multimodal composition|text structures?"],
+  [3, "Creating texts", "Plan, draft, revise, proofread and reference sources appropriately.", "writing process|proofreading|referencing"],
+  [3, "Communicating and interacting with others", "Speak coherently about ideas, opinions and experiences in different situations.", "oral presentation|public speaking"],
+  [3, "Communicating and interacting with others", "Share responsibility for planning and completing small-group projects, including with digital tools.", "teamwork|group project|digital collaboration"],
+  [3, "Communicating and interacting with others", "Listen actively and express your own views assertively.", "active listening|assertive communication"],
+  [3, "Communicating and interacting with others", "Apply critical thinking and solve problems cooperatively.", "critical thinking|problem solving|teamwork"],
+  [4, "Comprehension strategies", "Analyse issues and ideas in texts and explain the perspectives offered.", "issue analysis|perspectives"],
+  [4, "Comprehension strategies", "Evaluate the evidence supporting competing viewpoints.", "evaluating evidence|source evaluation"],
+  [4, "Comprehension strategies", "Explain how language appeals to an audience’s beliefs, attitudes and values.", "persuasive appeals|audience positioning"],
+  [4, "Comprehension strategies", "Discuss how texts present information and ideas.", "information texts?|text analysis"],
+  [4, "Language and textual analysis", "Examine local or global issues across texts.", "global issues|local issues|media analysis"],
+  [4, "Language and textual analysis", "Analyse how text types, structures and language features convey assumptions or attitudes.", "text structures?|language features|assumptions"],
+  [4, "Language and textual analysis", "Identify whose perspectives are foregrounded, marginalised or silenced.", "marginali[sz]ation|whose voices|bias"],
+  [4, "Using information", "Assess source material for relevance to the topic and context.", "source evaluation|research skills"],
+  [4, "Using information", "Synthesize ideas and gather appropriate evidence from multiple sources.", "synthesis|research skills"],
+  [4, "Using information", "Credit sources and avoid plagiarism and collusion.", "plagiarism|academic integrity|referencing"],
+  [4, "Creating texts", "Use appropriate vocabulary, spelling and sentence structures.", "spelling|vocabulary|sentence structures?"],
+  [4, "Creating texts", "Present a logical viewpoint on an issue, idea or event across modes.", "argument writing|reasoned argument"],
+  [4, "Creating texts", "Combine text structures and features to engage and persuade audiences.", "persuasive techniques|audience engagement"],
+  [4, "Creating texts", "Edit texts and apply appropriate referencing.", "editing|referencing"],
+  [4, "Creating texts", "Adapt structures and language features to convey ideas effectively.", "text structures?|language choices"],
+  [4, "Communicating and interacting with others", "Create spoken texts that convey ideas and perspectives.", "oral presentation|speech writing"],
+  [4, "Communicating and interacting with others", "Decide when independent work or collaboration suits a task.", "group work|independent work|collaboration"],
+  [4, "Communicating and interacting with others", "Use appropriate language in negotiation, problem solving and conflict resolution.", "negotiation|conflict resolution|problem solving"]
+].map(([unit, strand, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'English', subject: 'English', pathway: 'General',
+  group: 'English General · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -1988,7 +2067,7 @@ function drawCurriculum() {
   const seniorEnglish = english && curriculumYear >= 11;
   const officialPoints = applications || maths || english || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse English ATAR by unit. Other senior English courses are available as catalogue topics where worksheets are listed. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse English ATAR and General by unit. Other senior English courses are available as catalogue topics where worksheets are listed. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -2020,7 +2099,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? seniorEnglishPoints : englishPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints] : englishPoints) : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -2029,7 +2108,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || (english && strand === 'Language') || (seniorEnglish && strand.endsWith(curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
