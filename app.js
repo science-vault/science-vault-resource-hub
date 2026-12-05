@@ -1722,7 +1722,139 @@ const additionalSeniorSciencePoints = [
   ["Psychology", "ATAR", 3, "Learning", "Compare classical conditioning, operant conditioning and observational learning.", "classical conditioning|operant conditioning|observational learning"],
   ["Psychology", "ATAR", 4, "Motivation", "Compare models of motivation and explain influences on goal-directed behaviour.", "motivation|goal setting"],
   ["Psychology", "ATAR", 4, "Stress and sleep", "Explain relationships among stress, sleep and wellbeing.", "stress and sleep|sleep cycles?|stress response"],
-  ["Psychology", "ATAR", 4, "Wellbeing", "Evaluate psychological models and evidence-based strategies relating to wellbeing.", "wellbeing|well.being|positive psychology"]
+  ["Psychology", "ATAR", 4, "Wellbeing", "Evaluate psychological models and evidence-based strategies relating to wellbeing.", "wellbeing|well.being|positive psychology"],
+  ["Agricultural Science and Technology", "ATAR", 1, "Syllabus topics", "Intensive and extensive farming", "intensive[\\s-]+and[\\s-]+extensive[\\s-]+farming"],
+  ["Agricultural Science and Technology", "ATAR", 1, "Syllabus topics", "Resource conservation in food and fibre production", "resource[\\s-]+conservation[\\s-]+in[\\s-]+food[\\s-]+and[\\s-]+fibre[\\s-]+production"],
+  ["Agricultural Science and Technology", "ATAR", 1, "Syllabus topics", "Plant structure and growing media", "plant[\\s-]+structure[\\s-]+and[\\s-]+growing[\\s-]+media"],
+  ["Agricultural Science and Technology", "ATAR", 2, "Syllabus topics", "Animal digestion and reproduction", "animal[\\s-]+digestion[\\s-]+and[\\s-]+reproduction"],
+  ["Agricultural Science and Technology", "ATAR", 2, "Syllabus topics", "Crop and livestock pest management", "crop[\\s-]+and[\\s-]+livestock[\\s-]+pest[\\s-]+management"],
+  ["Agricultural Science and Technology", "ATAR", 2, "Syllabus topics", "Agricultural biosecurity", "agricultural[\\s-]+biosecurity"],
+  ["Agricultural Science and Technology", "ATAR", 3, "Syllabus topics", "Food and fibre security", "food[\\s-]+and[\\s-]+fibre[\\s-]+security"],
+  ["Agricultural Science and Technology", "ATAR", 3, "Syllabus topics", "Climate adaptation in agriculture", "climate[\\s-]+adaptation[\\s-]+in[\\s-]+agriculture"],
+  ["Agricultural Science and Technology", "ATAR", 3, "Syllabus topics", "Plant growth and development", "plant[\\s-]+growth[\\s-]+and[\\s-]+development"],
+  ["Agricultural Science and Technology", "ATAR", 4, "Syllabus topics", "Livestock nutrition", "livestock[\\s-]+nutrition"],
+  ["Agricultural Science and Technology", "ATAR", 4, "Syllabus topics", "Integrated pest management", "integrated[\\s-]+pest[\\s-]+management"],
+  ["Agricultural Science and Technology", "ATAR", 4, "Syllabus topics", "Emerging agricultural technologies", "emerging[\\s-]+agricultural[\\s-]+technologies"],
+  ["Animal Production Systems", "General", 1, "Syllabus topics", "Animal enterprises and livestock selection", "animal[\\s-]+enterprises[\\s-]+and[\\s-]+livestock[\\s-]+selection"],
+  ["Animal Production Systems", "General", 1, "Syllabus topics", "Animal growth and development", "animal[\\s-]+growth[\\s-]+and[\\s-]+development"],
+  ["Animal Production Systems", "General", 1, "Syllabus topics", "Livestock nutrition and welfare", "livestock[\\s-]+nutrition[\\s-]+and[\\s-]+welfare"],
+  ["Animal Production Systems", "General", 2, "Syllabus topics", "Animal physiology", "animal[\\s-]+physiology"],
+  ["Animal Production Systems", "General", 2, "Syllabus topics", "Feed requirements and stocking rates", "feed[\\s-]+requirements[\\s-]+and[\\s-]+stocking[\\s-]+rates"],
+  ["Animal Production Systems", "General", 2, "Syllabus topics", "Natural resource stewardship", "natural[\\s-]+resource[\\s-]+stewardship"],
+  ["Animal Production Systems", "General", 3, "Syllabus topics", "Livestock digestive systems", "livestock[\\s-]+digestive[\\s-]+systems"],
+  ["Animal Production Systems", "General", 3, "Syllabus topics", "Feed rations and animal condition", "feed[\\s-]+rations[\\s-]+and[\\s-]+animal[\\s-]+condition"],
+  ["Animal Production Systems", "General", 3, "Syllabus topics", "Animal production marketing", "animal[\\s-]+production[\\s-]+marketing"],
+  ["Animal Production Systems", "General", 4, "Syllabus topics", "Breeding cycles and programs", "breeding[\\s-]+cycles[\\s-]+and[\\s-]+programs"],
+  ["Animal Production Systems", "General", 4, "Syllabus topics", "Livestock genetics", "livestock[\\s-]+genetics"],
+  ["Animal Production Systems", "General", 4, "Syllabus topics", "Sustainable livestock production", "sustainable[\\s-]+livestock[\\s-]+production"],
+  ["Aviation", "ATAR", 1, "Syllabus topics", "Lift, drag and aircraft stability", "lift,[\\s-]+drag[\\s-]+and[\\s-]+aircraft[\\s-]+stability"],
+  ["Aviation", "ATAR", 1, "Syllabus topics", "Aircraft controls and flight instruments", "aircraft[\\s-]+controls[\\s-]+and[\\s-]+flight[\\s-]+instruments"],
+  ["Aviation", "ATAR", 1, "Syllabus topics", "Weather, maps and navigation", "weather,[\\s-]+maps[\\s-]+and[\\s-]+navigation"],
+  ["Aviation", "ATAR", 2, "Syllabus topics", "Aircraft piston engines", "aircraft[\\s-]+piston[\\s-]+engines"],
+  ["Aviation", "ATAR", 2, "Syllabus topics", "Fixed-pitch propellers and aircraft systems", "fixed[-\\s]+pitch[\\s-]+propellers[\\s-]+and[\\s-]+aircraft[\\s-]+systems"],
+  ["Aviation", "ATAR", 2, "Syllabus topics", "Aircraft performance and mass balance", "aircraft[\\s-]+performance[\\s-]+and[\\s-]+mass[\\s-]+balance"],
+  ["Aviation", "ATAR", 3, "Syllabus topics", "Rotary-wing aerodynamics", "rotary[-\\s]+wing[\\s-]+aerodynamics"],
+  ["Aviation", "ATAR", 3, "Syllabus topics", "Visual navigation and flight planning", "visual[\\s-]+navigation[\\s-]+and[\\s-]+flight[\\s-]+planning"],
+  ["Aviation", "ATAR", 3, "Syllabus topics", "Aviation meteorology and safety management", "aviation[\\s-]+meteorology[\\s-]+and[\\s-]+safety[\\s-]+management"],
+  ["Aviation", "ATAR", 4, "Syllabus topics", "Turbine engines and propeller design", "turbine[\\s-]+engines[\\s-]+and[\\s-]+propeller[\\s-]+design"],
+  ["Aviation", "ATAR", 4, "Syllabus topics", "Aircraft performance charts", "aircraft[\\s-]+performance[\\s-]+charts"],
+  ["Aviation", "ATAR", 4, "Syllabus topics", "Cockpit displays and navigation systems", "cockpit[\\s-]+displays[\\s-]+and[\\s-]+navigation[\\s-]+systems"],
+  ["Aviation", "General", 1, "Syllabus topics", "Aircraft types and roles", "aircraft[\\s-]+types[\\s-]+and[\\s-]+roles"],
+  ["Aviation", "General", 1, "Syllabus topics", "Flight forces and stability", "flight[\\s-]+forces[\\s-]+and[\\s-]+stability"],
+  ["Aviation", "General", 1, "Syllabus topics", "Flight instruments and compass principles", "flight[\\s-]+instruments[\\s-]+and[\\s-]+compass[\\s-]+principles"],
+  ["Aviation", "General", 2, "Syllabus topics", "Aircraft engines and systems", "aircraft[\\s-]+engines[\\s-]+and[\\s-]+systems"],
+  ["Aviation", "General", 2, "Syllabus topics", "Performance and balance charts", "performance[\\s-]+and[\\s-]+balance[\\s-]+charts"],
+  ["Aviation", "General", 2, "Syllabus topics", "Aviation radios and communication", "aviation[\\s-]+radios[\\s-]+and[\\s-]+communication"],
+  ["Aviation", "General", 3, "Syllabus topics", "Aerodynamics and maps", "aerodynamics[\\s-]+and[\\s-]+maps"],
+  ["Aviation", "General", 3, "Syllabus topics", "Visual navigation", "visual[\\s-]+navigation"],
+  ["Aviation", "General", 3, "Syllabus topics", "Weather and aviation safety", "weather[\\s-]+and[\\s-]+aviation[\\s-]+safety"],
+  ["Aviation", "General", 4, "Syllabus topics", "Rotary-wing and turbine principles", "rotary[-\\s]+wing[\\s-]+and[\\s-]+turbine[\\s-]+principles"],
+  ["Aviation", "General", 4, "Syllabus topics", "Propeller operation", "propeller[\\s-]+operation"],
+  ["Aviation", "General", 4, "Syllabus topics", "Aircraft performance and cockpit displays", "aircraft[\\s-]+performance[\\s-]+and[\\s-]+cockpit[\\s-]+displays"],
+  ["Engineering Studies", "ATAR", 1, "Syllabus topics", "Design briefs and research", "design[\\s-]+briefs[\\s-]+and[\\s-]+research"],
+  ["Engineering Studies", "ATAR", 1, "Syllabus topics", "Concept drawings and materials", "concept[\\s-]+drawings[\\s-]+and[\\s-]+materials"],
+  ["Engineering Studies", "ATAR", 1, "Syllabus topics", "Prototype selection and planning", "prototype[\\s-]+selection[\\s-]+and[\\s-]+planning"],
+  ["Engineering Studies", "ATAR", 2, "Syllabus topics", "Project production", "project[\\s-]+production"],
+  ["Engineering Studies", "ATAR", 2, "Syllabus topics", "Engineering theory and product behaviour", "engineering[\\s-]+theory[\\s-]+and[\\s-]+product[\\s-]+behaviour"],
+  ["Engineering Studies", "ATAR", 2, "Syllabus topics", "Testing and evaluation", "testing[\\s-]+and[\\s-]+evaluation"],
+  ["Engineering Studies", "ATAR", 3, "Syllabus topics", "Major project design brief", "major[\\s-]+project[\\s-]+design[\\s-]+brief"],
+  ["Engineering Studies", "ATAR", 3, "Syllabus topics", "Engineering materials and components", "engineering[\\s-]+materials[\\s-]+and[\\s-]+components"],
+  ["Engineering Studies", "ATAR", 3, "Syllabus topics", "Modelling and analysing concepts", "modelling[\\s-]+and[\\s-]+analysing[\\s-]+concepts"],
+  ["Engineering Studies", "ATAR", 4, "Syllabus topics", "Project manufacture and refinement", "project[\\s-]+manufacture[\\s-]+and[\\s-]+refinement"],
+  ["Engineering Studies", "ATAR", 4, "Syllabus topics", "Applying core and specialist theory", "applying[\\s-]+core[\\s-]+and[\\s-]+specialist[\\s-]+theory"],
+  ["Engineering Studies", "ATAR", 4, "Syllabus topics", "Performance testing and evaluation", "performance[\\s-]+testing[\\s-]+and[\\s-]+evaluation"],
+  ["Engineering Studies", "General", 1, "Syllabus topics", "Interpreting design briefs", "interpreting[\\s-]+design[\\s-]+briefs"],
+  ["Engineering Studies", "General", 1, "Syllabus topics", "Concept development and communication", "concept[\\s-]+development[\\s-]+and[\\s-]+communication"],
+  ["Engineering Studies", "General", 1, "Syllabus topics", "Core and specialist engineering theory", "core[\\s-]+and[\\s-]+specialist[\\s-]+engineering[\\s-]+theory"],
+  ["Engineering Studies", "General", 2, "Syllabus topics", "Automation", "automation"],
+  ["Engineering Studies", "General", 2, "Syllabus topics", "Technical innovation and impacts", "technical[\\s-]+innovation[\\s-]+and[\\s-]+impacts"],
+  ["Engineering Studies", "General", 2, "Syllabus topics", "Design and prototype development", "design[\\s-]+and[\\s-]+prototype[\\s-]+development"],
+  ["Engineering Studies", "General", 3, "Syllabus topics", "Energy sources and transformations", "energy[\\s-]+sources[\\s-]+and[\\s-]+transformations"],
+  ["Engineering Studies", "General", 3, "Syllabus topics", "Student-developed design briefs", "student[-\\s]+developed[\\s-]+design[\\s-]+briefs"],
+  ["Engineering Studies", "General", 3, "Syllabus topics", "Engineering project development", "engineering[\\s-]+project[\\s-]+development"],
+  ["Engineering Studies", "General", 4, "Syllabus topics", "Product function and specialist theory", "product[\\s-]+function[\\s-]+and[\\s-]+specialist[\\s-]+theory"],
+  ["Engineering Studies", "General", 4, "Syllabus topics", "Product obsolescence", "product[\\s-]+obsolescence"],
+  ["Engineering Studies", "General", 4, "Syllabus topics", "Project refinement and evaluation", "project[\\s-]+refinement[\\s-]+and[\\s-]+evaluation"],
+  ["Marine and Maritime Studies", "ATAR", 1, "Syllabus topics", "Seawater properties and WA ecosystems", "seawater[\\s-]+properties[\\s-]+and[\\s-]+wa[\\s-]+ecosystems"],
+  ["Marine and Maritime Studies", "ATAR", 1, "Syllabus topics", "Hull design", "hull[\\s-]+design"],
+  ["Marine and Maritime Studies", "ATAR", 1, "Syllabus topics", "Maritime exploration and archaeology", "maritime[\\s-]+exploration[\\s-]+and[\\s-]+archaeology"],
+  ["Marine and Maritime Studies", "ATAR", 2, "Syllabus topics", "Marine matter cycles and interdependence", "marine[\\s-]+matter[\\s-]+cycles[\\s-]+and[\\s-]+interdependence"],
+  ["Marine and Maritime Studies", "ATAR", 2, "Syllabus topics", "Ocean and atmospheric circulation", "ocean[\\s-]+and[\\s-]+atmospheric[\\s-]+circulation"],
+  ["Marine and Maritime Studies", "ATAR", 2, "Syllabus topics", "Fisheries and shipwreck heritage", "fisheries[\\s-]+and[\\s-]+shipwreck[\\s-]+heritage"],
+  ["Marine and Maritime Studies", "ATAR", 3, "Syllabus topics", "Plankton and coral communities", "plankton[\\s-]+and[\\s-]+coral[\\s-]+communities"],
+  ["Marine and Maritime Studies", "ATAR", 3, "Syllabus topics", "Water quality and fisheries impacts", "water[\\s-]+quality[\\s-]+and[\\s-]+fisheries[\\s-]+impacts"],
+  ["Marine and Maritime Studies", "ATAR", 3, "Syllabus topics", "Shipwreck location and artefact conservation", "shipwreck[\\s-]+location[\\s-]+and[\\s-]+artefact[\\s-]+conservation"],
+  ["Marine and Maritime Studies", "ATAR", 4, "Syllabus topics", "Climate effects and coastal erosion", "climate[\\s-]+effects[\\s-]+and[\\s-]+coastal[\\s-]+erosion"],
+  ["Marine and Maritime Studies", "ATAR", 4, "Syllabus topics", "Coastal engineering and marine management", "coastal[\\s-]+engineering[\\s-]+and[\\s-]+marine[\\s-]+management"],
+  ["Marine and Maritime Studies", "ATAR", 4, "Syllabus topics", "Batavia maritime history", "batavia[\\s-]+maritime[\\s-]+history"],
+  ["Marine and Maritime Studies", "General", 1, "Syllabus topics", "Water testing", "water[\\s-]+testing"],
+  ["Marine and Maritime Studies", "General", 1, "Syllabus topics", "Tides, waves and WA currents", "tides,[\\s-]+waves[\\s-]+and[\\s-]+wa[\\s-]+currents"],
+  ["Marine and Maritime Studies", "General", 1, "Syllabus topics", "WA fisheries management", "wa[\\s-]+fisheries[\\s-]+management"],
+  ["Marine and Maritime Studies", "General", 2, "Syllabus topics", "Ocean zones and adaptations", "ocean[\\s-]+zones[\\s-]+and[\\s-]+adaptations"],
+  ["Marine and Maritime Studies", "General", 2, "Syllabus topics", "Classification and marine food webs", "classification[\\s-]+and[\\s-]+marine[\\s-]+food[\\s-]+webs"],
+  ["Marine and Maritime Studies", "General", 2, "Syllabus topics", "Marine parks and sanctuary zones", "marine[\\s-]+parks[\\s-]+and[\\s-]+sanctuary[\\s-]+zones"],
+  ["Marine and Maritime Studies", "General", 3, "Syllabus topics", "Estuaries and mangroves", "estuaries[\\s-]+and[\\s-]+mangroves"],
+  ["Marine and Maritime Studies", "General", 3, "Syllabus topics", "Coral reefs and seagrass meadows", "coral[\\s-]+reefs[\\s-]+and[\\s-]+seagrass[\\s-]+meadows"],
+  ["Marine and Maritime Studies", "General", 3, "Syllabus topics", "Aquaculture and fisheries", "aquaculture[\\s-]+and[\\s-]+fisheries"],
+  ["Marine and Maritime Studies", "General", 4, "Syllabus topics", "Ocean circulation and climate change", "ocean[\\s-]+circulation[\\s-]+and[\\s-]+climate[\\s-]+change"],
+  ["Marine and Maritime Studies", "General", 4, "Syllabus topics", "Coastal erosion and coastal engineering", "coastal[\\s-]+erosion[\\s-]+and[\\s-]+coastal[\\s-]+engineering"],
+  ["Marine and Maritime Studies", "General", 4, "Syllabus topics", "Marine tourism and ecotourism", "marine[\\s-]+tourism[\\s-]+and[\\s-]+ecotourism"],
+  ["Plant Production Systems", "General", 1, "Syllabus topics", "Plant structures and processes", "plant[\\s-]+structures[\\s-]+and[\\s-]+processes"],
+  ["Plant Production Systems", "General", 1, "Syllabus topics", "WA crops and plant enterprises", "wa[\\s-]+crops[\\s-]+and[\\s-]+plant[\\s-]+enterprises"],
+  ["Plant Production Systems", "General", 1, "Syllabus topics", "Safe use of equipment", "safe[\\s-]+use[\\s-]+of[\\s-]+equipment"],
+  ["Plant Production Systems", "General", 2, "Syllabus topics", "Optimum growing conditions", "optimum[\\s-]+growing[\\s-]+conditions"],
+  ["Plant Production Systems", "General", 2, "Syllabus topics", "Market specifications and profit", "market[\\s-]+specifications[\\s-]+and[\\s-]+profit"],
+  ["Plant Production Systems", "General", 2, "Syllabus topics", "Production calendars and resources", "production[\\s-]+calendars[\\s-]+and[\\s-]+resources"],
+  ["Plant Production Systems", "General", 3, "Syllabus topics", "Plant growth and marketable products", "plant[\\s-]+growth[\\s-]+and[\\s-]+marketable[\\s-]+products"],
+  ["Plant Production Systems", "General", 3, "Syllabus topics", "Soils and plant nutrition", "soils[\\s-]+and[\\s-]+plant[\\s-]+nutrition"],
+  ["Plant Production Systems", "General", 3, "Syllabus topics", "Sustainable pest management", "sustainable[\\s-]+pest[\\s-]+management"],
+  ["Plant Production Systems", "General", 4, "Syllabus topics", "Fertiliser and soil management", "fertiliser[\\s-]+and[\\s-]+soil[\\s-]+management"],
+  ["Plant Production Systems", "General", 4, "Syllabus topics", "Plant breeding and genetics", "plant[\\s-]+breeding[\\s-]+and[\\s-]+genetics"],
+  ["Plant Production Systems", "General", 4, "Syllabus topics", "Sustainable production risks", "sustainable[\\s-]+production[\\s-]+risks"],
+  ["Psychology", "General", 1, "Syllabus topics", "Personality theories", "personality[\\s-]+theories"],
+  ["Psychology", "General", 1, "Syllabus topics", "Intelligence and cultural influences", "intelligence[\\s-]+and[\\s-]+cultural[\\s-]+influences"],
+  ["Psychology", "General", 1, "Syllabus topics", "Environmental influences on behaviour", "environmental[\\s-]+influences[\\s-]+on[\\s-]+behaviour"],
+  ["Psychology", "General", 2, "Syllabus topics", "Brain structures and behaviour", "brain[\\s-]+structures[\\s-]+and[\\s-]+behaviour"],
+  ["Psychology", "General", 2, "Syllabus topics", "Heredity and environmental influences", "heredity[\\s-]+and[\\s-]+environmental[\\s-]+influences"],
+  ["Psychology", "General", 2, "Syllabus topics", "Lifespan development and Erikson", "lifespan[\\s-]+development[\\s-]+and[\\s-]+erikson"],
+  ["Psychology", "General", 3, "Syllabus topics", "Learning theories and behaviour", "learning[\\s-]+theories[\\s-]+and[\\s-]+behaviour"],
+  ["Psychology", "General", 3, "Syllabus topics", "Personality, motivation and performance", "personality,[\\s-]+motivation[\\s-]+and[\\s-]+performance"],
+  ["Psychology", "General", 3, "Syllabus topics", "Consciousness, sensation and perception", "consciousness,[\\s-]+sensation[\\s-]+and[\\s-]+perception"],
+  ["Psychology", "General", 4, "Syllabus topics", "Cerebral lobes and brain imaging", "cerebral[\\s-]+lobes[\\s-]+and[\\s-]+brain[\\s-]+imaging"],
+  ["Psychology", "General", 4, "Syllabus topics", "Piaget and Kohlberg", "piaget[\\s-]+and[\\s-]+kohlberg"],
+  ["Psychology", "General", 4, "Syllabus topics", "Conformity, prejudice and the bystander effect", "conformity,[\\s-]+prejudice[\\s-]+and[\\s-]+the[\\s-]+bystander[\\s-]+effect"],
+  ["Science in Practice", "General", 1, "Syllabus topics", "Scientific questions and variables", "scientific[\\s-]+questions[\\s-]+and[\\s-]+variables"],
+  ["Science in Practice", "General", 1, "Syllabus topics", "Safe practical work", "safe[\\s-]+practical[\\s-]+work"],
+  ["Science in Practice", "General", 1, "Syllabus topics", "Recording observations and measurements", "recording[\\s-]+observations[\\s-]+and[\\s-]+measurements"],
+  ["Science in Practice", "General", 2, "Syllabus topics", "Fair testing and evidence", "fair[\\s-]+testing[\\s-]+and[\\s-]+evidence"],
+  ["Science in Practice", "General", 2, "Syllabus topics", "Workplace health and safety", "workplace[\\s-]+health[\\s-]+and[\\s-]+safety"],
+  ["Science in Practice", "General", 2, "Syllabus topics", "Interpreting results", "interpreting[\\s-]+results"],
+  ["Science in Practice", "General", 3, "Syllabus topics", "Planning and evaluating an investigation", "planning[\\s-]+and[\\s-]+evaluating[\\s-]+an[\\s-]+investigation"],
+  ["Science in Practice", "General", 3, "Syllabus topics", "Workplace risk assessment", "workplace[\\s-]+risk[\\s-]+assessment"],
+  ["Science in Practice", "General", 3, "Syllabus topics", "Scientific literacy and communication", "scientific[\\s-]+literacy[\\s-]+and[\\s-]+communication"],
+  ["Science in Practice", "General", 4, "Syllabus topics", "Applying science in a selected context", "applying[\\s-]+science[\\s-]+in[\\s-]+a[\\s-]+selected[\\s-]+context"],
+  ["Science in Practice", "General", 4, "Syllabus topics", "Analysing data and drawing conclusions", "analysing[\\s-]+data[\\s-]+and[\\s-]+drawing[\\s-]+conclusions"],
+  ["Science in Practice", "General", 4, "Syllabus topics", "Evaluating evidence and communicating findings", "evaluating[\\s-]+evidence[\\s-]+and[\\s-]+communicating[\\s-]+findings"]
 ].map(([subject, pathway, unit, strand, statement, terms]) => ({
   year: unit < 3 ? 11 : 12, area: 'Science', subject, pathway,
   group: subject + ' ' + pathway + ' · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
@@ -3057,25 +3189,14 @@ function drawCurriculum() {
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : seniorEnglish ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/english/english2'
     : seniorHass ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/humanities-and-social-sciences'
-    : seniorScience ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/physics'
+    : seniorScience ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : hass ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/humanities-and-social-sciences/p-10-hass-curriculum'
     : english ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/english/p-10-english-curriculum'
     : maths ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/mathematics/p-10-mat-curriculum'
     : 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas';
   guide.append(source);
-  if (seniorScience) {
-    source.textContent = 'SCSA Physics syllabus';
-    const chemistrySource = element('a', 'SCSA Chemistry syllabus');
-    chemistrySource.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/chemistry';
-    guide.append(' · ', chemistrySource);
-    for (const subject of ['Biology', 'Human Biology', 'Earth and Environmental Science', 'Psychology']) {
-      const link = element('a', 'SCSA ' + subject + ' syllabus');
-      link.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/' +
-        subject.toLowerCase().replaceAll(' ', '-');
-      guide.append(' · ', link);
-    }
-  }
+
   if (applications) {
     source.textContent = 'SCSA Mathematics Applications syllabus';
     const methodsSource = element('a', 'SCSA Mathematics Methods syllabus');
