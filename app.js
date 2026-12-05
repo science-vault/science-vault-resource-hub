@@ -1,6 +1,6 @@
 import { assessmentDirectory } from './assessment-directory.mjs?v=1';
 import { directoryView } from './powerpoint-directory.mjs?v=resource-tree-4';
-import { applyWorksheetPlacements, getSourceUrl, normalizeCatalogue, worksheetPlacementsUrl } from './live-catalogue.mjs?v=curriculum-map-1';
+import { applyWorksheetPlacements, getSourceUrl, normalizeCatalogue, worksheetFileURL, worksheetPlacementsUrl } from './live-catalogue.mjs?v=worksheet-files-1';
 import { organiseWorksheets, worksheetQuery, worksheetScore } from './worksheet-catalogue.mjs?v=1';
 import { curriculumPoints, matchesCurriculumPoint } from './curriculum-map.mjs?v=1';
 'use strict';
@@ -192,7 +192,22 @@ function card(row) {
   return article;
 }
 
-function preview(file, provided, title, isVideo) {
+let worksheetPreview;
+const worksheetRepository = 'https://raw.githubusercontent.com/science-vault/worksheet-vault/main/';
+function worksheetSource(file) {
+  return file.startsWith(worksheetRepository)
+    ? 'https://github.com/science-vault/worksheet-vault/blob/main/' + file.slice(worksheetRepository.length)
+    : file;
+}
+async function loadWorksheetFile(url, signal) {
+  const response = await fetch(url, { signal });
+  if (!response.ok) throw Error('HTTP ' + response.status);
+  return response.blob();
+}
+
+async function preview(file, provided, title, isVideo) {
+  worksheetPreview?.abort();
+  worksheetPreview = undefined;
   const mediaUrl = new URL(file);
   const box = $('preview');
   box.replaceChildren();
@@ -223,6 +238,22 @@ function preview(file, provided, title, isVideo) {
     box.append(element('p', 'Use Open original to view this resource.'));
     return;
   }
+  if (frameUrl.startsWith(worksheetRepository) && /\.pdf$/i.test(new URL(frameUrl).pathname)) {
+    const controller = new AbortController();
+    worksheetPreview = controller;
+    box.append(element('p', 'Loading PDF preview…'));
+    try {
+      const blob = await loadWorksheetFile(frameUrl, AbortSignal.any([controller.signal, AbortSignal.timeout(45000)]));
+      if (!(await blob.slice(0, 1024).text()).includes('%PDF-')) throw Error('Invalid PDF');
+      if (controller.signal.aborted) return;
+      frameUrl = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+      controller.signal.addEventListener('abort', () => URL.revokeObjectURL(frameUrl), { once: true });
+      box.replaceChildren();
+    } catch {
+      if (!controller.signal.aborted) box.replaceChildren(element('p', 'Preview unavailable.'), link('Open file on GitHub', worksheetSource(file)));
+      return;
+    }
+  }
   const frame = element('iframe');
   frame.title = title;
   frame.allowFullscreen = true;
@@ -236,12 +267,38 @@ function open(row) {
   $('detail-meta').textContent = [...metadata(row), row.role, row.publisher].filter(Boolean).join(' · ');
   const action = element('button', 'Preview resource');
   action.onclick = () => preview(row.file, row.preview, row.title, row.kind === 'videos');
-  $('actions').replaceChildren(link('Open original', row.file));
+  $('actions').replaceChildren(link('Open original', worksheetSource(row.file)));
+  if (row.kind === 'worksheets') {
+    const download = element('button', 'Download worksheet');
+    const status = element('span');
+    status.setAttribute('role', 'status');
+    download.onclick = async () => {
+      download.disabled = true;
+      status.textContent = 'Downloading…';
+      try {
+        const blob = await loadWorksheetFile(row.file, AbortSignal.timeout(45000));
+        const href = URL.createObjectURL(blob);
+        const anchor = element('a');
+        anchor.href = href;
+        anchor.download = row.downloadName || row.originalFilename || 'worksheet';
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(href), 60000);
+        status.textContent = '';
+      } catch {
+        status.textContent = 'Download unavailable. Try Open original.';
+      } finally {
+        download.disabled = false;
+      }
+    };
+    $('actions').append(download, status);
+  }
   if (row.answer) {
     const name = ['assessments', 'exams'].includes(row.kind) ? 'marking key' : 'answer key';
     const key = element('button', 'Preview ' + name);
     key.onclick = () => preview(row.answer, row.answerPreview, name, false);
-    $('actions').append(action, key, link('Open ' + name, row.answer));
+    $('actions').append(action, key, link('Open ' + name, worksheetSource(row.answer)));
   }
   const files = $('related-files');
   files.replaceChildren();
@@ -405,6 +462,10 @@ async function loadCatalogue() {
       if (!Array.isArray(resources)) throw Error('Invalid backup catalogue');
       if (selected === 'worksheets') resources = organiseWorksheets(resources).map(row => ({
         ...row, years: row.years.length ? row.years : ['unspecified'],
+        file: worksheetFileURL(row.file),
+        preview: worksheetFileURL(row.preview),
+        answer: worksheetFileURL(row.answer),
+        answerPreview: worksheetFileURL(row.answerPreview),
       }));
       loadNotice = 'Showing a saved copy because the live collection is unavailable';
     }
@@ -4035,7 +4096,10 @@ if (selected === 'powerpoints') {
     render();
   });
 }
-$('detail').addEventListener('close', () => $('preview').replaceChildren());
+$('detail').addEventListener('close', () => {
+  worksheetPreview?.abort();
+  $('preview').replaceChildren();
+});
 for (const id of ['query', ...filters, 'sort', ...($('pageSize') ? ['pageSize'] : [])]) $(id).addEventListener(id === 'query' ? 'input' : 'change', () => {
   page = 1;
   render();

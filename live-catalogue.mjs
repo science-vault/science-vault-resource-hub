@@ -102,6 +102,15 @@ function individualYears(values) {
   }))];
 }
 
+export function worksheetFileURL(value) {
+  const pages = 'https://science-vault.github.io/worksheet-vault/';
+  if (typeof value !== 'string' || !value.startsWith(pages)) return value;
+  const path = new URL(value).pathname.slice('/worksheet-vault/'.length);
+  return /^(?:uploads\/|catalogue\/previews\/[^/]+\.pdf$)/i.test(path)
+    ? 'https://raw.githubusercontent.com/science-vault/worksheet-vault/main/' + path
+    : value;
+}
+
 export function normalizeCatalogue(kind, data) {
   const [repo, , key] = sources[kind];
   const base = 'https://science-vault.github.io/' + repo + '/';
@@ -109,7 +118,7 @@ export function normalizeCatalogue(kind, data) {
     if (typeof value !== 'string' || !value) return undefined;
     try {
       const link = new URL(value, base);
-      if (link.protocol === 'https:' && !link.username && !link.password) return link.href;
+      if (link.protocol === 'https:' && !link.username && !link.password) return kind === 'worksheets' ? worksheetFileURL(link.href) : link.href;
     } catch {}
   };
   const rows = key ? data[key] : data;
