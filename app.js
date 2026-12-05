@@ -380,6 +380,8 @@ async function fetchCatalogue(url) {
   return response.json();
 }
 
+let catalogueAvailable = false;
+
 async function loadCatalogue() {
   try {
     let resources;
@@ -412,6 +414,7 @@ async function loadCatalogue() {
         row.format, row.role, ...(row.keywords || []), row.searchText].filter(Boolean).join(' ').toLowerCase();
       rows.push(row);
     }
+    catalogueAvailable = true;
   } catch (error) {
     loadNotice = 'Catalogue unavailable. Refresh to try again';
     if (selected === 'powerpoints' && !location.hostname.endsWith('.chatgpt.site')) {
@@ -2263,6 +2266,117 @@ const computerSciencePoints = [
   statement, terms: new RegExp(terms, 'i')
 }));
 
+const seniorArtsPoints = [
+  ["Dance", "ATAR", 1, "Popular dance", "Popular dance styles", "popular[\\s-]+dance[\\s-]+styles"],
+  ["Dance", "ATAR", 1, "Popular dance", "Media and dance culture", "media|dance[\\s-]+culture"],
+  ["Dance", "ATAR", 2, "Youth dance", "Original choreography", "original[\\s-]+choreography"],
+  ["Dance", "ATAR", 2, "Youth dance", "Technical and expressive performance", "technical|expressive[\\s-]+performance"],
+  ["Dance", "ATAR", 3, "Australian dance", "Australian dance traditions", "australian[\\s-]+dance[\\s-]+traditions"],
+  ["Dance", "ATAR", 3, "Australian dance", "Contemporary Australian dance", "contemporary[\\s-]+australian[\\s-]+dance"],
+  ["Dance", "ATAR", 4, "Innovation in dance", "Choreographic innovation", "choreographic[\\s-]+innovation"],
+  ["Dance", "ATAR", 4, "Innovation in dance", "Creative processes of dance companies", "creative[\\s-]+processes[\\s-]+of[\\s-]+dance[\\s-]+companies"],
+  ["Dance", "General", 1, "Components of dance", "Elements of dance", "elements[\\s-]+of[\\s-]+dance"],
+  ["Dance", "General", 1, "Components of dance", "Movement sequences", "movement[\\s-]+sequences"],
+  ["Dance", "General", 2, "Dance as entertainment", "Dance for audiences", "dance[\\s-]+for[\\s-]+audiences"],
+  ["Dance", "General", 2, "Dance as entertainment", "Performance skills", "performance[\\s-]+skills"],
+  ["Dance", "General", 3, "Popular culture", "Popular dance styles", "popular[\\s-]+dance[\\s-]+styles"],
+  ["Dance", "General", 3, "Popular culture", "Choreography in popular culture", "choreography[\\s-]+in[\\s-]+popular[\\s-]+culture"],
+  ["Dance", "General", 4, "Australian dance", "Australian dance contexts", "australian[\\s-]+dance[\\s-]+contexts"],
+  ["Dance", "General", 4, "Australian dance", "Creating and performing Australian dance", "creating|performing[\\s-]+australian[\\s-]+dance"],
+  ["Design", "ATAR", 1, "Representational design", "Sketching and prototyping", "sketching|prototyping"],
+  ["Design", "ATAR", 1, "Representational design", "Design thinking", "design[\\s-]+thinking"],
+  ["Design", "ATAR", 2, "User-centred design", "Double Diamond model", "double[\\s-]+diamond[\\s-]+model"],
+  ["Design", "ATAR", 2, "User-centred design", "Prototype testing with users", "prototype[\\s-]+testing[\\s-]+with[\\s-]+users"],
+  ["Design", "ATAR", 3, "Responsible design", "Ethical and sustainable design", "ethical|sustainable[\\s-]+design"],
+  ["Design", "ATAR", 3, "Responsible design", "Designing for social benefit", "designing[\\s-]+for[\\s-]+social[\\s-]+benefit"],
+  ["Design", "ATAR", 4, "Influential design", "Visual persuasion", "visual[\\s-]+persuasion"],
+  ["Design", "ATAR", 4, "Influential design", "Audience and design impact", "audience|design[\\s-]+impact"],
+  ["Design", "General", 1, "Design fundamentals", "Design process", "design[\\s-]+process"],
+  ["Design", "General", 1, "Design fundamentals", "Visual communication", "visual[\\s-]+communication"],
+  ["Design", "General", 2, "Personal design", "Visual identity", "visual[\\s-]+identity"],
+  ["Design", "General", 2, "Personal design", "Personal values and design", "personal[\\s-]+values|design"],
+  ["Design", "General", 3, "Product design", "Branding and target markets", "branding|target[\\s-]+markets"],
+  ["Design", "General", 3, "Product design", "Intellectual property in design", "intellectual[\\s-]+property[\\s-]+in[\\s-]+design"],
+  ["Design", "General", 4, "Cultural design", "Cultural values and visual communication", "cultural[\\s-]+values|visual[\\s-]+communication"],
+  ["Design", "General", 4, "Cultural design", "Designing for diverse audiences", "designing[\\s-]+for[\\s-]+diverse[\\s-]+audiences"],
+  ["Drama", "ATAR", 1, "Realism and representational drama", "Realist acting", "realist[\\s-]+acting"],
+  ["Drama", "ATAR", 1, "Realism and representational drama", "Workshopping and performing realist text", "workshopping|performing[\\s-]+realist[\\s-]+text"],
+  ["Drama", "ATAR", 2, "Non-realism and presentational drama", "Presentational performance", "presentational[\\s-]+performance"],
+  ["Drama", "ATAR", 2, "Non-realism and presentational drama", "Non-realist interpretation", "non\\-realist[\\s-]+interpretation"],
+  ["Drama", "ATAR", 3, "Realising drama", "Theatre practitioner approaches", "theatre[\\s-]+practitioner[\\s-]+approaches"],
+  ["Drama", "ATAR", 3, "Realising drama", "Realising text in performance", "realising[\\s-]+text[\\s-]+in[\\s-]+performance"],
+  ["Drama", "ATAR", 4, "Interpreting drama", "Contemporary performance approaches", "contemporary[\\s-]+performance[\\s-]+approaches"],
+  ["Drama", "ATAR", 4, "Interpreting drama", "Text and context in production", "context[\\s-]+in[\\s-]+production"],
+  ["Drama", "General", 1, "Realism", "Characterisation", "characterisation"],
+  ["Drama", "General", 1, "Realism", "Collaborative performance of realist drama", "collaborative[\\s-]+performance[\\s-]+of[\\s-]+realist[\\s-]+drama"],
+  ["Drama", "General", 2, "Non-realism", "Presentational techniques", "presentational[\\s-]+techniques"],
+  ["Drama", "General", 2, "Non-realism", "Collaborative performance of non-realist drama", "collaborative[\\s-]+performance[\\s-]+of[\\s-]+non\\-realist[\\s-]+drama"],
+  ["Drama", "General", 3, "Representational drama", "Stanislavski and characterisation", "stanislavski|characterisation"],
+  ["Drama", "General", 3, "Representational drama", "Group text interpretation", "group[\\s-]+text[\\s-]+interpretation"],
+  ["Drama", "General", 4, "Presentational drama", "Brecht and non-realism", "brecht|non\\-realism"],
+  ["Drama", "General", 4, "Presentational drama", "Role and character in performance", "character[\\s-]+in[\\s-]+performance"],
+  ["Media Production and Analysis", "ATAR", 1, "Popular culture", "Media codes and conventions", "media[\\s-]+codes|conventions"],
+  ["Media Production and Analysis", "ATAR", 1, "Popular culture", "Audience interpretation", "audience[\\s-]+interpretation"],
+  ["Media Production and Analysis", "ATAR", 2, "Influence", "Media techniques that shape audiences", "media[\\s-]+techniques[\\s-]+that[\\s-]+shape[\\s-]+audiences"],
+  ["Media Production and Analysis", "ATAR", 2, "Influence", "Production for an intended audience", "production[\\s-]+for[\\s-]+an[\\s-]+intended[\\s-]+audience"],
+  ["Media Production and Analysis", "ATAR", 3, "Media art", "Analysing media artworks", "analysing[\\s-]+media[\\s-]+artworks"],
+  ["Media Production and Analysis", "ATAR", 3, "Media art", "Creative media production", "creative[\\s-]+media[\\s-]+production"],
+  ["Media Production and Analysis", "ATAR", 4, "Power and persuasion", "Persuasion and representation", "persuasion|representation"],
+  ["Media Production and Analysis", "ATAR", 4, "Power and persuasion", "Audience values and attitudes", "audience[\\s-]+values|attitudes"],
+  ["Media Production and Analysis", "General", 1, "Popular media", "Media genres and narratives", "media[\\s-]+genres|narratives"],
+  ["Media Production and Analysis", "General", 1, "Popular media", "Representations in popular media", "representations[\\s-]+in[\\s-]+popular[\\s-]+media"],
+  ["Media Production and Analysis", "General", 2, "Media influence", "Point of view in media", "point[\\s-]+of[\\s-]+view[\\s-]+in[\\s-]+media"],
+  ["Media Production and Analysis", "General", 2, "Media influence", "Constructing audience meaning", "constructing[\\s-]+audience[\\s-]+meaning"],
+  ["Media Production and Analysis", "General", 3, "Creative media", "Media representations and values", "media[\\s-]+representations|values"],
+  ["Media Production and Analysis", "General", 3, "Creative media", "Production and experimentation", "production|experimentation"],
+  ["Media Production and Analysis", "General", 4, "Persuasive media", "Persuasive techniques", "persuasive[\\s-]+techniques"],
+  ["Media Production and Analysis", "General", 4, "Persuasive media", "Audience response and media conventions", "audience[\\s-]+response|media[\\s-]+conventions"],
+  ["Music", "ATAR", 1, "Music literacy and performance", "Musical elements", "musical[\\s-]+elements"],
+  ["Music", "ATAR", 1, "Music literacy and performance", "Aural analysis", "aural[\\s-]+analysis"],
+  ["Music", "ATAR", 2, "Developing music practice", "Performance and composition", "performance|composition"],
+  ["Music", "ATAR", 2, "Developing music practice", "Music literacy in context", "music[\\s-]+literacy[\\s-]+in[\\s-]+context"],
+  ["Music", "ATAR", 3, "Interpreting music", "Analysing musical works", "analysing[\\s-]+musical[\\s-]+works"],
+  ["Music", "ATAR", 3, "Interpreting music", "Refining composition and performance", "refining[\\s-]+composition|performance"],
+  ["Music", "ATAR", 4, "Evaluating music", "Comparing musical contexts", "comparing[\\s-]+musical[\\s-]+contexts"],
+  ["Music", "ATAR", 4, "Evaluating music", "Sustained music performance or composition", "sustained[\\s-]+music[\\s-]+performance|composition"],
+  ["Music", "General", 1, "Music foundations", "Aural skills and notation", "aural[\\s-]+skills|notation"],
+  ["Music", "General", 1, "Music foundations", "Listening and performing", "listening|performing"],
+  ["Music", "General", 2, "Developing music skills", "Musical elements and composition", "musical[\\s-]+elements|composition"],
+  ["Music", "General", 2, "Developing music skills", "Performance techniques", "performance[\\s-]+techniques"],
+  ["Music", "General", 3, "Music analysis and performance", "Listening and analysis", "listening|analysis"],
+  ["Music", "General", 3, "Music analysis and performance", "Composing and performing", "composing|performing"],
+  ["Music", "General", 4, "Applied music practice", "Interpreting music", "interpreting[\\s-]+music"],
+  ["Music", "General", 4, "Applied music practice", "Music composition and performance", "music[\\s-]+composition|performance"],
+  ["Visual Arts", "ATAR", 1, "Differences", "Art forms and media", "art[\\s-]+forms|media"],
+  ["Visual Arts", "ATAR", 1, "Differences", "Representing difference in artworks", "representing[\\s-]+difference[\\s-]+in[\\s-]+artworks"],
+  ["Visual Arts", "ATAR", 2, "Identities", "Identity in art", "identity[\\s-]+in[\\s-]+art"],
+  ["Visual Arts", "ATAR", 2, "Identities", "Visual forms and personal expression", "visual[\\s-]+forms|personal[\\s-]+expression"],
+  ["Visual Arts", "ATAR", 3, "Commentaries", "Visual commentary", "visual[\\s-]+commentary"],
+  ["Visual Arts", "ATAR", 3, "Commentaries", "Art analysis and social context", "art[\\s-]+analysis|social[\\s-]+context"],
+  ["Visual Arts", "ATAR", 4, "Points of view", "Visual perspectives", "visual[\\s-]+perspectives"],
+  ["Visual Arts", "ATAR", 4, "Points of view", "Artmaking and interpretation", "artmaking|interpretation"],
+  ["Visual Arts", "General", 1, "Experiences", "Sources of artistic ideas", "sources[\\s-]+of[\\s-]+artistic[\\s-]+ideas"],
+  ["Visual Arts", "General", 1, "Experiences", "Representing personal experiences", "representing[\\s-]+personal[\\s-]+experiences"],
+  ["Visual Arts", "General", 2, "Explorations", "Experimenting with media", "experimenting[\\s-]+with[\\s-]+media"],
+  ["Visual Arts", "General", 2, "Explorations", "Observational and expressive drawing", "observational|expressive[\\s-]+drawing"],
+  ["Visual Arts", "General", 3, "Inspirations", "Inspiration and visual research", "inspiration|visual[\\s-]+research"],
+  ["Visual Arts", "General", 3, "Inspirations", "Artwork development", "artwork[\\s-]+development"],
+  ["Visual Arts", "General", 4, "Investigations", "Investigating materials and techniques", "investigating[\\s-]+materials|techniques"],
+  ["Visual Arts", "General", 4, "Investigations", "Presenting and evaluating artworks", "presenting|evaluating[\\s-]+artworks"],
+  ["Visual Arts", "Preliminary", 1, "Discovery", "Exploring art materials", "exploring[\\s-]+art[\\s-]+materials"],
+  ["Visual Arts", "Preliminary", 1, "Discovery", "Recognising visual elements", "recognising[\\s-]+visual[\\s-]+elements"],
+  ["Visual Arts", "Preliminary", 2, "Expression", "Using art to express ideas", "using[\\s-]+art[\\s-]+to[\\s-]+express[\\s-]+ideas"],
+  ["Visual Arts", "Preliminary", 2, "Expression", "Making and responding to artworks", "making|responding[\\s-]+to[\\s-]+artworks"],
+  ["Visual Arts", "Preliminary", 3, "Observation", "Observational drawing", "observational[\\s-]+drawing"],
+  ["Visual Arts", "Preliminary", 3, "Observation", "Recording and interpreting experiences", "recording|interpreting[\\s-]+experiences"],
+  ["Visual Arts", "Preliminary", 4, "Manipulation", "Manipulating art media", "manipulating[\\s-]+art[\\s-]+media"],
+  ["Visual Arts", "Preliminary", 4, "Manipulation", "Developing and presenting an artwork", "developing|presenting[\\s-]+an[\\s-]+artwork"]
+].map(([subject, pathway, unit, title, statement, terms]) => ({
+  area: 'The Arts', subject, pathway, year: unit < 3 ? 11 : 12,
+  group: subject + ' ' + pathway, strand: 'Unit ' + unit + ' · ' + title,
+  statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -3586,10 +3700,11 @@ function drawCurriculum() {
   const healthAndPhysicalEducation = curriculumArea === 'Health and Physical Education';
   const seniorHealth = healthAndPhysicalEducation && curriculumYear >= 11;
   const additionalLearningArea = curriculumYear <= 10 && ['Technologies', 'The Arts', 'Languages'].includes(curriculumArea);
+  const seniorArts = curriculumYear >= 11 && curriculumArea === 'The Arts';
   const seniorTechnologies = curriculumYear >= 11 && curriculumArea === 'Technologies';
-  const officialPoints = applications || maths || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || seniorTechnologies || (curriculumYear <= 10 && curriculumArea === 'Science');
+  const officialPoints = applications || maths || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || seniorTechnologies || seniorArts || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse mapped senior Science courses by unit, or open the Science catalogue topics below. ' : seniorTechnologies ? 'Browse mapped senior Technologies topics by course and unit. ' : additionalLearningArea ? 'Browse grouped WA curriculum topics by subject, or open the worksheet catalogue topics below. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse mapped senior Science courses by unit, or open the Science catalogue topics below. ' : seniorArts ? 'Browse senior Arts topics by course and unit. ' : seniorTechnologies ? 'Browse mapped senior Technologies topics by course and unit. ' : additionalLearningArea ? 'Browse grouped WA curriculum topics by subject, or open the worksheet catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -3600,6 +3715,7 @@ function drawCurriculum() {
     : seniorHass ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/humanities-and-social-sciences'
     : seniorHealth ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/health-and-physical-education'
     : healthAndPhysicalEducation ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/health-and-physical-education'
+    : seniorArts ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/arts'
     : seniorTechnologies ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/technologies'
     : seniorScience ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
@@ -3628,21 +3744,34 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : healthAndPhysicalEducation ? (seniorHealth ? seniorHealthAndPhysicalEducationPoints : healthAndPhysicalEducationPoints) : seniorTechnologies ? [...computerSciencePoints, ...additionalSeniorSciencePoints.filter(point => ['Aviation', 'Engineering Studies'].includes(point.subject)).map(point => ({ ...point, area: 'Technologies' }))] : additionalLearningArea ? additionalLearningAreaPoints.filter(point => point.area === curriculumArea) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : healthAndPhysicalEducation ? (seniorHealth ? seniorHealthAndPhysicalEducationPoints : healthAndPhysicalEducationPoints) : seniorArts ? seniorArtsPoints : seniorTechnologies ? [...computerSciencePoints, ...additionalSeniorSciencePoints.filter(point => ['Aviation', 'Engineering Studies'].includes(point.subject)).map(point => ({ ...point, area: 'Technologies' }))] : additionalLearningArea ? additionalLearningAreaPoints.filter(point => point.area === curriculumArea) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
     subStrands.get(point.strand).push(point);
   }
   const holder = $('curriculumStrands');
+  const candidates = catalogueAvailable ? rows : [];
+  const countLabel = (label, count) => label + ' (' + (pending ? 'loading…' :
+    catalogueAvailable ? number.format(count) : 'unavailable') + ')';
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
+    const matches = new Map();
+    const strandRows = new Set();
+    for (const points of subStrands.values()) {
+      for (const point of points) {
+        const pointRows = candidates.filter(row => matchesSelectedPoint(row, point));
+        matches.set(point, pointRows);
+        for (const row of pointRows) strandRows.add(row);
+      }
+    }
     const section = element('details', '', 'curriculum-strand');
     section.open = maths || (healthAndPhysicalEducation && !seniorHealth) || (seniorHealth && strand === seniorHealthAndPhysicalEducationPoints[0].group) || (seniorScience && strand.endsWith(curriculumYear === 11 ? "Unit 1" : "Unit 3")) || (hass && !seniorHass) || (seniorHass && strand === seniorHassPoints[0].group) || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
-    section.append(element('summary', strand));
+    section.append(element('summary', countLabel(strand, strandRows.size)));
     for (const [subStrand, points] of subStrands) {
-      section.append(element('h4', subStrand));
+      const subStrandRows = new Set(points.flatMap(point => matches.get(point)));
+      section.append(element('h4', countLabel(subStrand, subStrandRows.size)));
       for (const point of points) {
-        const button = element('button', point.statement, 'curriculum-dot');
+        const button = element('button', countLabel(point.statement, matches.get(point).length), 'curriculum-dot');
         button.type = 'button';
         button.setAttribute('aria-pressed', String(point === curriculumPoint));
         button.onclick = () => {
@@ -3659,7 +3788,7 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths || applications || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || seniorTechnologies) {
+  if (maths || applications || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || seniorTechnologies || seniorArts) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
