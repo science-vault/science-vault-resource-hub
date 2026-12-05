@@ -1860,6 +1860,149 @@ const additionalSeniorSciencePoints = [
   group: subject + ' ' + pathway + ' · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
 }));
 
+const healthAndPhysicalEducationPoints = [
+  [7, "Personal, social and community health", "Personal identity and change", "Use self-talk and help-seeking strategies to manage transitions and explain changes associated with puberty.", "self.talk|transition to secondary|puberty"],
+  [7, "Personal, social and community health", "Staying safe", "Find reliable health information and practise protective behaviours, online safety and help-seeking.", "online safety|protective behaviours?|help.seeking"],
+  [7, "Personal, social and community health", "Staying safe", "Practise assertive communication when asking for, giving or declining consent.", "consent|assertive communication"],
+  [7, "Personal, social and community health", "Healthy and active communities", "Make informed health choices and explain preventive health practices and the benefits of recreation.", "preventive health|health choices|benefits of physical activity"],
+  [7, "Personal, social and community health", "Healthy and active communities", "Explain how media and influential people shape attitudes and behaviour.", "media influence|influencers?"],
+  [7, "Personal, social and community health", "Interacting with others", "Explain how relationships, empathy and gender stereotypes affect wellbeing and decisions.", "empathy|respectful relationships|gender stereotypes"],
+  [7, "Personal, social and community health", "Interacting with others", "Recognise factors that influence emotions and behaviour.", "emotional responses?|emotional regulation"],
+  [7, "Movement and physical activity", "Movement skills", "Apply movement sequences, tactics for creating space and physical activity in natural settings.", "movement sequences?|creating space|outdoor activity"],
+  [7, "Movement and physical activity", "Understanding movement", "Explain benefits of regular activity and identify ways to increase participation.", "physical activity levels?|fitness benefits|active lifestyle"],
+  [7, "Movement and physical activity", "Interpersonal skills", "Use communication to support team cohesion, leadership, inclusion and fair play.", "team cohesion|fair play|inclusion in sport"],
+  [8, "Personal, social and community health", "Personal identity and change", "Use strategies for managing transitions and examine how feelings and attractions form part of identity.", "life transitions?|sexual identity|managing change"],
+  [8, "Personal, social and community health", "Staying safe", "Identify credible health information and strategies for maintaining wellbeing across settings.", "credible health information|health literacy|wellbeing strategies"],
+  [8, "Personal, social and community health", "Staying safe", "Explain influences on substance-use decisions and practise responding to pressure.", "peer pressure|substance use|refusal skills"],
+  [8, "Personal, social and community health", "Staying safe", "Practise assertive communication about consent.", "consent|assertive communication"],
+  [8, "Personal, social and community health", "Healthy and active communities", "Explain the benefits of diversity and inclusion and examine youth health-promotion initiatives.", "diversity and inclusion|health promotion"],
+  [8, "Personal, social and community health", "Interacting with others", "Manage changing relationships and examine the impacts of bullying, harassment, power and coercion.", "bullying|harassment|coercion|changing relationships"],
+  [8, "Personal, social and community health", "Interacting with others", "Explain personal, social and cultural influences on emotions and behaviour.", "emotional responses?|cultural influences"],
+  [8, "Movement and physical activity", "Movement skills", "Perform sequences with balance and stability and select tactics for different environments.", "balance and stability|movement sequences?|movement tactics"],
+  [8, "Movement and physical activity", "Understanding movement", "Measure heart rate and breathing during activity and compare ways to improve wellbeing through recreation.", "heart rate|breathing rate|active recreation"],
+  [8, "Movement and physical activity", "Interpersonal skills", "Respond to group cues and modify rules or equipment to improve safety, fairness and inclusion.", "team communication|modifying rules|inclusive games"],
+  [9, "Personal, social and community health", "Personal identity and change", "Analyse influences on identity and adolescent health and apply strategies for transitions.", "personal identity|adolescent health|life transitions?"],
+  [9, "Personal, social and community health", "Staying safe", "Evaluate online health information and practise refusal, assertiveness and contingency planning.", "reliable health information|refusal skills|contingency plans?"],
+  [9, "Personal, social and community health", "Staying safe", "Communicate choices, needs and consent in respectful relationships.", "consent|respectful relationships"],
+  [9, "Personal, social and community health", "Healthy and active communities", "Examine outside influences on sexual health, substance use and risk-taking and their effects on communities.", "sexual health|substance use|risk.taking"],
+  [9, "Personal, social and community health", "Interacting with others", "Identify how respectful relationships help prevent abuse and practise resolving conflict and managing emotions.", "conflict resolution|emotional regulation|respectful relationships"],
+  [9, "Movement and physical activity", "Movement skills", "Improve speed, accuracy, efficiency and complexity, and test tactics in challenging movement situations.", "movement accuracy|movement efficiency|sport tactics"],
+  [9, "Movement and physical activity", "Understanding movement", "Assess flexibility, strength, balance and endurance and use activities to improve fitness and wellbeing.", "fitness testing|flexibility|muscular strength|endurance"],
+  [9, "Movement and physical activity", "Interpersonal skills", "Apply leadership, teamwork, motivation, ethical decisions and fair play.", "sports leadership|teamwork|fair play|team motivation"],
+  [10, "Personal, social and community health", "Personal identity and change", "Analyse how social and cultural influences shape identity and health behaviour.", "personal identity|social influences|health behaviours?"],
+  [10, "Personal, social and community health", "Staying safe", "Evaluate health claims about substances, body image, food, roads and relationships.", "body image|road safety|processed foods?|health claims"],
+  [10, "Personal, social and community health", "Staying safe", "Practise risk-management, emergency responses and communication about consent.", "emergency response|risk management|consent"],
+  [10, "Personal, social and community health", "Healthy and active communities", "Evaluate health services and promotion and explain how social, economic and environmental factors affect health.", "health promotion|health services|health determinants?"],
+  [10, "Personal, social and community health", "Interacting with others", "Apply skills for respectful relationships and explain influences on sexual health and emotional responses.", "respectful relationships|sexual health|emotional regulation"],
+  [10, "Movement and physical activity", "Movement skills", "Transfer complex movement skills between activities and evaluate tactical responses to changing conditions.", "skill transfer|movement strategies|sport tactics"],
+  [10, "Movement and physical activity", "Understanding movement", "Measure perceived exertion and develop a personal plan for sustained physical activity.", "perceived exertion|fitness plan|activity plan"],
+  [10, "Movement and physical activity", "Interpersonal skills", "Improve team performance through participation management and ethical application of rules.", "team performance|officiating|fair play"]
+].map(([year, group, strand, statement, terms]) => ({
+  year, area: 'Health and Physical Education', group, strand, statement, terms: new RegExp(terms, 'i')
+}));
+
+const seniorHealthAndPhysicalEducationPoints = [
+  ["Physical Education Studies", "ATAR", 1, "Functional anatomy", "functional[\\s-]+anatomy"],
+  ["Physical Education Studies", "ATAR", 1, "Physiological responses to exercise", "physiological[\\s-]+responses[\\s-]+to[\\s-]+exercise"],
+  ["Physical Education Studies", "ATAR", 1, "Skill and tactics", "skill[\\s-]+and[\\s-]+tactics"],
+  ["Physical Education Studies", "ATAR", 2, "Biomechanics", "biomechanics"],
+  ["Physical Education Studies", "ATAR", 2, "Movement analysis and feedback", "movement[\\s-]+analysis[\\s-]+and[\\s-]+feedback"],
+  ["Physical Education Studies", "ATAR", 2, "Sport psychology", "sport[\\s-]+psychology"],
+  ["Physical Education Studies", "ATAR", 3, "Functional anatomy and movement", "functional[\\s-]+anatomy[\\s-]+and[\\s-]+movement"],
+  ["Physical Education Studies", "ATAR", 3, "Energy systems and training", "energy[\\s-]+systems[\\s-]+and[\\s-]+training"],
+  ["Physical Education Studies", "ATAR", 3, "Motor learning", "motor[\\s-]+learning"],
+  ["Physical Education Studies", "ATAR", 4, "Applied biomechanics", "applied[\\s-]+biomechanics"],
+  ["Physical Education Studies", "ATAR", 4, "Psychological factors in performance", "psychological[\\s-]+factors[\\s-]+in[\\s-]+performance"],
+  ["Physical Education Studies", "ATAR", 4, "Performance evaluation", "performance[\\s-]+evaluation"],
+  ["Physical Education Studies", "General", 1, "Anatomy and physical activity", "anatomy[\\s-]+and[\\s-]+physical[\\s-]+activity"],
+  ["Physical Education Studies", "General", 1, "Physiology and physical performance", "physiology[\\s-]+and[\\s-]+physical[\\s-]+performance"],
+  ["Physical Education Studies", "General", 1, "Movement skills", "movement[\\s-]+skills"],
+  ["Physical Education Studies", "General", 2, "Body responses to physical activity", "body[\\s-]+responses[\\s-]+to[\\s-]+physical[\\s-]+activity"],
+  ["Physical Education Studies", "General", 2, "Individual performance", "individual[\\s-]+performance"],
+  ["Physical Education Studies", "General", 2, "Team performance", "team[\\s-]+performance"],
+  ["Physical Education Studies", "General", 3, "Movement and motor learning", "movement[\\s-]+and[\\s-]+motor[\\s-]+learning"],
+  ["Physical Education Studies", "General", 3, "Biomechanics and functional anatomy", "biomechanics[\\s-]+and[\\s-]+functional[\\s-]+anatomy"],
+  ["Physical Education Studies", "General", 3, "Exercise physiology and psychology", "exercise[\\s-]+physiology[\\s-]+and[\\s-]+psychology"],
+  ["Physical Education Studies", "General", 4, "Movement competency", "movement[\\s-]+competency"],
+  ["Physical Education Studies", "General", 4, "Training principles and nutrition", "training[\\s-]+principles[\\s-]+and[\\s-]+nutrition"],
+  ["Physical Education Studies", "General", 4, "Goal setting", "goal[\\s-]+setting"],
+  ["Health Studies", "ATAR", 1, "Determinants of health", "determinants[\\s-]+of[\\s-]+health"],
+  ["Health Studies", "ATAR", 1, "Health promotion", "health[\\s-]+promotion"],
+  ["Health Studies", "ATAR", 1, "Attitudes and health decisions", "attitudes[\\s-]+and[\\s-]+health[\\s-]+decisions"],
+  ["Health Studies", "ATAR", 2, "Community development", "community[\\s-]+development"],
+  ["Health Studies", "ATAR", 2, "Community participation in health", "community[\\s-]+participation[\\s-]+in[\\s-]+health"],
+  ["Health Studies", "ATAR", 2, "Health priority areas", "health[\\s-]+priority[\\s-]+areas"],
+  ["Health Studies", "ATAR", 3, "Population health disparities", "population[\\s-]+health[\\s-]+disparities"],
+  ["Health Studies", "ATAR", 3, "Social justice in health", "social[\\s-]+justice[\\s-]+in[\\s-]+health"],
+  ["Health Studies", "ATAR", 3, "Health promotion models", "health[\\s-]+promotion[\\s-]+models"],
+  ["Health Studies", "ATAR", 4, "Global health inequities", "global[\\s-]+health[\\s-]+inequities"],
+  ["Health Studies", "ATAR", 4, "Social determinants of health", "social[\\s-]+determinants[\\s-]+of[\\s-]+health"],
+  ["Health Studies", "ATAR", 4, "Barriers to better health", "barriers[\\s-]+to[\\s-]+better[\\s-]+health"],
+  ["Health Studies", "General", 1, "Personal health and wellbeing", "personal[\\s-]+health[\\s-]+and[\\s-]+wellbeing"],
+  ["Health Studies", "General", 1, "Health goals and action plans", "health[\\s-]+goals[\\s-]+and[\\s-]+action[\\s-]+plans"],
+  ["Health Studies", "General", 1, "Consumer health", "consumer[\\s-]+health"],
+  ["Health Studies", "General", 2, "Health determinants", "health[\\s-]+determinants"],
+  ["Health Studies", "General", 2, "Prevention and health decisions", "prevention[\\s-]+and[\\s-]+health[\\s-]+decisions"],
+  ["Health Studies", "General", 2, "Personal and community health", "personal[\\s-]+and[\\s-]+community[\\s-]+health"],
+  ["Health Studies", "General", 3, "Health promotion frameworks", "health[\\s-]+promotion[\\s-]+frameworks"],
+  ["Health Studies", "General", 3, "Behaviour change", "behaviour[\\s-]+change"],
+  ["Health Studies", "General", 3, "Health literacy", "health[\\s-]+literacy"],
+  ["Health Studies", "General", 4, "Community participation and empowerment", "community[\\s-]+participation[\\s-]+and[\\s-]+empowerment"],
+  ["Health Studies", "General", 4, "Chronic conditions", "chronic[\\s-]+conditions"],
+  ["Health Studies", "General", 4, "Health social marketing", "health[\\s-]+social[\\s-]+marketing"],
+  ["Outdoor Education", "ATAR", 1, "Short expeditions", "short[\\s-]+expeditions"],
+  ["Outdoor Education", "ATAR", 1, "Outdoor leadership and decision-making", "outdoor[\\s-]+leadership[\\s-]+and[\\s-]+decision\\-making"],
+  ["Outdoor Education", "ATAR", 1, "Responsibilities in the outdoors", "responsibilities[\\s-]+in[\\s-]+the[\\s-]+outdoors"],
+  ["Outdoor Education", "ATAR", 2, "Expedition planning", "expedition[\\s-]+planning"],
+  ["Outdoor Education", "ATAR", 2, "Navigation and roping", "navigation[\\s-]+and[\\s-]+roping"],
+  ["Outdoor Education", "ATAR", 2, "Outdoor independence and fitness", "outdoor[\\s-]+independence[\\s-]+and[\\s-]+fitness"],
+  ["Outdoor Education", "ATAR", 3, "Risk assessment and emergency response", "risk[\\s-]+assessment[\\s-]+and[\\s-]+emergency[\\s-]+response"],
+  ["Outdoor Education", "ATAR", 3, "Logistics for extended expeditions", "logistics[\\s-]+for[\\s-]+extended[\\s-]+expeditions"],
+  ["Outdoor Education", "ATAR", 3, "Outdoor program development", "outdoor[\\s-]+program[\\s-]+development"],
+  ["Outdoor Education", "ATAR", 4, "Facilitating outdoor experiences", "facilitating[\\s-]+outdoor[\\s-]+experiences"],
+  ["Outdoor Education", "ATAR", 4, "Outdoor instruction and group needs", "outdoor[\\s-]+instruction[\\s-]+and[\\s-]+group[\\s-]+needs"],
+  ["Outdoor Education", "ATAR", 4, "Outdoor program evaluation", "outdoor[\\s-]+program[\\s-]+evaluation"],
+  ["Outdoor Education", "General", 1, "Outdoor adventure skills", "outdoor[\\s-]+adventure[\\s-]+skills"],
+  ["Outdoor Education", "General", 1, "Safe participation", "safe[\\s-]+participation"],
+  ["Outdoor Education", "General", 1, "Planning outdoor activities", "planning[\\s-]+outdoor[\\s-]+activities"],
+  ["Outdoor Education", "General", 2, "Outdoor challenges", "outdoor[\\s-]+challenges"],
+  ["Outdoor Education", "General", 2, "Expedition resources", "expedition[\\s-]+resources"],
+  ["Outdoor Education", "General", 2, "Risk assessment", "risk[\\s-]+assessment"],
+  ["Outdoor Education", "General", 3, "Outdoor expedition planning", "outdoor[\\s-]+expedition[\\s-]+planning"],
+  ["Outdoor Education", "General", 3, "Navigation and outdoor skills", "navigation[\\s-]+and[\\s-]+outdoor[\\s-]+skills"],
+  ["Outdoor Education", "General", 3, "Environmental responsibility", "environmental[\\s-]+responsibility"],
+  ["Outdoor Education", "General", 4, "Outdoor activity leadership", "outdoor[\\s-]+activity[\\s-]+leadership"],
+  ["Outdoor Education", "General", 4, "Outdoor risk management", "outdoor[\\s-]+risk[\\s-]+management"],
+  ["Outdoor Education", "General", 4, "Sustainable outdoor recreation", "sustainable[\\s-]+outdoor[\\s-]+recreation"],
+  ["Health, Physical and Outdoor Education", "Foundation", 1, "Fitness components", "fitness[\\s-]+components"],
+  ["Health, Physical and Outdoor Education", "Foundation", 1, "Fitness assessment", "fitness[\\s-]+assessment"],
+  ["Health, Physical and Outdoor Education", "Foundation", 1, "Fitness program planning", "fitness[\\s-]+program[\\s-]+planning"],
+  ["Health, Physical and Outdoor Education", "Foundation", 2, "Consumer health", "consumer[\\s-]+health"],
+  ["Health, Physical and Outdoor Education", "Foundation", 2, "Preventive healthcare", "preventive[\\s-]+healthcare"],
+  ["Health, Physical and Outdoor Education", "Foundation", 2, "Health literacy", "health[\\s-]+literacy"],
+  ["Health, Physical and Outdoor Education", "Foundation", 3, "Healthy lifestyles", "healthy[\\s-]+lifestyles"],
+  ["Health, Physical and Outdoor Education", "Foundation", 3, "Nutrition and physical activity", "nutrition[\\s-]+and[\\s-]+physical[\\s-]+activity"],
+  ["Health, Physical and Outdoor Education", "Foundation", 3, "Personal health planning", "personal[\\s-]+health[\\s-]+planning"],
+  ["Health, Physical and Outdoor Education", "Foundation", 4, "Determinants of health", "determinants[\\s-]+of[\\s-]+health"],
+  ["Health, Physical and Outdoor Education", "Foundation", 4, "Health promotion", "health[\\s-]+promotion"],
+  ["Health, Physical and Outdoor Education", "Foundation", 4, "Attitudes and health behaviours", "attitudes[\\s-]+and[\\s-]+health[\\s-]+behaviours"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 1, "Fundamental movement skills", "fundamental[\\s-]+movement[\\s-]+skills"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 1, "Basic activity rules", "basic[\\s-]+activity[\\s-]+rules"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 1, "Personal health practices", "personal[\\s-]+health[\\s-]+practices"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 2, "Modified games", "modified[\\s-]+games"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 2, "Safe participation", "safe[\\s-]+participation"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 2, "Health decision-making", "health[\\s-]+decision\\-making"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 3, "Rules and recreation", "rules[\\s-]+and[\\s-]+recreation"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 3, "Healthy relationships", "healthy[\\s-]+relationships"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 3, "Healthy eating and disease prevention", "healthy[\\s-]+eating[\\s-]+and[\\s-]+disease[\\s-]+prevention"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 4, "Recreational movement skills", "recreational[\\s-]+movement[\\s-]+skills"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 4, "Basic injury prevention", "basic[\\s-]+injury[\\s-]+prevention"],
+  ["Health, Physical and Outdoor Education", "Preliminary", 4, "Communicating and finding health information", "communicating[\\s-]+and[\\s-]+finding[\\s-]+health[\\s-]+information"]
+].map(([subject, pathway, unit, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'Health and Physical Education', subject, pathway,
+  group: subject + ' ' + pathway, strand: 'Unit ' + unit, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -3132,7 +3275,7 @@ const additionalMathsSources = [
 ];
 
 function matchesSelectedPoint(row, point) {
-  if (point.area === 'English' || point.area === 'Humanities and Social Sciences' || (point.area === 'Science' && point.year >= 11)) {
+  if (point.area === 'English' || point.area === 'Health and Physical Education' || point.area === 'Humanities and Social Sciences' || (point.area === 'Science' && point.year >= 11)) {
     const sharedSeniorGeography = point.subject === 'Geography' && point.year >= 11 &&
       row.subject === 'Geography' && !row.pathway;
     if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
@@ -3178,7 +3321,9 @@ function drawCurriculum() {
   const english = curriculumArea === 'English';
   const seniorEnglish = english && curriculumYear >= 11;
   const seniorScience = curriculumArea === 'Science' && curriculumYear >= 11;
-  const officialPoints = applications || maths || english || hass || seniorScience || (curriculumYear <= 10 && curriculumArea === 'Science');
+  const healthAndPhysicalEducation = curriculumArea === 'Health and Physical Education';
+  const seniorHealth = healthAndPhysicalEducation && curriculumYear >= 11;
+  const officialPoints = applications || maths || english || hass || seniorScience || healthAndPhysicalEducation || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
   guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse mapped senior Science courses by unit, or open the Science catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
@@ -3189,6 +3334,8 @@ function drawCurriculum() {
     : 'https://senior-secondary.scsa.wa.edu.au/__data/assets/pdf_file/0018/1262133/Mathematics-Applications-ATAR-Year-12-Syllabus-for-teaching-from-2027.PDF')
     : seniorEnglish ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/english/english2'
     : seniorHass ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/humanities-and-social-sciences'
+    : seniorHealth ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/health-and-physical-education'
+    : healthAndPhysicalEducation ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/health-and-physical-education'
     : seniorScience ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : hass ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/humanities-and-social-sciences/p-10-hass-curriculum'
@@ -3216,7 +3363,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : healthAndPhysicalEducation ? (seniorHealth ? seniorHealthAndPhysicalEducationPoints : healthAndPhysicalEducationPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -3225,7 +3372,7 @@ function drawCurriculum() {
   const holder = $('curriculumStrands');
   holder.replaceChildren(...Array.from(strands, ([strand, subStrands]) => {
     const section = element('details', '', 'curriculum-strand');
-    section.open = maths || (seniorScience && strand.endsWith(curriculumYear === 11 ? "Unit 1" : "Unit 3")) || (hass && !seniorHass) || (seniorHass && strand === seniorHassPoints[0].group) || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
+    section.open = maths || (healthAndPhysicalEducation && !seniorHealth) || (seniorHealth && strand === seniorHealthAndPhysicalEducationPoints[0].group) || (seniorScience && strand.endsWith(curriculumYear === 11 ? "Unit 1" : "Unit 3")) || (hass && !seniorHass) || (seniorHass && strand === seniorHassPoints[0].group) || (english && strand === 'Language') || (seniorEnglish && strand === 'English ATAR · Unit ' + (curriculumYear === 11 ? 1 : 3)) || (applications && strand === (curriculumYear === 11 ? 'Unit 1' : 'Unit 3')) || strand === 'Science understanding' || strand === curriculumPoint?.group;
     section.append(element('summary', strand));
     for (const [subStrand, points] of subStrands) {
       section.append(element('h4', subStrand));
@@ -3247,7 +3394,7 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths || applications || english || hass || seniorScience) {
+  if (maths || applications || english || hass || seniorScience || healthAndPhysicalEducation) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
