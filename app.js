@@ -2240,6 +2240,29 @@ const additionalLearningAreaPoints = [
   area, subject, year, group: subject, strand, statement, terms: new RegExp(terms, 'i')
 }));
 
+const computerSciencePoints = [
+  ["ATAR", 1, "Programming", "Design algorithms and implement and test programs using appropriate control structures.", "algorithms?|python|program testing"],
+  ["ATAR", 1, "Networking", "Explain network components, addressing and data transmission.", "network topology|IP address|data transmission"],
+  ["ATAR", 2, "Databases", "Model related tables and use queries to retrieve and manipulate information.", "relational database|SQL|entity.relationship"],
+  ["ATAR", 2, "Cybersecurity", "Explain common risks and compare defensive measures for data and systems.", "cybersecurity|access control|data security"],
+  ["ATAR", 3, "Programming", "Develop and test modular programs that use suitable data structures and algorithms.", "modular programming|data structures?|python"],
+  ["ATAR", 3, "Networking", "Explain network architecture, communications protocols and methods for protecting data in transit.", "network protocols?|routing|network security"],
+  ["ATAR", 4, "Databases", "Design relational databases and use queries and validation to maintain and retrieve data.", "normali[sz]ation|SQL|relational database"],
+  ["ATAR", 4, "Cybersecurity", "Evaluate information security risks and appropriate controls in organisational contexts.", "risk assessment|cybersecurity|security controls?"],
+  ["General", 1, "Computer systems", "Describe how hardware and software support personal computing tasks.", "computer hardware|operating systems?|computer systems"],
+  ["General", 1, "Personal productivity", "Choose, use and evaluate software for personal computing tasks.", "productivity software|personal computing"],
+  ["General", 2, "Communications", "Describe communication systems and choose suitable ways to exchange information.", "communication systems?|digital communication"],
+  ["General", 2, "Information systems", "Organise information and apply responsible handling and security practices.", "information systems?|data management|data security"],
+  ["General", 3, "Spreadsheets", "Build and test spreadsheet solutions using formulas and appropriate presentation.", "spreadsheets?|spreadsheet formulas?"],
+  ["General", 3, "Databases", "Design and test a database for a specified information need.", "database design|database queries"],
+  ["General", 4, "Computer-based solutions", "Design, implement and evaluate a computer-based solution for a given purpose.", "systems development|solution design|computer.based solutions?"],
+  ["General", 4, "Communications", "Apply appropriate communication technologies and evaluate how they meet user needs.", "communication technologies|computer networks?"]
+].map(([pathway, unit, topic, statement, terms]) => ({
+  area: 'Technologies', subject: 'Computer Science', pathway, year: unit < 3 ? 11 : 12,
+  group: 'Computer Science ' + pathway, strand: 'Unit ' + unit + ' · ' + topic,
+  statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -3515,7 +3538,9 @@ function matchesSelectedPoint(row, point) {
   if (point.area === 'English' || ['Technologies', 'The Arts', 'Languages'].includes(point.area) || point.area === 'Health and Physical Education' || point.area === 'Humanities and Social Sciences' || (point.area === 'Science' && point.year >= 11)) {
     const sharedSeniorGeography = point.subject === 'Geography' && point.year >= 11 &&
       row.subject === 'Geography' && !row.pathway;
-    if (row.area !== point.area || !row.years?.includes(String(point.year)) || !row.file ||
+    const crossListedTechnology = point.area === 'Technologies' && row.area === 'Science' &&
+      ['Aviation', 'Engineering Studies'].includes(point.subject);
+    if ((row.area !== point.area && !crossListedTechnology) || !row.years?.includes(String(point.year)) || !row.file ||
         (row.collection === 'extra' && !sharedSeniorGeography) || (row.resourceTypes?.length && row.resourceTypes.every(type => /^answer[ -]?key$/i.test(type)))) return false;
     const subject = row.subject === 'English as an Additional Language or Dialect' || row.subject === 'EALD' ? 'EAL/D' : row.subject;
     if (point.subject && subject !== point.subject) return false;
@@ -3561,9 +3586,10 @@ function drawCurriculum() {
   const healthAndPhysicalEducation = curriculumArea === 'Health and Physical Education';
   const seniorHealth = healthAndPhysicalEducation && curriculumYear >= 11;
   const additionalLearningArea = curriculumYear <= 10 && ['Technologies', 'The Arts', 'Languages'].includes(curriculumArea);
-  const officialPoints = applications || maths || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || (curriculumYear <= 10 && curriculumArea === 'Science');
+  const seniorTechnologies = curriculumYear >= 11 && curriculumArea === 'Technologies';
+  const officialPoints = applications || maths || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || seniorTechnologies || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse mapped senior Science courses by unit, or open the Science catalogue topics below. ' : additionalLearningArea ? 'Browse grouped WA curriculum topics by subject, or open the worksheet catalogue topics below. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse mapped senior Science courses by unit, or open the Science catalogue topics below. ' : seniorTechnologies ? 'Browse mapped senior Technologies topics by course and unit. ' : additionalLearningArea ? 'Browse grouped WA curriculum topics by subject, or open the worksheet catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -3574,6 +3600,7 @@ function drawCurriculum() {
     : seniorHass ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/humanities-and-social-sciences'
     : seniorHealth ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/health-and-physical-education'
     : healthAndPhysicalEducation ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/health-and-physical-education'
+    : seniorTechnologies ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/technologies'
     : seniorScience ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science'
     : curriculumYear >= 11 ? 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials'
     : hass ? 'https://k10outline.scsa.wa.edu.au/home/wa-curriculum/learning-areas/humanities-and-social-sciences/p-10-hass-curriculum'
@@ -3601,7 +3628,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : healthAndPhysicalEducation ? (seniorHealth ? seniorHealthAndPhysicalEducationPoints : healthAndPhysicalEducationPoints) : additionalLearningArea ? additionalLearningAreaPoints.filter(point => point.area === curriculumArea) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : healthAndPhysicalEducation ? (seniorHealth ? seniorHealthAndPhysicalEducationPoints : healthAndPhysicalEducationPoints) : seniorTechnologies ? [...computerSciencePoints, ...additionalSeniorSciencePoints.filter(point => ['Aviation', 'Engineering Studies'].includes(point.subject)).map(point => ({ ...point, area: 'Technologies' }))] : additionalLearningArea ? additionalLearningAreaPoints.filter(point => point.area === curriculumArea) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
@@ -3632,7 +3659,7 @@ function drawCurriculum() {
     }
     return section;
   }));
-  if (maths || applications || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea) {
+  if (maths || applications || english || hass || seniorScience || healthAndPhysicalEducation || additionalLearningArea || seniorTechnologies) {
     const more = element('details', '', 'curriculum-strand');
     const topics = element('div');
     more.open = Boolean(curriculumTopic);
