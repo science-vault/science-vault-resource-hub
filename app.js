@@ -1666,6 +1666,68 @@ const biologyPoints = [
   statement, terms: new RegExp(terms, 'i')
 }));
 
+const additionalSeniorSciencePoints = [
+  ["Chemistry", "General", 1, "Everyday materials", "Classify common materials using physical properties.", "properties of materials|physical properties"],
+  ["Chemistry", "General", 1, "Changes of state", "Use the particle model to explain melting, evaporation and condensation.", "changes? of state|particle model"],
+  ["Chemistry", "General", 1, "Solubility", "Investigate factors that affect dissolving and interpret observations.", "solubility|dissolving"],
+  ["Chemistry", "General", 1, "Everyday reactions", "Distinguish physical and chemical changes and recognise evidence of rusting, cooking and decomposition.", "chemical change|rusting|decomposition"],
+  ["Chemistry", "General", 1, "Reaction rates", "Compare how temperature, concentration and other variables affect reaction speed.", "reaction rates?|rates? of reaction"],
+  ["Chemistry", "General", 2, "Chemical language", "Interpret symbols and formulae for familiar elements and compounds.", "chemical symbols?|chemical formulae?|elements and compounds"],
+  ["Chemistry", "General", 2, "Chemical waste", "Compare options for recycling and disposing of community chemical wastes.", "chemical waste|recycling"],
+  ["Chemistry", "General", 2, "Environmental chemistry", "Explain how chemical knowledge supports conservation and environmental management.", "environmental chemistry|resource conservation"],
+  ["Chemistry", "General", 3, "Crude oil", "Describe crude oil as a mixture and explain the purpose of fractional distillation.", "crude oil|fractional distillation"],
+  ["Chemistry", "General", 3, "Hydrocarbons", "Recognise common hydrocarbons and relate properties to uses as fuels and materials.", "hydrocarbons?|alkanes?|alkenes?"],
+  ["Chemistry", "General", 3, "Polymers and waste", "Compare uses of plastics and consider recycling and biodegradable alternatives.", "plastics?|biodegradable|polymer"],
+  ["Chemistry", "General", 4, "Metals option", "Test physical and chemical properties of metals and relate them to uses.", "metal properties|metal reactivity"],
+  ["Chemistry", "General", 4, "Metals option", "Explain why different extraction and purification methods are used for metals.", "metal extraction|metal purification|ores?"],
+  ["Chemistry", "General", 4, "Metals option", "Compare metals and alloys and explain factors that affect corrosion.", "alloys?|corrosion"],
+  ["Chemistry", "General", 4, "Biochemistry option", "Relate the structure and functions of carbohydrates and proteins to their roles in the body.", "carbohydrates?|proteins?|biochemistry"],
+  ["Chemistry", "General", 4, "Biochemistry option", "Explain the role of ATP in energy transfer during exercise.", "ATP|adenosine triphosphate"],
+  ["Chemistry", "General", 4, "Biochemistry option", "Explain how changing conditions affect enzyme activity.", "enzyme activity|enzymes?"],
+  ["Human Biology", "General", 1, "Cells", "Relate cell structures and specialised cells to their roles in maintaining life.", "cell structures?|specialised cells?|organelles?"],
+  ["Human Biology", "General", 1, "Digestion", "Trace food through the digestive system and identify where nutrients are absorbed.", "digestion|digestive system|nutrient absorption"],
+  ["Human Biology", "General", 1, "Musculoskeletal system", "Relate bones, joints and muscles to support and movement.", "musculoskeletal|bones and joints|skeletal muscle"],
+  ["Human Biology", "General", 1, "Diet", "Explain how dietary choices influence nutrient supply and body function.", "balanced diet|nutrition|nutrients?"],
+  ["Human Biology", "General", 2, "Circulation", "Explain how the heart, vessels and blood transport materials.", "circulatory system|blood vessels?|heart structure"],
+  ["Human Biology", "General", 2, "Respiration", "Relate breathing and the structure of the lungs to gas exchange.", "respiratory system|alveoli|gas exchange"],
+  ["Human Biology", "General", 2, "Urinary system", "Describe how kidneys remove waste and regulate the composition of body fluids.", "urinary system|kidneys?|nephron"],
+  ["Human Biology", "General", 2, "Health monitoring", "Describe how health checks can help prevent or manage medical problems.", "health checks?|blood pressure|health screening"],
+  ["Human Biology", "General", 3, "Reproductive systems", "Identify reproductive structures and relate them to fertilisation and implantation.", "reproductive systems?|fertili[sz]ation|implantation"],
+  ["Human Biology", "General", 3, "Development", "Describe embryo and foetal development and the role of the placenta.", "foetal development|fetal development|placenta"],
+  ["Human Biology", "General", 3, "Reproductive health", "Explain how lifestyle can influence fertility and compare contraception and assisted reproduction at a conceptual level.", "fertility|contraception|assisted reproduction"],
+  ["Human Biology", "General", 4, "Disease", "Distinguish disease causes and describe common routes by which infections spread.", "infectious disease|disease transmission"],
+  ["Human Biology", "General", 4, "Body defences", "Explain the roles of protective barriers and the immune response.", "body defences?|immune response|immunity"],
+  ["Human Biology", "General", 4, "Public health", "Explain how vaccination and coordinated prevention reduce the impact of infectious disease.", "vaccination|public health|disease prevention"],
+  ["Earth and Environmental Science", "ATAR", 1, "Earth systems", "Describe interactions between the atmosphere, hydrosphere, biosphere and geosphere.", "earth systems?|geosphere|hydrosphere"],
+  ["Earth and Environmental Science", "ATAR", 1, "Matter and energy", "Trace matter cycling and the transfer of energy between Earth’s systems.", "biogeochemical cycles?|carbon cycle|earth energy"],
+  ["Earth and Environmental Science", "ATAR", 1, "Earth materials", "Use properties to distinguish minerals and rocks and explain transformations in the rock cycle.", "minerals?|rock cycle|igneous|sedimentary|metamorphic"],
+  ["Earth and Environmental Science", "ATAR", 1, "Earth history", "Use relative dating, radiometric evidence and geological records to interpret Earth history.", "geological time|relative dating|radiometric dating"],
+  ["Earth and Environmental Science", "ATAR", 2, "Plate tectonics", "Use evidence to explain plate movement and features at different plate boundaries.", "plate tectonics|plate boundaries|continental drift"],
+  ["Earth and Environmental Science", "ATAR", 2, "Surface processes", "Explain how weathering, erosion, transportation and deposition shape landforms.", "weathering|erosion|deposition"],
+  ["Earth and Environmental Science", "ATAR", 2, "Earth structure", "Interpret evidence about Earth’s internal structure and the processes that drive geological activity.", "earth.s interior|seismic waves?|mantle convection"],
+  ["Earth and Environmental Science", "ATAR", 3, "Earth resources", "Distinguish renewable and non-renewable resources and explain factors shaping their distribution.", "renewable resources|non.renewable resources|resource distribution"],
+  ["Earth and Environmental Science", "ATAR", 3, "Mineral and energy resources", "Explain how geological processes concentrate useful resources and evaluate extraction impacts.", "ore deposits?|mineral resources?|resource extraction"],
+  ["Earth and Environmental Science", "ATAR", 3, "Water and land management", "Evaluate strategies for managing water, soils and other resources sustainably.", "water management|soil management|resource management"],
+  ["Earth and Environmental Science", "ATAR", 4, "Earth hazards", "Explain causes and effects of geological hazards and evaluate methods for assessing or reducing risk.", "geological hazards?|earthquake risks?|volcanic hazards?"],
+  ["Earth and Environmental Science", "ATAR", 4, "Climate processes", "Explain energy balance, greenhouse effects and natural and human influences on climate.", "greenhouse effect|energy balance|climate forcing"],
+  ["Earth and Environmental Science", "ATAR", 4, "Climate evidence and responses", "Interpret evidence of climate change and compare mitigation and adaptation responses.", "climate evidence|climate change|climate adaptation"],
+  ["Psychology", "ATAR", 1, "Biological psychology", "Relate brain structures and nervous-system processes to behaviour.", "brain structures?|nervous system|biological psychology"],
+  ["Psychology", "ATAR", 1, "Lifespan psychology", "Compare explanations of development and investigate influences across the lifespan.", "lifespan development|developmental psychology|attachment"],
+  ["Psychology", "ATAR", 1, "Psychological inquiry", "Identify variables, evaluate study designs and explain ethical requirements for research.", "research methods?|research ethics|independent variable"],
+  ["Psychology", "ATAR", 2, "Attitudes", "Describe components and formation of attitudes and examine links to behaviour.", "attitude formation|attitudes and behaviour"],
+  ["Psychology", "ATAR", 2, "Stereotypes", "Distinguish stereotypes, prejudice and discrimination and examine social influences on them.", "stereotypes?|prejudice|discrimination"],
+  ["Psychology", "ATAR", 2, "Social influence", "Explain and compare conformity, obedience and other ways groups influence behaviour.", "conformity|obedience|social influence"],
+  ["Psychology", "ATAR", 3, "Sensation and perception", "Explain roles of sensation, perception and attention in forming memories.", "sensation and perception|selective attention"],
+  ["Psychology", "ATAR", 3, "Memory", "Compare models of memory and explain encoding, storage, retrieval and forgetting.", "memory models?|encoding|retrieval|forgetting"],
+  ["Psychology", "ATAR", 3, "Learning", "Compare classical conditioning, operant conditioning and observational learning.", "classical conditioning|operant conditioning|observational learning"],
+  ["Psychology", "ATAR", 4, "Motivation", "Compare models of motivation and explain influences on goal-directed behaviour.", "motivation|goal setting"],
+  ["Psychology", "ATAR", 4, "Stress and sleep", "Explain relationships among stress, sleep and wellbeing.", "stress and sleep|sleep cycles?|stress response"],
+  ["Psychology", "ATAR", 4, "Wellbeing", "Evaluate psychological models and evidence-based strategies relating to wellbeing.", "wellbeing|well.being|positive psychology"]
+].map(([subject, pathway, unit, strand, statement, terms]) => ({
+  year: unit < 3 ? 11 : 12, area: 'Science', subject, pathway,
+  group: subject + ' ' + pathway + ' · Unit ' + unit, strand, statement, terms: new RegExp(terms, 'i')
+}));
+
 const mathematicsPoints = [
   [
     7,
@@ -2986,7 +3048,7 @@ function drawCurriculum() {
   const seniorScience = curriculumArea === 'Science' && curriculumYear >= 11;
   const officialPoints = applications || maths || english || hass || seniorScience || (curriculumYear <= 10 && curriculumArea === 'Science');
   const guide = $('curriculumGuide');
-  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse Physics, Chemistry, Biology and Human Biology ATAR by unit, or open other Science catalogue topics below. ' : officialPoints
+  guide.textContent = applications ? 'Browse senior Maths by course and unit. All six senior Maths courses show numbered SCSA content descriptions. ' : maths ? 'Select a mapped SCSA dot point by strand and sub-strand. Other topics are available in the catalogue below the strand. ' : seniorEnglish ? 'Browse senior English by course and unit. Foundation, Preliminary, Literature and EAL/D include grouped syllabus content. ' : seniorHass ? 'Browse mapped senior HASS courses and units. Some entries group related syllabus content. ' : hass ? 'Browse SCSA knowledge and skills by sub-strand. Select an entry to see matching worksheets. ' : seniorScience ? 'Browse mapped senior Science courses by unit, or open the Science catalogue topics below. ' : officialPoints
     ? 'Choose a SCSA syllabus dot point to see matching worksheets. '
     : 'Browse worksheet catalogue topics. Individual SCSA dot points are available for Years 7–10 Science, Mathematics and Years 7–10 English. ';
   const source = element('a', 'Official SCSA curriculum');
@@ -3007,10 +3069,10 @@ function drawCurriculum() {
     const chemistrySource = element('a', 'SCSA Chemistry syllabus');
     chemistrySource.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/chemistry';
     guide.append(' · ', chemistrySource);
-    for (const subject of ['Biology', 'Human Biology']) {
+    for (const subject of ['Biology', 'Human Biology', 'Earth and Environmental Science', 'Psychology']) {
       const link = element('a', 'SCSA ' + subject + ' syllabus');
       link.href = 'https://senior-secondary.scsa.wa.edu.au/syllabus-and-support-materials/science/' +
-        subject.toLowerCase().replace(' ', '-');
+        subject.toLowerCase().replaceAll(' ', '-');
       guide.append(' · ', link);
     }
   }
@@ -3033,7 +3095,7 @@ function drawCurriculum() {
   }
 
   const strands = new Map();
-  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
+  for (const point of (applications ? [...applicationsPoints, ...methodsYear11Points, ...methodsYear12Points, ...remainingSeniorMaths] : maths ? mathematicsPoints : english ? (seniorEnglish ? [...seniorEnglishPoints, ...generalEnglishPoints, ...additionalEnglishPoints] : englishPoints) : hass ? (seniorHass ? seniorHassPoints : hassPoints) : seniorScience ? [...physicsPoints, ...chemistryPoints, ...biologyPoints, ...additionalSeniorSciencePoints] : curriculumPoints).filter(point => point.year === curriculumYear)) {
     if (!strands.has(point.group)) strands.set(point.group, new Map());
     const subStrands = strands.get(point.group);
     if (!subStrands.has(point.strand)) subStrands.set(point.strand, []);
