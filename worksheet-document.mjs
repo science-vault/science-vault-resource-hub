@@ -15,6 +15,27 @@ export function rulesForMarks(marks) {
 function cleanHTML(value, safeHTML) {
   const node = document.createElement('div');
   safeHTML(node, value);
+  // Reflow PDF-extracted prose without flattening structured question content.
+  for (const p of node.querySelectorAll('p')) {
+    if (p.closest('table, pre, ol, ul, figure, blockquote') ||
+        p.querySelector('img, svg, math, .katex, sub, sup') ||
+        p.textContent.length < 100) continue;
+    const breaks = [...p.querySelectorAll('br')];
+    for (const br of breaks) {
+      const before = br.previousSibling;
+      const after = br.nextSibling;
+      if (before?.nodeType !== 3 || after?.nodeType !== 3) continue;
+      const left = before.textContent.trimEnd();
+      const right = after.textContent.trimStart();
+      // Preserve blank lines, question labels, equations and explicit list markers.
+      if (!left || !right || /[.!?:;=]$/.test(left) ||
+          /^(?:\(?[a-z0-9ivx]+[.)]|[•–—-]|[A-D]\s*[:.])/i.test(right) ||
+          /[=\\^_]/.test(left + right)) continue;
+      if (/[\p{L},]$/u.test(left) && /^\p{Ll}/u.test(right)) {
+        br.replaceWith(document.createTextNode(' '));
+      }
+    }
+  }
   for (const img of node.querySelectorAll('img')) img.loading = 'eager';
   return node.innerHTML;
 }
