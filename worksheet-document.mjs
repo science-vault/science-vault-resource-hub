@@ -2,7 +2,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
-const STYLE = new URL('./builder-worksheet-print.css?v=layout-1', import.meta.url).href;
+const STYLE = new URL('./builder-worksheet-print.css?v=layout-2', import.meta.url).href;
 const FONTS = new URL('./builder-fonts.css', import.meta.url).href;
 const PRINT = new URL('./builder-print.js?v=images-1', import.meta.url).href;
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
@@ -136,8 +136,78 @@ function cleanHTML(value, safeHTML, questionId, alignMarks = false) {
   return node.innerHTML;
 }
 
-function printableQuestion(question, safeHTML) {
-  const body = question.html ? cleanHTML(question.html, safeHTML, question.id, true) : escape(question.text);
+function rules(marks) {
+  return '<div class="answer ruled">' + '<span class="rule"></span>'.repeat(rulesForMarks(marks)) + '</div>';
+}
+
+function firstText(paragraph) {
+  return document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT).nextNode();
+}
+
+function formatReferences(body, pick, shared) {
+  const root = body.children.length === 1 && body.firstElementChild.matches('div')
+    ? body.firstElementChild : body;
+  const intro = root.firstElementChild;
+  const lead = intro?.matches('p') ? intro.textContent.trim().replace(/\s+/g, ' ') : '';
+  const single = lead.match(/^Question (\d+) refers to (.+)$/i);
+  if (single && Number(single[1]) === Number(pick.row.number)) {
+    intro.textContent = 'Refer to ' + single[2];
+  }
+
+  const multiple = lead.match(/^Questions ((?:\d+[,–—-]?\s*|and\s+)+) refer to (.+ below)\.$/i);
+  if (multiple) {
+    const material = [];
+    let next = intro.nextElementSibling;
+    while (next?.matches('p, figure, table') && material.length < 6) {
+      material.push(next);
+      if (next.matches('figure, table') || next.querySelector('img')) break;
+      next = next.nextElementSibling;
+    }
+    const last = material.at(-1);
+    if (last?.matches('figure, table') || last?.querySelector('img')) {
+      const signature = material.map(element => {
+        const clone = element.cloneNode(true);
+        for (const image of clone.querySelectorAll('img')) image.removeAttribute('alt');
+        return clone.outerHTML;
+      }).join('');
+      // Source references and the exact stimulus must both match before removing anything.
+      const key = lead + signature;
+      const previous = shared.get(key);
+      if (previous) {
+        intro.textContent = 'Use the same material as Question ' + previous + '.';
+        material.forEach(element => element.remove());
+      } else {
+        intro.textContent = 'Refer to ' + multiple[2] + '.';
+        shared.set(key, pick.number);
+      }
+    }
+  }
+
+  const original = Number(pick.row.number);
+  if (!Number.isInteger(original) || original < 1) return;
+  const prefix = new RegExp('^\\s*' + original + '\\.[ \\t]+');
+  const prompt = [...root.children].filter(element => element.matches('p')).map(firstText)
+    .find(text => text && prefix.test(text.textContent));
+  if (prompt) prompt.textContent = prompt.textContent.replace(prefix, '');
+}
+
+function printableQuestion(pick, safeHTML, shared) {
+  const { question, row } = pick;
+  const content = document.createElement('div');
+  content.innerHTML = question.html ? cleanHTML(question.html, safeHTML, question.id, true) : escape(question.text);
+  formatReferences(content, pick, shared);
+  if (!question.options?.length) {
+    const parts = [...content.querySelectorAll('.subquestion')];
+    const allocations = parts.map(part => Number(part.querySelector('.subquestion-marks').textContent.match(/\d+/)[0]));
+    const canDistribute = parts.length > 1 && allocations.every(Boolean) &&
+      allocations.reduce((sum, value) => sum + value, 0) === Number(row.marks);
+    if (canDistribute) {
+      parts.forEach((part, index) => part.insertAdjacentHTML('beforeend', rules(allocations[index])));
+    } else {
+      content.insertAdjacentHTML('beforeend', rules(row.marks));
+    }
+  }
+  const body = content.innerHTML;
   const options = Array.isArray(question.options) ? question.options : [];
   if (!options.length) return body;
   return body + '<ol type="A">' + options.map((option, index) =>
@@ -171,16 +241,18 @@ export function worksheetDocument(picks, options, { safeHTML, sourceTitle, secti
     const sections = grouped(items, pick => sectionName(pick.row));
     return '<section class="lesson"><div class="lesson-head"><span class="lesson-kicker">Practice Studio</span>' +
       '<h2 class="lesson-name">' + escape(source) + '</h2></div>' +
-      [...sections].map(([name, entries]) => '<div class="qgroup"><h3 class="qgroup-head"><span class="qg-name">' +
-        escape(name) + '</span></h3>' + entries.map(({ row, question, number }) => {
+      [...sections].map(([name, entries]) => {
+        const shared = new Map();
+        return '<div class="qgroup"><h3 class="qgroup-head"><span class="qg-name">' +
+        escape(name) + '</span></h3>' + entries.map(pick => {
+          const { row, number } = pick;
           const marks = Number(row.marks) || 0;
-          const rules = question.options?.length ? '' : '<div class="answer ruled">' +
-            '<span class="rule"></span>'.repeat(rulesForMarks(marks)) + '</div>';
           return '<div class="q' + (marks >= 6 ? ' q-long' : '') + '"><div class="q-num">' + number + '</div>' +
-            '<div class="q-body">' + printableQuestion(question, safeHTML) + rules + '</div>' +
+            '<div class="q-body">' + printableQuestion(pick, safeHTML, shared) + '</div>' +
             '<div class="q-marks">' + (marks ? '<span class="m">' + marks + '</span><span class="m-label">' +
               (marks === 1 ? 'mark' : 'marks') + '</span>' : '') + '</div></div>';
-        }).join('') + '</div>').join('') + '</section>';
+        }).join('') + '</div>';
+      }).join('') + '</section>';
   }).join('');
   const key = options.key ? '<section class="answer-key"><div class="key-head"><p class="ws-course">' +
     escape(course) + '</p><h2 class="key-title">Answer Key &amp; Marking Guidelines</h2></div>' +

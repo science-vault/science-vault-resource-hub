@@ -654,3 +654,5 @@ ol.parts > li::before {
 
 .subquestion > p { margin: 0; }
 .subquestion > .subquestion-marks { font-size: 0.88em; font-weight: 600; }
+
+.subquestion > .answer { grid-column: 1 / -1; }

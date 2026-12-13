@@ -1,5 +1,5 @@
-import { catalog, arr, json, safeHTML, bankFile } from './practice-question-source.mjs?v=formatting-4';
-import { worksheetDocument } from './worksheet-document.mjs?v=formatting-4';
+import { catalog, arr, json, safeHTML, bankFile } from './practice-question-source.mjs?v=formatting-5';
+import { worksheetDocument } from './worksheet-document.mjs?v=formatting-5';
 
 const $ = id => document.getElementById(id);
 const collator = new Intl.Collator('en-AU', { numeric: true });
@@ -266,7 +266,7 @@ async function generate(format) {
       preview.location.replace(url);
       setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } else {
-      const { wordWorksheet } = await import('./worksheet-word.mjs?v=formatting-4');
+      const { wordWorksheet } = await import('./worksheet-word.mjs?v=formatting-5');
       const file = await wordWorksheet(markup);
       const url = URL.createObjectURL(file);
       const download = el('a');

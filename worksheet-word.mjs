@@ -145,7 +145,7 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
       } else if (node.classList.contains('stimulus-meta')) {
         result.push(paragraph(await runs(node, { italics: true, size: 18 }), { keepNext: true }));
       } else if (node.classList.contains('subquestion')) {
-        const [prompt, marks] = node.children;
+        const [prompt, marks, space] = node.children;
         const cell = (width, children) => new TableCell({
           width: { size: width, type: WidthType.PERCENTAGE }, children,
         });
@@ -158,6 +158,7 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
             cell(16, [paragraph(await runs(marks, { bold: true }), { alignment: AlignmentType.RIGHT })]),
           ] })],
         }));
+        if (space) result.push(...await blocks({ childNodes: [space] }));
       } else if (node.classList.contains('answer')) {
         const line = { style: BorderStyle.SINGLE, size: 4, color: 'B0B9C0' };
         for (const rule of node.querySelectorAll('.rule')) {
@@ -187,8 +188,14 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
         const marks = content(question.querySelector('.m') || document.createElement('span'));
         children.push(heading('Question ' + number + (marks ? ' (' + marks + (marks === '1' ? ' mark)' : ' marks)') : ''), 'Heading3', { keepNext: true }));
         const body = question.querySelector('.q-body');
-        if (!html.querySelector('#ws').classList.contains('show-space')) body.querySelector('.answer')?.remove();
-        children.push(...await blocks(body));
+        if (!html.querySelector('#ws').classList.contains('show-space')) {
+          body.querySelectorAll('.answer').forEach(space => space.remove());
+        }
+        try {
+          children.push(...await blocks(body));
+        } catch (error) {
+          throw new Error('Question ' + number + ' — ' + error.message + ' (' + content(lesson.querySelector('.lesson-name')) + ')', { cause: error });
+        }
       }
     }
   }
@@ -198,7 +205,11 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
     children.push(heading(content(key.querySelector('.key-title')), 'Heading1', { pageBreakBefore: true }));
     for (const entry of key.querySelectorAll('.key-entry')) {
       children.push(heading('Question ' + content(entry.querySelector('.key-ref')), 'Heading3', { keepNext: true }));
-      children.push(...await blocks(entry.querySelector('.key-q')));
+      try {
+        children.push(...await blocks(entry.querySelector('.key-q')));
+      } catch (error) {
+        throw new Error('Answer key, Question ' + content(entry.querySelector('.key-ref')) + ' — ' + error.message, { cause: error });
+      }
     }
   }
   const file = new Document({
