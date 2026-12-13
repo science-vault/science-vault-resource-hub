@@ -12,9 +12,58 @@ export function rulesForMarks(marks) {
   return [3, 5, 6, 8, 10, 12][count - 1] ?? 13;
 }
 
-function cleanHTML(value, safeHTML) {
+function restorePisaStimulus(node) {
+  const intro = node.firstElementChild;
+  const urlFragment = intro?.nextElementSibling;
+  if (!intro || !urlFragment?.matches('figure') ||
+      !intro.textContent.startsWith('From https://www.telegraph.co.uk/news/worldnews/1555945/')) return;
+  const title = document.createElement('h4');
+  title.textContent = 'Leaning Tower of Pisa is saved from collapse';
+  intro.replaceWith(title);
+  urlFragment.remove();
+
+  const attribution = document.createElement('p');
+  attribution.textContent = 'Source — The Telegraph';
+  title.before(attribution);
+  for (const p of node.querySelectorAll(':scope > p')) {
+    for (const br of p.querySelectorAll('br')) {
+      const before = br.previousSibling;
+      const after = br.nextSibling;
+      if (before?.nodeType !== 3 || after?.nodeType !== 3) continue;
+      const left = before.textContent.trimEnd();
+      const right = after.textContent.trimStart();
+      if (!left || !right || /^(?:[a-z]\)|\([ivx]+\))$/i.test(left.trimStart()) ||
+          /^(?:•|\([ivx]+\))/i.test(right)) continue;
+      before.textContent = left;
+      after.textContent = right;
+      br.replaceWith(document.createTextNode(left.endsWith('-') ? '' : ' '));
+    }
+  }
+}
+
+function pairEquationFigures(node) {
+  for (const container of node.querySelectorAll('div')) {
+    const children = [...container.children];
+    const first = children.findIndex(item => item.matches('figure') && item.querySelector('img'));
+    if (first < 1 || !/following nuclear\s+equations[.:]/i.test(children[first - 1].textContent)) continue;
+    const tail = children.slice(first);
+    const count = tail.findIndex(item => !item.matches('figure') || !item.querySelector('img'));
+    if (count < 2 || tail.length !== count * 2) continue;
+    const labels = tail.slice(count);
+    if (!labels.every((label, index) => label.matches('p') &&
+      label.textContent.trim() === '(' + String.fromCharCode(97 + index) + ')')) continue;
+    labels.forEach((label, index) => {
+      label.append(' ', ...tail[index].childNodes);
+      tail[index].remove();
+    });
+  }
+}
+
+function cleanHTML(value, safeHTML, questionId) {
   const node = document.createElement('div');
   safeHTML(node, value);
+  if (questionId === 'physics-2020-u3-q17') restorePisaStimulus(node);
+  pairEquationFigures(node);
   // Reflow PDF-extracted prose without flattening structured question content.
   for (const p of node.querySelectorAll('p')) {
     if (p.closest('table, pre, ol, ul, figure, blockquote') ||
@@ -41,7 +90,7 @@ function cleanHTML(value, safeHTML) {
 }
 
 function printableQuestion(question, safeHTML) {
-  const body = question.html ? cleanHTML(question.html, safeHTML) : escape(question.text);
+  const body = question.html ? cleanHTML(question.html, safeHTML, question.id) : escape(question.text);
   const options = Array.isArray(question.options) ? question.options : [];
   if (!options.length) return body;
   return body + '<ol type="A">' + options.map((option, index) =>
@@ -53,7 +102,7 @@ function printableAnswer(question, safeHTML) {
   const option = Number.isInteger(question.correctAnswer) && Array.isArray(question.options) &&
     question.correctAnswer >= 0 && question.correctAnswer < question.options.length
     ? '<p><strong>Correct option ' + String.fromCharCode(65 + question.correctAnswer) + '</strong></p>' : '';
-  const working = question.answerHtml ? cleanHTML(question.answerHtml, safeHTML) : escape(question.answerText);
+  const working = question.answerHtml ? cleanHTML(question.answerHtml, safeHTML, question.id) : escape(question.answerText);
   return option + working || '<p>Answer guidance is unavailable for this question.</p>';
 }
 

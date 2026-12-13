@@ -1,4 +1,4 @@
-import { imageCrop } from './practice-question-source.mjs?v=diagram-crops-1';
+import { imageCrop } from './practice-question-source.mjs?v=formatting-2';
 const libraryUrl = new URL('./vendor/docx-9.5.1.js', import.meta.url);
 let library;
 
@@ -62,9 +62,27 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
   const heading = (text, level, properties = {}) => label(text, { heading: level, ...properties });
   const content = node => node.textContent.trim();
 
+  function mathParts(node) {
+    if (node.nodeType !== 1) return [];
+    const tag = node.localName;
+    if (['mi', 'mn', 'mo', 'mtext'].includes(tag)) return [new d.MathRun(node.textContent)];
+    if (tag === 'mspace') return [new d.MathRun(' ')];
+    const parts = [...node.children].map(mathParts);
+    const [base, second, third] = parts;
+    if (tag === 'mfrac' && second) return [new d.MathFraction({ numerator: base, denominator: second })];
+    if (tag === 'msup' && second) return [new d.MathSuperScript({ children: base, superScript: second })];
+    if (tag === 'msub' && second) return [new d.MathSubScript({ children: base, subScript: second })];
+    if (tag === 'msubsup' && third) return [new d.MathSubSuperScript({
+      children: base, subScript: second, superScript: third,
+    })];
+    if (tag === 'msqrt') return [new d.MathRadical({ children: parts.flat() })];
+    return parts.flat();
+  }
+
   async function runs(node, style = {}) {
     if (node.nodeType === 3) return [new TextRun({ ...style, text: node.textContent.replace(/\s+/g, ' ') })];
     if (node.nodeType !== 1) return [];
+    if (node.localName === 'math') return [new d.Math({ children: mathParts(node) })];
     if (node.tagName === 'BR') return [new TextRun({ break: 1 })];
     if (node.tagName === 'IMG') {
       const key = [node.getAttribute('src'), node.getAttribute('width'), node.getAttribute('data-studio-crop'), node.getAttribute('data-display-width')].join('|');
