@@ -2,7 +2,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
-const STYLE = new URL('./builder-worksheet-print.css?v=images-1', import.meta.url).href;
+const STYLE = new URL('./builder-worksheet-print.css?v=marks-1', import.meta.url).href;
 const FONTS = new URL('./builder-fonts.css', import.meta.url).href;
 const PRINT = new URL('./builder-print.js?v=images-1', import.meta.url).href;
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
@@ -59,7 +59,7 @@ function pairEquationFigures(node) {
   }
 }
 
-function cleanHTML(value, safeHTML, questionId) {
+function cleanHTML(value, safeHTML, questionId, alignMarks = false) {
   const node = document.createElement('div');
   safeHTML(node, value);
   if (questionId === 'physics-2020-u3-q17') restorePisaStimulus(node);
@@ -85,12 +85,19 @@ function cleanHTML(value, safeHTML, questionId) {
       }
     }
   }
+  if (alignMarks) {
+    for (const p of node.querySelectorAll('p')) {
+      if (!p.closest('table, figure, li, blockquote') &&
+          /^\(\d+\s+marks?\)$/i.test(p.textContent.trim()) &&
+          !p.querySelector('img, math')) p.classList.add('subquestion-marks');
+    }
+  }
   for (const img of node.querySelectorAll('img')) img.loading = 'eager';
   return node.innerHTML;
 }
 
 function printableQuestion(question, safeHTML) {
-  const body = question.html ? cleanHTML(question.html, safeHTML, question.id) : escape(question.text);
+  const body = question.html ? cleanHTML(question.html, safeHTML, question.id, true) : escape(question.text);
   const options = Array.isArray(question.options) ? question.options : [];
   if (!options.length) return body;
   return body + '<ol type="A">' + options.map((option, index) =>

@@ -624,3 +624,10 @@ ol.parts > li::before {
 
 
 
+
+.q-body p.subquestion-marks {
+  text-align: right;
+  white-space: nowrap;
+  break-before: avoid;
+  page-break-before: avoid;
+}

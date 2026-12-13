@@ -55,7 +55,7 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
   const d = word ?? await loadWordLibrary();
   const html = new DOMParser().parseFromString(markup, 'text/html');
   const images = new Map();
-  const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle } = d;
+  const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType } = d;
 
   const paragraph = (children, properties = {}) => new Paragraph({ children, ...properties });
   const label = (text, properties = {}) => paragraph([new TextRun(text)], properties);
@@ -138,6 +138,10 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
           const marker = node.tagName === 'UL' ? '•' : alpha ? String.fromCharCode(65 + index) + '.' : (index + 1) + '.';
           result.push(paragraph([new TextRun(marker + '  '), ...await runs(item)]));
         }
+      } else if (node.classList.contains('subquestion-marks')) {
+        result.push(paragraph(await runs(node), { alignment: AlignmentType.RIGHT }));
+      } else if (node.tagName === 'P' && node.nextElementSibling?.classList.contains('subquestion-marks')) {
+        result.push(paragraph(await runs(node), { keepNext: true }));
       } else if (node.classList.contains('answer')) {
         const line = { style: BorderStyle.SINGLE, size: 4, color: 'B0B9C0' };
         for (const rule of node.querySelectorAll('.rule')) {
