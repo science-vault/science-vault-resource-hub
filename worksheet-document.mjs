@@ -2,7 +2,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
-const STYLE = new URL('./builder-worksheet-print.css?v=marks-1', import.meta.url).href;
+const STYLE = new URL('./builder-worksheet-print.css?v=layout-1', import.meta.url).href;
 const FONTS = new URL('./builder-fonts.css', import.meta.url).href;
 const PRINT = new URL('./builder-print.js?v=images-1', import.meta.url).href;
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
@@ -24,7 +24,9 @@ function restorePisaStimulus(node) {
 
   const attribution = document.createElement('p');
   attribution.textContent = 'Source — The Telegraph';
-  title.before(attribution);
+  title.after(attribution);
+  title.className = 'stimulus-title';
+  attribution.className = 'stimulus-meta';
   for (const p of node.querySelectorAll(':scope > p')) {
     for (const br of p.querySelectorAll('br')) {
       const before = br.previousSibling;
@@ -38,6 +40,50 @@ function restorePisaStimulus(node) {
       after.textContent = right;
       br.replaceWith(document.createTextNode(left.endsWith('-') ? '' : ' '));
     }
+  }
+  const firstPrompt = [...node.children].find(element => /^a\)/.test(element.textContent.trim()));
+  if (!firstPrompt) return;
+  const stimulus = document.createElement('div');
+  stimulus.className = 'reading-stimulus';
+  title.before(stimulus);
+  while (stimulus.nextElementSibling !== firstPrompt) {
+    stimulus.append(stimulus.nextElementSibling);
+  }
+  for (const meta of [...stimulus.querySelectorAll('p')].slice(1, 3)) {
+    meta.classList.add('stimulus-meta');
+  }
+  const heading = document.createElement('h4');
+  heading.className = 'stimulus-title';
+  heading.textContent = 'Questions';
+  firstPrompt.before(heading);
+}
+
+function formatSubquestions(node) {
+  for (const marks of node.querySelectorAll('p')) {
+    if (marks.closest('table, figure, li, blockquote') ||
+        !/^\(\d+\s+marks?\)$/i.test(marks.textContent.trim()) ||
+        marks.querySelector('img, math')) continue;
+    marks.classList.add('subquestion-marks');
+    const prompt = marks.previousElementSibling;
+    if (!prompt?.matches('p') || !prompt.textContent.trim()) continue;
+
+    // Imported papers often put the part label on its own line.
+    const lead = prompt.firstChild;
+    if (lead?.nodeType === 3 && /^\s*\(?[a-z]\)\s*$/i.test(lead.textContent) &&
+        lead.nextSibling?.nodeName === 'BR') lead.nextSibling.replaceWith(' ');
+    prompt.normalize();
+    const text = prompt.firstChild;
+    const label = text?.nodeType === 3 && text.textContent.match(/^\s*(\(?[a-z]\)(?:\s+\([ivx]+\))?|\([ivx]+\))\s*/i);
+    if (label) {
+      const bold = document.createElement('strong');
+      bold.textContent = label[1];
+      text.textContent = ' ' + text.textContent.slice(label[0].length);
+      text.before(bold);
+    }
+    const row = document.createElement('div');
+    row.className = 'subquestion';
+    prompt.before(row);
+    row.append(prompt, marks);
   }
 }
 
@@ -85,13 +131,7 @@ function cleanHTML(value, safeHTML, questionId, alignMarks = false) {
       }
     }
   }
-  if (alignMarks) {
-    for (const p of node.querySelectorAll('p')) {
-      if (!p.closest('table, figure, li, blockquote') &&
-          /^\(\d+\s+marks?\)$/i.test(p.textContent.trim()) &&
-          !p.querySelector('img, math')) p.classList.add('subquestion-marks');
-    }
-  }
+  if (alignMarks) formatSubquestions(node);
   for (const img of node.querySelectorAll('img')) img.loading = 'eager';
   return node.innerHTML;
 }

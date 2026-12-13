@@ -631,3 +631,26 @@ ol.parts > li::before {
   break-before: avoid;
   page-break-before: avoid;
 }
+
+.q-body .reading-stimulus, .key-q .reading-stimulus {
+  margin: 0 0 5mm;
+  padding-left: 4mm;
+  border-left: 1px solid var(--hair-soft);
+}
+
+.reading-stimulus p { margin: 0 0 2.6mm; }
+.reading-stimulus .stimulus-meta { color: var(--ink-soft); font-size: 0.88em; margin-bottom: 1mm; }
+.stimulus-title { margin: 0 0 2.5mm; font-size: 1.18em; line-height: 1.2; break-after: avoid; }
+
+.subquestion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 3mm;
+  margin: 0 0 3mm;
+  padding: 2mm 0 0;
+  border-top: 1px solid var(--hair-soft);
+  break-inside: avoid;
+}
+
+.subquestion > p { margin: 0; }
+.subquestion > .subquestion-marks { font-size: 0.88em; font-weight: 600; }

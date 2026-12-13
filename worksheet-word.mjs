@@ -140,8 +140,24 @@ export async function wordWorksheet(markup, word = null, loadImage = rasterImage
         }
       } else if (node.classList.contains('subquestion-marks')) {
         result.push(paragraph(await runs(node), { alignment: AlignmentType.RIGHT }));
-      } else if (node.tagName === 'P' && node.nextElementSibling?.classList.contains('subquestion-marks')) {
-        result.push(paragraph(await runs(node), { keepNext: true }));
+      } else if (node.classList.contains('stimulus-title')) {
+        result.push(heading(content(node), 'Heading3', { keepNext: true }));
+      } else if (node.classList.contains('stimulus-meta')) {
+        result.push(paragraph(await runs(node, { italics: true, size: 18 }), { keepNext: true }));
+      } else if (node.classList.contains('subquestion')) {
+        const [prompt, marks] = node.children;
+        const cell = (width, children) => new TableCell({
+          width: { size: width, type: WidthType.PERCENTAGE }, children,
+        });
+        const noBorder = { style: BorderStyle.NONE };
+        result.push(new Table({
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          borders: { top: noBorder, bottom: noBorder, left: noBorder, right: noBorder, insideH: noBorder, insideV: noBorder },
+          rows: [new TableRow({ cantSplit: true, children: [
+            cell(84, [paragraph(await runs(prompt))]),
+            cell(16, [paragraph(await runs(marks, { bold: true }), { alignment: AlignmentType.RIGHT })]),
+          ] })],
+        }));
       } else if (node.classList.contains('answer')) {
         const line = { style: BorderStyle.SINGLE, size: 4, color: 'B0B9C0' };
         for (const rule of node.querySelectorAll('.rule')) {
