@@ -1,4 +1,4 @@
-import { assessmentDirectory } from './assessment-directory.mjs?v=1';
+import { assessmentDirectory } from './assessment-directory.mjs?v=folder-zip-1';
 import { directoryView } from './powerpoint-directory.mjs?v=resource-tree-4';
 import { applyWorksheetPlacements, getSourceUrl, normalizeCatalogue, worksheetFileURL, worksheetPlacementsUrl } from './live-catalogue.mjs?v=worksheet-files-1';
 import { organiseWorksheets, worksheetQuery, worksheetScore } from './worksheet-catalogue.mjs?v=1';
@@ -128,7 +128,7 @@ function render() {
     + (pending && pool.length ? ' · Loading more…' : '')
     + (loadNotice ? ' · ' + loadNotice : '');
   if (selected === 'assessments' && assessmentView === 'directory') {
-    assessmentDirectory(pool, $('results'), open);
+    assessmentDirectory(pool, $('results'), open, pending);
     $('status').textContent = number.format(pool.length) + ' assessments in directory' + (pending ? ' · Loading more…' : '');
     $('pages').replaceChildren();
     return;

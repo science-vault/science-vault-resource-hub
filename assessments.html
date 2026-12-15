@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081725">
 <title>Assessments · Science Vault Resource Hub</title>
 <link rel="stylesheet" href="style.css?v=collection-filters-2">
-<script type="module" src="app.js?v=catalogue-refresh-1"></script>
+<script type="module" src="app.js?v=folder-zip-1"></script>
 <style>
 .ppt-tree{background:#fff;color:#122637;border:1px solid #d5e1e9;border-radius:12px;padding:16px 10px 22px;width:100%}
 .ppt-tree-heading{display:flex;align-items:baseline;gap:15px;padding:0 12px 12px}
@@ -21,6 +21,7 @@
 .ppt-tree-filename{color:#006b64;overflow-wrap:anywhere}
 .ppt-tree-file-icon{margin-left:19px}
 .ppt-tree-action{min-height:26px;padding:2px 10px;background:#006b64;border:0;border-radius:4px;color:white;font-size:.78rem}
+.ppt-tree-folder-download{white-space:nowrap}
 .ppt-tree-download{font-size:1.3rem;color:#006b64;text-decoration:none;padding:0 5px}
 .ppt-tree-empty{padding:10px 16px;color:#4e6274}
 body:has(#viewMode option[value="directory"]:checked) main.wrap{width:calc(100% - 32px);max-width:none}
@@ -66,6 +67,7 @@ body:has(#viewMode option[value="directory"]:checked) #results{width:100%;max-wi
 <button id="clear" type="button">Clear filters</button>
 </div>
 <div class="results-bar"><p id="status" role="status">Loading catalogue…</p></div>
+<p id="folder-download-status" role="status"></p>
 <div id="results"></div>
 <nav id="pages" aria-label="Results pages"></nav>
 </section>

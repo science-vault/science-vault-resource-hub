@@ -16,7 +16,93 @@ function parts(row) {
   }catch{return null;}
 }
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
-export function assessmentDirectory(rows,container,preview){
+
+function archiveName(name) {
+  return name.replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/g, '') || '_';
+}
+
+function folderFiles(node, folder) {
+  const files = [];
+  const paths = new Set();
+  const seen = new Set();
+
+  function collect(branch, parent) {
+    for (const [name, child] of branch.dirs) {
+      collect(child, parent + '/' + archiveName(name));
+    }
+    for (const { name, row } of branch.files) {
+      const originals = [[row.file, name], [row.answer], ...(row.related || []).map(item => [item.href])];
+      for (const [href, primaryName] of originals) {
+        if (!href || seen.has(parent + '\n' + href)) continue;
+        seen.add(parent + '\n' + href);
+        const url = new URL(href);
+        const filename = archiveName(primaryName || decodeURIComponent(url.pathname.split('/').at(-1)));
+        const dot = filename.lastIndexOf('.');
+        const stem = dot > 0 ? filename.slice(0, dot) : filename;
+        const extension = dot > 0 ? filename.slice(dot) : '';
+        let path = parent + '/' + filename;
+        for (let n = 2; paths.has(path.toLowerCase()); n++) {
+          path = parent + '/' + stem + ' (' + n + ')' + extension;
+        }
+        paths.add(path.toLowerCase());
+        files.push({ href, path });
+      }
+    }
+  }
+
+  collect(node, folder);
+  return files;
+}
+
+let downloading = false;
+
+async function downloadFolder(node, name, container, button) {
+  if (downloading) return;
+  downloading = true;
+  button.disabled = true;
+  const status = container.ownerDocument.getElementById('folder-download-status');
+  const abort = new AbortController();
+  try {
+    status.textContent = 'Preparing ' + name + '…';
+    const folder = archiveName(name);
+    const files = folderFiles(node, folder);
+    const { zipSync } = await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js');
+    const entries = Object.create(null);
+    let next = 0;
+    let complete = 0;
+    async function fetchFiles() {
+      while (next < files.length && !abort.signal.aborted) {
+        const { href, path } = files[next++];
+        const response = await fetch(href, { signal: abort.signal });
+        if (!response.ok || /(?:text\/html|application\/xhtml\+xml)/i.test(response.headers.get('content-type') || '')) {
+          throw new Error('Assessment download failed: ' + path);
+        }
+        entries[path] = new Uint8Array(await response.arrayBuffer());
+        status.textContent = 'Preparing ' + name + ' · ' + (++complete) + ' of ' + files.length + ' files';
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(4, files.length) }, fetchFiles));
+    const zip = new Blob([zipSync(entries, { level: 0 })], { type: 'application/zip' });
+    const url = URL.createObjectURL(zip);
+    const link = el('a');
+    link.href = url;
+    link.download = folder + '.zip';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    status.textContent = 'ZIP ready · ' + name + ' · ' + files.length + (files.length === 1 ? ' file' : ' files');
+  } catch (error) {
+    abort.abort();
+    console.error(error);
+    status.textContent = 'Could not download ' + name + '. Try again or open the files individually.';
+  } finally {
+    downloading = false;
+    button.disabled = false;
+  }
+}
+
+export function assessmentDirectory(rows,container,preview,pending=false){
   const root=el('section','ppt-tree');
   root.setAttribute('aria-label','Assessment resource directory');
   const header=el('div','ppt-tree-heading');
@@ -47,8 +133,13 @@ export function assessmentDirectory(rows,container,preview){
       button.type='button';
       button.setAttribute('aria-expanded',String(isOpen));
       button.append(el('span','ppt-tree-chevron',isOpen?'▾':'▸'),el('span','ppt-tree-folder','📁'),el('span','ppt-tree-name',name));
-      button.onclick=()=>{isOpen?expanded.delete(key):expanded.add(key);assessmentDirectory(rows,container,preview);};
-      line.append(button);parent.append(line);
+      button.onclick=()=>{isOpen?expanded.delete(key):expanded.add(key);assessmentDirectory(rows,container,preview,pending);};
+      const download=el('button','ppt-tree-action ppt-tree-folder-download','Download folder');
+      download.type='button';
+      download.disabled=pending;
+      download.setAttribute('aria-label','Download folder '+name+' as ZIP');
+      download.onclick=()=>downloadFolder(branch,name,container,download);
+      line.append(button,download);parent.append(line);
       if(isOpen)draw(branch,parent,key,depth+1);
     }
     for(const {name,row} of node.files.sort((a,b)=>collator.compare(a.name,b.name))){
