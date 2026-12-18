@@ -1,3 +1,4 @@
+import { resourceTitle } from './resource-titles.mjs';
 import './video-curriculum.js';
 import './assessment-model.js';
 import { organiseWorksheets } from './worksheet-catalogue.mjs?v=1';
@@ -130,7 +131,7 @@ export function normalizeCatalogue(kind, data) {
     const file = url(row.worksheet?.url || row.url);
     if (!file || (row.documentRole === 'Marking key' && linkedKeys.has(file))) return [];
     return [{
-      id: row.id, title: row.title, years: individualYears(row.years?.length ? row.years : [row.year].filter(Boolean)).length
+      id: row.id, title: resourceTitle(row, kind), originalTitle: row.originalTitle || row.title, years: individualYears(row.years?.length ? row.years : [row.year].filter(Boolean)).length
         ? individualYears(row.years?.length ? row.years : [row.year].filter(Boolean)) : kind === 'worksheets' ? ['unspecified'] : [], subject: row.subject,
       area: row.area || row.subjectGroup, strand: row.strand || undefined,
       topic: row.categoryTopic || row.supportingTopic || row.topic || undefined, pathway: row.pathway || undefined,
@@ -152,7 +153,7 @@ export function normalizeCatalogue(kind, data) {
       answer: url(row.markingKeyUrl || row.answer?.url), answerPreview: url(row.markingKeyPreviewUrl),
       related: (Array.isArray(row.relatedResources) ? row.relatedResources : []).flatMap(item => {
         const href = url(item.url);
-        return href ? [{ href, preview: url(item.previewUrl), title: item.title || item.name || 'Supporting resource' }] : [];
+        return href ? [{ href, preview: url(item.previewUrl), title: resourceTitle({ ...item, title: item.title || item.name || 'Supporting resource' }, kind) }] : [];
       }),
     }];
   });
