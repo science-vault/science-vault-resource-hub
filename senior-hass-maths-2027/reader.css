@@ -1,0 +1,18 @@
+#senior-hass-maths-2027{--s27-ink:#162f47;--s27-accent:#08766a;--s27-soft:#e8f4f1;--s27-line:#d8e5e5;background:#fff;border:1px solid #dfe6ec;border-radius:20px;padding:clamp(14px,2.5vw,28px);margin:22px 0;color:#17354b;scroll-margin-top:20px}
+#senior-hass-maths-2027[hidden],#senior-hass-maths-2027 [hidden]{display:none!important}
+#senior-hass-maths-2027 .s27-concept-thumb{aspect-ratio:16/10;background:#f2f7f7;display:block;overflow:hidden}
+#senior-hass-maths-2027 .s27-concept-thumb img{display:block;object-fit:contain;width:100%;height:100%}
+#senior-hass-maths-2027 .s27-figure img{max-height:410px;object-fit:contain}
+#senior-hass-maths-2027 .s27-figure figcaption{font-size:14px}
+#senior-hass-maths-2027 .s27-preread{background:#f0f7f6;border-left:4px solid #08766a;padding:16px;border-radius:6px}
+#senior-hass-maths-2027 .ls-legacy{background:#08766a;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer}
+#senior-hass-maths-2027 .s27-calculation{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:560px){#senior-hass-maths-2027 .s27-goal-grid{grid-template-columns:1fr}}
+@media print{body.sh-print>*:not(main),body.sh-print main>*:not(#senior-hass-maths-2027),body.sh-print .s27-controls,body.sh-print .s27-actions,body.sh-print .s27-status,body.sh-print .s27-title,body.sh-print .s27-intro,body.sh-print .s27-list,body.sh-print .ls-legacy,body.sh-print .s27-chapter-nav{display:none!important}body.sh-print #senior-hass-maths-2027,body.sh-print .s27-page{border:none;padding:0;margin:0;max-width:none}body.sh-worksheet .s27-page>:not(.s27-chapter-head):not(.s27-worksheet):not(#sh-worksheet){display:none!important}body.sh-worksheet details{display:none!important}}
+#senior-hass-maths-2027 .sh-legacy{background:#08766a;color:#fff;border:0;border-radius:8px;font:inherit;font-weight:bold;padding:12px 20px;cursor:pointer}
+#senior-hass-maths-2027 .sh-step{margin:10px 0}
+#senior-hass-maths-2027 .sh-step small{font-size:12px;color:#526777}
+#senior-hass-maths-2027 math{font-family:Cambria Math,STIX Two Math,serif;font-size:1.05em}
+#senior-hass-maths-2027 .sh-text{overflow-wrap:anywhere}
+#senior-hass-maths-2027 .s27-table-wrap caption{text-align:left;font-weight:700;color:#17394d;margin:8px 0}
+@media print{body.sh-print .sh-legacy{display:none!important}}

@@ -1,0 +1,4 @@
+.s27-card .lv-unique-thumb,.p27-thumb.lv-unique-thumb{display:flex!important;flex-direction:column;aspect-ratio:16/11!important;height:auto!important;overflow:hidden;background:#edf4f7;}
+.lv-unique-thumb>.lv-visual-main{display:block;position:relative;height:69%;min-height:0;overflow:hidden;width:100%;}
+.lv-unique-thumb>.lv-visual-main img,.lv-unique-thumb>.lv-visual-main svg{width:100%!important;height:100%!important;object-fit:contain!important;display:block;}
+.lv-unique-thumb>.lv-focus-art{display:block!important;width:100%!important;height:31%!important;object-fit:fill!important;flex-shrink:0;border-radius:0!important;}
