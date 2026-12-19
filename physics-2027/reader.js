@@ -9,7 +9,7 @@ let catalogue=[],active=null,loaded=false,loading=null,request=0;
 const cache=new Map();
 function setStatus(t){status.textContent=t}
 function readHash(){const h=location.hash.slice(1);return h.startsWith('physics-2027:')?h.split(':')[1]:null}
-function groupUrl(file){return new URL(file,base)}
+function groupUrl(file){const url=new URL(file,base);url.searchParams.set('v','2027-2-utf8');return url}
 async function initialise(){
  if(loaded)return;if(loading)return loading;
  loading=(async()=>{setStatus('Loading lessons…');const r=await fetch(groupUrl('catalogue.json'));if(!r.ok)throw new Error('Catalogue unavailable');catalogue=await r.json();loaded=true;refreshWeeks();renderList();const id=readHash();if(id)await openLesson(id,false);})().catch(e=>setStatus('Could not load the collection. Close and reopen this section to retry.')).finally(()=>loading=null);
