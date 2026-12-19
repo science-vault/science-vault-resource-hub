@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const root=document.getElementById('physics-2027'); if(!root)return;
-const base=new URL('.',document.currentScript.src),version='2027-main-3';
+const base=new URL('.',document.currentScript.src),version='2027-photos-4';
 const $$=s=>root.querySelector(s);
 const status=$$('.p27-status'),list=$$('.p27-list'),page=$$('.p27-page'),controls=$$('.p27-controls'),actions=$$('.p27-actions'),heading=$$('.p27-heading'),intro=$$('.p27-intro');
 const week=$$('#p27-week'),search=$$('#p27-search');
