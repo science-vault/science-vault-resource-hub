@@ -1,0 +1,11 @@
+#lower-science-2027{--s27-ink:#162f47;--s27-accent:#08766a;--s27-soft:#e8f4f1;--s27-line:#d8e5e5;background:#fff;border:1px solid #dfe6ec;border-radius:20px;padding:clamp(14px,2.5vw,28px);margin:22px 0;color:#17354b;scroll-margin-top:20px}
+#lower-science-2027[hidden],#lower-science-2027 [hidden]{display:none!important}
+#lower-science-2027 .s27-concept-thumb{aspect-ratio:16/10;background:#f2f7f7;display:block;overflow:hidden}
+#lower-science-2027 .s27-concept-thumb img{display:block;object-fit:contain;width:100%;height:100%}
+#lower-science-2027 .s27-figure img{max-height:410px;object-fit:contain}
+#lower-science-2027 .s27-figure figcaption{font-size:14px}
+#lower-science-2027 .s27-preread{background:#f0f7f6;border-left:4px solid #08766a;padding:16px;border-radius:6px}
+#lower-science-2027 .ls-legacy{background:#08766a;color:white;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer}
+#lower-science-2027 .s27-calculation{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:560px){#lower-science-2027 .s27-goal-grid{grid-template-columns:1fr}}
+@media print{body.ls27-printing>*:not(main),body.ls27-printing main>*:not(#lower-science-2027),body.ls27-printing .s27-controls,body.ls27-printing .s27-actions,body.ls27-printing .s27-status,body.ls27-printing .s27-title,body.ls27-printing .s27-intro,body.ls27-printing .s27-list,body.ls27-printing .ls-legacy,body.ls27-printing .s27-chapter-nav{display:none!important}body.ls27-printing #lower-science-2027,body.ls27-printing .s27-page{border:none;padding:0;margin:0;max-width:none}body.ls27-worksheet .s27-page>:not(.s27-chapter-head):not(.s27-worksheet):not(#ls-practice){display:none!important}body.ls27-worksheet details{display:none!important}}
