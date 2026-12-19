@@ -43,11 +43,11 @@ function visual(scope,key,heading,labels){
 function schedule(scope){let parts=scope==='math'?['Retrieval and prerequisite skills','Concepts, methods and diagrams','Worked examples and guided calculations','Independent problem solving','Check and exit ticket']:scope==='hass'?['Retrieval and vocabulary','Textbook notes, new concepts and diagram study','Case/source analysis and model response','Independent writing or evidence task','Review and exit ticket']:['Retrieval and prior knowledge','Concept explanations, diagrams and mechanisms','Worked examples and data interpretation','Independent practice and application','Check and exit ticket'];return '<section class="lv-hour-plan"><h2>60-minute learning sequence</h2><ol>'+parts.map((x,i)=>'<li><span>'+[5,20,12,18,5][i]+' min</span>'+esc(x)+'</li>').join('')+'</ol></section>'}
 function teaching(meta){let {scope,title,key='',related=[],base=[],phase=0}=meta,notes=match(scope,title,key),sections=[];
  let existing=new Set(base.map(plain));let rel=related.filter(m=>getText(m).some(t=>!existing.has(plain(t))));
- for(let r of rel){let a=getText(r).filter(t=>!existing.has(plain(t))).slice(0,3);if(a.length)sections.push({title:topic(r),a})}
+ for(let r of rel){let a=getText(r).filter(t=>!existing.has(plain(t))).slice(0,3);if(a.length)sections.push({title:topic(r),a,m:r})}
  // Topic-specific conceptual text and model, then neighbouring curriculum concepts.
  let h='<section class="lv-depth-notes"><h2>Textbook extension — deeper understanding</h2>';
  if(notes.length){for(let n of notes)h+='<h3>'+esc(n[2])+'</h3><p>'+esc(n[3])+'</p>'+visual(scope,n[1],n[2],n[4].split(';'))}
- for(let r of sections){h+='<h3>Connecting concept: '+esc(r.title)+'</h3>'+r.a.map(t=>'<p>'+esc(plain(t))+'</p>').join('')}
+ for(let r of sections){h+='<h3>Connecting concept: '+esc(r.title)+'</h3>'+(meta.renderRelated?.(r.m)||r.a.map(t=>'<p>'+esc(plain(t))+'</p>').join(''))+(meta.figureFor?.(r.m)||'')}
  if(sections.length){let labels=[title,...sections.map(s=>s.title)].slice(0,4);h+=visual(scope,'connections','Concept relationships',labels)}
  if(!notes.length&&!sections.length&&base.length){let labels=base.filter(x=>typeof x==='string').slice(0,3).map(x=>lines(plain(x),27)[0]);h+=visual(scope,'connections','Reading the model',labels.length>1?labels:[title,'Evidence','Reasoning'])}
  h+='</section>';return schedule(scope)+h;
