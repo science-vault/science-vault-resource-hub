@@ -1,28 +1,53 @@
 (function(){
 'use strict';
 const root=document.getElementById('physics-2027'); if(!root)return;
-const base=new URL('.',document.currentScript.src);
+const base=new URL('.',document.currentScript.src),version='2027-main-3';
 const $$=s=>root.querySelector(s);
-const status=$$('.p27-status'),list=$$('.p27-list'),page=$$('.p27-page'),controls=$$('.p27-controls'),actions=$$('.p27-actions');
-const yr=$$('#p27-year'),term=$$('#p27-term'),week=$$('#p27-week'),search=$$('#p27-search');
-let catalogue=[],active=null,loaded=false,loading=null,request=0;
-const cache=new Map();
+const status=$$('.p27-status'),list=$$('.p27-list'),page=$$('.p27-page'),controls=$$('.p27-controls'),actions=$$('.p27-actions'),heading=$$('.p27-heading'),intro=$$('.p27-intro');
+const week=$$('#p27-week'),search=$$('#p27-search');
+let catalogue=[],active=null,loaded=false,loading=null,request=0,selectedYear=11,selectedTerm=1,callbacks={},shown=false;
+const cache=new Map(),thumbCache=new Map();
 function setStatus(t){status.textContent=t}
-function readHash(){const h=location.hash.slice(1);return h.startsWith('physics-2027:')?h.split(':')[1]:null}
-function groupUrl(file){const url=new URL(file,base);url.searchParams.set('v','2027-2-utf8');return url}
+function groupUrl(file){const u=new URL(file,base);u.searchParams.set('v',version);return u}
+async function fetchJson(file){const r=await fetch(groupUrl(file));if(!r.ok)throw Error('Resource unavailable');return r.json()}
 async function initialise(){
  if(loaded)return;if(loading)return loading;
- loading=(async()=>{setStatus('Loading lessons…');const r=await fetch(groupUrl('catalogue.json'));if(!r.ok)throw new Error('Catalogue unavailable');catalogue=await r.json();loaded=true;refreshWeeks();renderList();const id=readHash();if(id)await openLesson(id,false);})().catch(e=>setStatus('Could not load the collection. Close and reopen this section to retry.')).finally(()=>loading=null);
+ loading=fetchJson('catalogue.json').then(data=>{if(!Array.isArray(data))throw Error('Invalid catalogue');catalogue=data;loaded=true;}).finally(()=>loading=null);
  return loading;
 }
-function refreshWeeks(){const prior=week.value;let weeks=[...new Set(catalogue.filter(m=>m.year===+yr.value&&(!term.value||m.term===+term.value)).map(m=>m.week))].sort((a,b)=>a-b);week.replaceChildren(new Option('All weeks',''));for(const n of weeks)week.add(new Option('Week '+n,n));if(weeks.includes(+prior))week.value=prior}
-function renderList(){const query=search.value.trim().toLowerCase();const filtered=catalogue.filter(m=>m.year===+yr.value&&(!term.value||m.term===+term.value)&&(!week.value||m.week===+week.value)&&(!query||m.title.toLowerCase().includes(query)));list.replaceChildren();for(const m of filtered){const li=document.createElement('li'),a=document.createElement('a'),small=document.createElement('small'),b=document.createElement('strong');a.href='#physics-2027:'+m.id;small.textContent='Term '+m.term+' · Week '+m.week+' · Lesson '+m.lesson;b.textContent=m.title;a.append(small,b);li.append(a);list.append(li)}setStatus(filtered.length+' lessons');}
-async function bundle(m){if(cache.has(m.file))return cache.get(m.file);const r=await fetch(groupUrl(m.file));if(!r.ok)throw new Error('Lesson unavailable');const encoded=await r.text();const bytes=Uint8Array.from(atob(encoded.trim()),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const data=JSON.parse(await new Response(stream).text());cache.set(m.file,data);if(cache.size>8)cache.delete(cache.keys().next().value);return data}
-async function openLesson(id,changeHash=true){const m=catalogue.find(x=>x.id===id);if(!m)return;const ticket=++request;active=m;controls.hidden=true;list.hidden=true;actions.hidden=false;page.hidden=false;page.replaceChildren();setStatus('Loading '+m.title+'…');if(changeHash)history.pushState(null,'','#physics-2027:'+id);$$('.p27-prev').disabled=!catalogue.some((x,i)=>x.id===id&&i>0&&catalogue[i-1].year===m.year);$$('.p27-next').disabled=!catalogue.some((x,i)=>x.id===id&&i<catalogue.length-1&&catalogue[i+1].year===m.year);
- try{const all=await bundle(m);if(ticket!==request)return;if(typeof all[id]!=='string')throw new Error('Missing lesson');const h=document.createElement('h1');h.textContent=m.title;h.tabIndex=-1;const sub=document.createElement('p');sub.textContent='Year '+m.year+' ATAR Physics · Term '+m.term+' · Week '+m.week+' · Lesson '+m.lesson;sub.className='p27-intro';const content=document.createElement('div');content.innerHTML=all[id];page.replaceChildren(h,sub,content);setStatus('');h.focus({preventScroll:true});root.scrollIntoView({block:'start'});}
- catch(e){if(ticket===request)setStatus('This lesson could not load. Use Back to lessons and try again.')}
+function scopeList(){return catalogue.filter(m=>m.year===selectedYear&&(!selectedTerm||m.term===selectedTerm))}
+function refreshWeeks(){const weeks=[...new Set(scopeList().map(m=>m.week))].sort((a,b)=>a-b);week.replaceChildren(new Option('All weeks',''));for(const n of weeks)week.add(new Option('Week '+n,n));}
+function thumbsFor(y,t){const key=y+'-'+t;if(!thumbCache.has(key))thumbCache.set(key,fetchJson('thumbs/y'+y+'-t'+t+'.json').catch(e=>{thumbCache.delete(key);throw e}));return thumbCache.get(key)}
+async function renderList(){
+ if(!shown)return;const ticket=++request;
+ const query=search.value.trim().toLowerCase(),filtered=scopeList().filter(m=>(!week.value||m.week===+week.value)&&(!query||m.title.toLowerCase().includes(query)));list.replaceChildren();callbacks.onList?.(scopeList());
+ const fragments=new Map();for(const m of filtered){const k=m.term+'-'+m.week;let group=fragments.get(k);if(!group){group=document.createElement('section');group.className='p27-week-group';const h=document.createElement('h3');h.textContent='Term '+m.term+' · Week '+m.week;const grid=document.createElement('div');grid.className='p27-card-grid';group.append(h,grid);list.append(group);fragments.set(k,group)}
+ const a=document.createElement('a');a.className='p27-card';a.href='#physics-2027:'+m.id;a.dataset.lessonId=m.id;
+ const frame=document.createElement('div');frame.className='p27-thumb';const placeholder=document.createElement('span');placeholder.textContent='Lesson preview';frame.append(placeholder);
+ const body=document.createElement('div');body.className='p27-card-body';const small=document.createElement('small'),b=document.createElement('strong');small.textContent='Lesson '+m.lesson;b.textContent=m.title;body.append(small,b);a.append(frame,body);group.querySelector('.p27-card-grid').append(a);
+ }
+ setStatus(filtered.length+' lessons'+(filtered.length?'':' match your search'));
+ for(const t of [...new Set(filtered.map(m=>m.term))]){thumbsFor(selectedYear,t).then(data=>{if(ticket!==request||!shown)return;for(const m of filtered.filter(x=>x.term===t)){const item=data[m.id],frame=list.querySelector('[data-lesson-id="'+m.id+'"] .p27-thumb');if(!item||!frame)continue;const img=document.createElement('img');img.src=item.src;img.alt=item.alt||('Preview of '+m.title);img.loading='lazy';img.decoding='async';img.width=400;img.height=224;frame.replaceChildren(img)}}).catch(()=>{});}
 }
-function back(update=true){++request;if(active){yr.value=active.year;term.value=active.term;refreshWeeks();week.value=active.week}active=null;controls.hidden=false;list.hidden=false;actions.hidden=true;page.hidden=true;page.replaceChildren();if(update)history.pushState(null,'','#physics-2027');renderList();}
-root.addEventListener('toggle',()=>{if(root.open)initialise()});yr.addEventListener('change',()=>{refreshWeeks();renderList()});term.addEventListener('change',()=>{refreshWeeks();renderList()});week.addEventListener('change',renderList);search.addEventListener('input',renderList);list.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();openLesson(a.hash.split(':')[1])});$$('.p27-back').addEventListener('click',()=>back());$$('.p27-print').addEventListener('click',()=>window.print());$$('.p27-prev').addEventListener('click',()=>{let i=catalogue.indexOf(active);if(i>0&&catalogue[i-1].year===active.year)openLesson(catalogue[i-1].id)});$$('.p27-next').addEventListener('click',()=>{let i=catalogue.indexOf(active);if(i<catalogue.length-1&&catalogue[i+1].year===active.year)openLesson(catalogue[i+1].id)});
-function route(){if(location.hash.startsWith('#physics-2027')){root.open=true;initialise().then(()=>{const id=readHash();if(id&&active?.id!==id)openLesson(id,false);else if(!id&&active)back(false)})}}window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();
+async function bundle(m){if(cache.has(m.file))return cache.get(m.file);const r=await fetch(groupUrl(m.file));if(!r.ok)throw Error('Lesson unavailable');const encoded=await r.text();const bytes=Uint8Array.from(atob(encoded.trim()),c=>c.charCodeAt(0));const data=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());cache.set(m.file,data);if(cache.size>8)cache.delete(cache.keys().next().value);return data}
+function recordHash(id){const h='#physics-2027'+(id?':'+id:'');if(location.hash!==h)history.pushState(null,'',h)}
+async function openLesson(id,changeHash=true){
+ if(!shown)return;await initialise();const m=scopeList().find(x=>x.id===id||x.title===id);if(!m)return false;
+ const ticket=++request;active=m;controls.hidden=true;list.hidden=true;intro.hidden=true;actions.hidden=false;page.hidden=false;page.replaceChildren();setStatus('Loading '+m.title+'…');if(changeHash)recordHash(m.id);
+ const items=scopeList(),i=items.indexOf(m);$$('.p27-prev').disabled=i===0;$$('.p27-next').disabled=i===items.length-1;
+ try{const all=await bundle(m);if(ticket!==request||!shown)return false;if(typeof all[m.id]!=='string')throw Error('Missing lesson');const h=document.createElement('h2');h.className='p27-title';h.textContent=m.title;h.tabIndex=-1;const sub=document.createElement('p');sub.textContent='Year '+m.year+' ATAR Physics · Term '+m.term+' · Week '+m.week+' · Lesson '+m.lesson;sub.className='p27-lesson-meta';const content=document.createElement('div');content.innerHTML=all[m.id];page.replaceChildren(h,sub,content);setStatus('');callbacks.onOpen?.(m);h.focus({preventScroll:true});root.scrollIntoView({block:'start'});return true}
+ catch(e){if(ticket===request)setStatus('This lesson could not load. Use Back to lessons and try again.');return false}
+}
+function back(update=true){++request;active=null;controls.hidden=false;list.hidden=false;intro.hidden=false;actions.hidden=true;page.hidden=true;page.replaceChildren();if(update)recordHash(null);callbacks.onClose?.();renderList()}
+async function select(y,t,c={},requested=null){
+ const ticket=++request;selectedYear=Number(y);selectedTerm=Number(t)||0;callbacks=c;shown=true;root.hidden=false;active=null;controls.hidden=false;intro.hidden=false;list.hidden=false;actions.hidden=true;page.hidden=true;page.replaceChildren();list.replaceChildren();search.value='';
+ heading.textContent='Year '+selectedYear+' ATAR Physics · '+(selectedTerm?'Term '+selectedTerm:'All terms');setStatus('Loading lessons…');
+ try{await initialise();if(ticket!==request||!shown)return;refreshWeeks();renderList();if(requested&&!await openLesson(requested,false))setStatus('This older lesson link has been replaced. Choose a lesson from the 2027 sequence.');}
+ catch(e){if(ticket===request)setStatus('Could not load the collection. Select the term again to retry.')}
+}
+function hide(){shown=false;++request;active=null;root.hidden=true;page.replaceChildren();list.replaceChildren();}
+week.addEventListener('change',renderList);search.addEventListener('input',renderList);
+list.addEventListener('click',e=>{const a=e.target.closest('a[data-lesson-id]');if(!a)return;e.preventDefault();openLesson(a.dataset.lessonId)});
+$$('.p27-back').addEventListener('click',()=>back());$$('.p27-print').addEventListener('click',()=>window.print());$$('.p27-prev').addEventListener('click',()=>{const items=scopeList(),i=items.indexOf(active);if(i>0)openLesson(items[i-1].id)});$$('.p27-next').addEventListener('click',()=>{const items=scopeList(),i=items.indexOf(active);if(i>=0&&i<items.length-1)openLesson(items[i+1].id)});
+window.Physics2027Reader={select,hide,openLesson,back,active:()=>active};
 })();
