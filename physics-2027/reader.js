@@ -41,9 +41,9 @@ async function openLesson(id,changeHash=true){
 function back(update=true){++request;active=null;controls.hidden=false;list.hidden=false;intro.hidden=false;actions.hidden=true;page.hidden=true;page.replaceChildren();if(update)recordHash(null);callbacks.onClose?.();renderList()}
 async function select(y,t,c={},requested=null){
  const ticket=++request;selectedYear=Number(y);selectedTerm=t||'All strands';callbacks=c;shown=true;root.hidden=false;active=null;controls.hidden=false;intro.hidden=false;list.hidden=false;actions.hidden=true;page.hidden=true;page.replaceChildren();list.replaceChildren();search.value='';
- heading.textContent='Year '+selectedYear+' ATAR Physics · '+(typeof selectedTerm==='number'?'Term '+selectedTerm:selectedTerm);setStatus('Loading lessons…');
+ heading.textContent='Year '+selectedYear+' ATAR Physics · '+selectedTerm;setStatus('Loading lessons…');
  try{await initialise();if(ticket!==request||!shown)return;refreshWeeks();renderList();if(requested&&!await openLesson(requested,false))setStatus('This older lesson link has been replaced. Choose a lesson from the 2027 sequence.');}
- catch(e){if(ticket===request)setStatus('Could not load the collection. Select the term again to retry.')}
+ catch(e){if(ticket===request)setStatus('Could not load the collection. Select the strand again to retry.')}
 }
 function hide(){shown=false;++request;active=null;root.hidden=true;page.replaceChildren();list.replaceChildren();}
 week.addEventListener('change',renderList);search.addEventListener('input',renderList);

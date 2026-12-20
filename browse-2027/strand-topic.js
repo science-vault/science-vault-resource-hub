@@ -4,7 +4,7 @@ const hb={1:'The functioning human body',2:'Reproduction and inheritance',3:'Hom
 const clean=s=>String(s||'').replace(/^Unit\s+\d+\s*[–—:-]?\s*/i,'').trim();const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 function strand(c,p){if(c==='Physics ATAR')return physics[p.id]?.[0]||'Assessment, revision and exam skills';let m=p.m||p;if(c==='Mathematics Applications ATAR')return app[m.id]||cap(clean(m.unit));if(/Mathematics (Methods|Specialist)/.test(c))return m.area||cap(clean(m.unit));if((c==='Chemistry ATAR'||c==='Psychology ATAR')&&m.parent){let key=m.parent.replace(/^(che|psy)\d+-/,'');return parentNames[key]||cap(key.replaceAll('-',' '))}if(c==='Human Biology ATAR'){if(/Unit I\b|Scientific Inquiry/i.test(String(m.unit)))return 'Scientific inquiry skills';return hb[p.unit||Number(String(m.unit).match(/\d+/)?.[0])]||cap(clean(m.unit))||'Human biology concepts'}return cap(clean(m.unit))||'Curriculum topics'}
 function topic(c,p){if(c==='Physics ATAR')return physics[p.id]?.[1]||p.title;if(c==='Science'&&p.ctx)return p.ctx[0];return p.topic||String(p.m?.title||p.title).replace(/^Lesson [\d.]+ · /,'')}
-function matches(c,p,s){return !s||s===ALL||(typeof s==='number'?p.term===s:strand(c,p)===s)}
+function matches(c,p,s){return !s||s===ALL||strand(c,p)===s}
 function group(c,p,s){return ((!s||s===ALL)&&/ATAR$/.test(c)?strand(c,p)+' — ':'')+topic(c,p)}
 const unique=a=>[...new Set(a)];
 function strands(c,y){if(c==='Physics ATAR')return [ALL,...unique(Object.entries(physics).filter(([id])=>id.startsWith('y'+y+'-')).map(([,v])=>v[0]))];let items=W.Science2027Reader?.has(c)?W.Science2027Reader.build(c,Number(y)):W.SeniorHassMathReader?.courses.includes(c)?W.SeniorHassMathReader.catalogue(c,Number(y)):[];return [ALL,...unique(items.map(p=>strand(c,p)))]}
