@@ -23,7 +23,7 @@ async function renderList(){
  const query=search.value.trim().toLowerCase(),filtered=scopeList().filter(m=>(!week.value||window.LessonBrowse2027.topic('Physics ATAR',m)===week.value)&&(!query||m.title.toLowerCase().includes(query)));list.replaceChildren();callbacks.onList?.(filtered);
  const fragments=new Map();for(const m of filtered){const k=window.LessonBrowse2027.group('Physics ATAR',m,selectedTerm);let group=fragments.get(k);if(!group){group=document.createElement('section');group.className='p27-week-group';const h=document.createElement('h3');h.textContent=k;const grid=document.createElement('div');grid.className='p27-card-grid';group.append(h,grid);list.append(group);fragments.set(k,group)}
  const a=document.createElement('a');a.className='p27-card';a.href='#physics-2027:'+m.id;a.dataset.lessonId=m.id;
- const frame=document.createElement('div');frame.className='p27-thumb';const placeholder=document.createElement('span');placeholder.textContent='Lesson preview';frame.append(placeholder);
+ const frame=document.createElement('div');frame.className='p27-thumb';if(window.LessonCover2027){frame.innerHTML=window.LessonCover2027.render(m,'Physics ATAR')}else{const placeholder=document.createElement('span');placeholder.textContent='Lesson preview';frame.append(placeholder);}
  const body=document.createElement('div');body.className='p27-card-body';const small=document.createElement('small'),b=document.createElement('strong');small.textContent='Lesson '+m.lesson;b.textContent=m.title;body.append(small,b);a.append(frame,body);group.querySelector('.p27-card-grid').append(a);
  }
  setStatus(filtered.length+' lessons'+(filtered.length?'':' match your search'));
