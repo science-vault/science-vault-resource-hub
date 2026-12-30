@@ -8,12 +8,20 @@
 <link rel="stylesheet" href="style.css?v=collection-filters-2">
 <script type="module" src="app.js?v=accounting-bank-127"></script>
 <script type="module" src="outlines-count.mjs"></script>
+<style>
+.home-tools-button { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 19px; background: #49efce; color: #081725; border: 1px solid #49efce; border-radius: 10px; font-weight: 800; text-decoration: none; }
+.home-tools-button:hover { background: #a1ffed; border-color: #a1ffed; }
+#collections .home-tools-card { border: 1px solid #83c9bd; background: #edf9f6; color: #005e55; }
+#collections .home-tools-card:hover { border-color: #006b64; background: #d9f3ed; }
+.top-nav .tools-nav-link { display: inline-flex; font-weight: 700; color: #49efce; white-space: nowrap; }
+@media (max-width: 420px) { .home-tools-button { width: fit-content; max-width: 100%; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#catalogue">Skip to search</a>
 <header class="topbar"><div class="wrap topbar-inner">
 <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span><span>Science Vault</span></a>
-<nav class="top-nav" aria-label="Main navigation"><a class="top-link" href="questions.html">Question Database</a><a class="top-link" href="worksheet-builder.html">Worksheet Builder</a><a class="top-link" href="tools.html">Tools Hub</a><a class="top-link" href="https://puzzles-vault.jjdcruz27.chatgpt.site/?sort=recent">Recently added puzzles</a><a class="top-link" href="#catalogue">Resource catalogue</a></nav>
+<nav class="top-nav" aria-label="Main navigation"><a class="top-link" href="questions.html">Question Database</a><a class="top-link" href="worksheet-builder.html">Worksheet Builder</a><a class="top-link tools-nav-link" href="tools.html">Tools Hub</a><a class="top-link" href="https://puzzles-vault.jjdcruz27.chatgpt.site/?sort=recent">Recently added puzzles</a><a class="top-link" href="#catalogue">Resource catalogue</a></nav>
 </div></header>
 <main class="wrap">
 <section class="intro">
@@ -21,10 +29,12 @@
     <p class="eyebrow">Resource Hub</p>
     <h1>Teaching resources<br><span>in one place.</span></h1>
     <p class="intro-description">Find assessments, course and assessment outlines, exams, textbooks, PowerPoints, videos, worksheets and puzzles across the Science Vault collections.</p>
+    <a class="home-tools-button" href="tools.html">See all 24 free tools</a>
     </div>
   <div class="orbit" aria-hidden="true"><div class="orbit-ring outer"></div><div class="orbit-ring middle"></div><div class="orbit-ring inner"></div><div class="orbit-core"></div><i></i><i></i><i></i><i></i></div>
 </section>
 <section id="catalogue" class="catalogue" aria-labelledby="collection-heading"><h2 id="collection-heading">Resource collections</h2><nav id="collections" aria-label="Resource collections">
+<a class="collection-tab home-tools-card" href="tools.html"><span class="collection-icon" aria-hidden="true">✦</span><span class="collection-caption"><strong>Tools Hub</strong><small class="collection-count">24 free online tools</small></span></a>
 <a class="collection-tab" href="https://science-vault.github.io/outlines-library/"><span class="collection-icon" aria-hidden="true">▤</span><span class="collection-caption"><strong>Outlines Library</strong><small class="collection-count" data-outlines-count>Course and assessment outlines</small></span></a>
 </nav></section>
 
